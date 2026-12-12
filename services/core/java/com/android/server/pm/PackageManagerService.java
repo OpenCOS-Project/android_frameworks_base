@@ -1843,6 +1843,8 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
 
         m.installAllowlistedSystemPackages();
         IPackageManagerImpl iPackageManager = m.new IPackageManagerImpl();
+        com.android.server.OplusLauncherServices.attachExtension(iPackageManager,
+                com.android.server.OplusLauncherServices.createPackageExtension(context));
         ServiceManager.addService("package", iPackageManager);
         final PackageManagerNative pmn = new PackageManagerNative(m);
         ServiceManager.addService("package_native", pmn);

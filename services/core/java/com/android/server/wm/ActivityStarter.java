@@ -883,6 +883,18 @@ class ActivityStarter {
                 mRequest.resolveActivity(mSupervisor);
             }
 
+            {
+                Intent unlockIntent = com.android.server.OplusLauncherServices
+                        .accessControlUnlockIntent(mService.mContext, mRequest.intent,
+                                mRequest.activityInfo, mRequest.callingPackage,
+                                callingUid, mRequest.userId);
+                if (unlockIntent != null) {
+                    mService.mContext.startActivityAsUser(unlockIntent,
+                            android.os.UserHandle.of(mRequest.userId));
+                    return START_SUCCESS;
+                }
+            }
+
             if (trackLaunchOriginator()) {
                 synchronized (mService.mGlobalLock) {
                     final IntSupplier origUidSupplier = () -> mSupervisor.getActivityMetricsLogger()

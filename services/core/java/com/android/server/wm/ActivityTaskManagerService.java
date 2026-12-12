@@ -1226,6 +1226,9 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
 
         @Override
         public void onStart() {
+            com.android.server.OplusLauncherServices.attachExtension(mService,
+                    com.android.server.OplusLauncherServices
+                            .createActivityTaskExtension(getContext()));
             publishBinderService(Context.ACTIVITY_TASK_SERVICE, mService);
             mService.start();
         }

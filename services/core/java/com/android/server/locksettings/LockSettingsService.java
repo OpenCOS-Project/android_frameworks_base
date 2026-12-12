@@ -372,6 +372,9 @@ public class LockSettingsService extends ILockSettings.Stub {
         public void onStart() {
             AndroidKeyStoreProvider.install();
             mLockSettingsService = new LockSettingsService(getContext());
+            com.android.server.OplusLauncherServices.attachExtension(mLockSettingsService,
+                    com.android.server.OplusLauncherServices
+                            .createLockSettingsExtension(getContext()));
             publishBinderService("lock_settings", mLockSettingsService);
         }
 

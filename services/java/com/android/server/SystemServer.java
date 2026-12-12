@@ -1796,6 +1796,8 @@ public final class SystemServer implements Dumpable {
             mSystemServiceManager.startBootPhase(t, SystemService.PHASE_WAIT_FOR_SENSOR_SERVICE);
             wm = WindowManagerService.main(context, inputManager, !mFirstBoot,
                     new PhoneWindowManager(), mActivityManagerService.mActivityTaskManager);
+            OplusLauncherServices.attachExtension(wm,
+                    OplusLauncherServices.createWindowExtension(context));
             ServiceManager.addService(Context.WINDOW_SERVICE, wm, /* allowIsolated= */ false,
                     DUMP_FLAG_PRIORITY_CRITICAL | DUMP_FLAG_PRIORITY_HIGH
                             | DUMP_FLAG_PROTO);
@@ -2171,6 +2173,8 @@ public final class SystemServer implements Dumpable {
             try {
                 statusBar = new StatusBarManagerService(context);
                 statusBar.publishGlobalActionsProvider();
+                OplusLauncherServices.attachExtension(statusBar,
+                        OplusLauncherServices.createStatusBarExtension(context));
                 ServiceManager.addService(Context.STATUS_BAR_SERVICE, statusBar, false,
                         DUMP_FLAG_PRIORITY_NORMAL | DUMP_FLAG_PROTO);
             } catch (Throwable e) {

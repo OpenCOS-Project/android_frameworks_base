@@ -3421,6 +3421,9 @@ public class NotificationManagerService extends SystemService {
                 new InstanceIdSequence(NOTIFICATION_INSTANCE_ID_MAX),
                 new PreferencesHelperFactory() {});
 
+        com.android.server.OplusLauncherServices.attachExtension(mService,
+                com.android.server.OplusLauncherServices
+                        .createNotificationExtension(getContext()));
         publishBinderService(Context.NOTIFICATION_SERVICE, mService, /* allowIsolated= */ false,
                 DUMP_FLAG_PRIORITY_CRITICAL | DUMP_FLAG_PRIORITY_NORMAL);
         publishLocalService(NotificationManagerInternal.class, mInternalService);

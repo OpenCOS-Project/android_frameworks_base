@@ -1,0 +1,51 @@
+package android.os.customize;
+
+/** @hide */
+interface IOplusCustomizeConnectivityManagerService {
+    boolean setUserProfilesDisabled(boolean arg0);
+    boolean isUserProfilesDisabled();
+    int getBluetoothPolicies();
+    boolean setBluetoothPolicies(int arg0);
+    boolean addBluetoothDevicesToWhiteLists(in List arg0);
+    boolean isWhiteListedDevice(String arg0);
+    List getBluetoothDevicesFromWhiteLists();
+    boolean removeBluetoothDevicesFromWhiteLists(in List arg0);
+    boolean addBluetoothDevicesToBlackLists(in List arg0);
+    boolean isBlackListedDevice(String arg0);
+    List getBluetoothDevicesFromBlackLists();
+    boolean removeBluetoothDevicesFromBlackLists(in List arg0);
+    boolean setWifiEditDisabled(boolean arg0);
+    boolean isWifiEditDisabled();
+    boolean setWifiRestrictionList(in List arg0, String arg1);
+    boolean removeFromRestrictionList(in List arg0, String arg1);
+    List getWifiRestrictionList(String arg0);
+    boolean setWifiAutoConnectionDisabled(boolean arg0);
+    boolean isWifiAutoConnectionDisabled();
+    boolean setSecurityLevel(int arg0);
+    int getSecurityLevel();
+    boolean setWifiApDisabled(boolean arg0);
+    boolean isWifiApDisabled();
+    boolean setWifiP2pDisabled(boolean arg0);
+    boolean isWifiP2pDisabled();
+    boolean setWifiApPolicies(int arg0);
+    int getWifiApPolicies();
+    List getWlanApClientWhiteList();
+    List getWlanApClientBlackList();
+    boolean setWlanApClientBlackList(in List arg0);
+    boolean removeWlanApClientBlackList(in List arg0);
+    List getWlanConfiguration();
+    String getWifiMacAddress();
+    void turnOnGPS(in android.content.ComponentName arg0, boolean arg1);
+    boolean isGPSTurnOn(in android.content.ComponentName arg0);
+    void setGPSDisabled(in android.content.ComponentName arg0, boolean arg1);
+    boolean isGPSDisabled(in android.content.ComponentName arg0);
+    String getDevicePosition(in android.content.ComponentName arg0);
+    boolean setUnSecureSoftApDisabled(boolean arg0);
+    boolean isUnSecureSoftApDisabled();
+    boolean setWlanPolicies(in android.content.ComponentName arg0, int arg1);
+    int getWlanPolicies(in android.content.ComponentName arg0);
+    boolean isWlanForceEnabled();
+    boolean isWlanForceDisabled();
+    boolean setNetworkSettingsResetDisabled(boolean arg0);
+    boolean isNetworkSettingsResetDisabled();
+}

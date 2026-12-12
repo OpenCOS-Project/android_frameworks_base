@@ -1,0 +1,34 @@
+package com.oplus.screenshot;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/** @hide */
+public class OplusLongshotEvent implements Parcelable {
+    public static final Creator<OplusLongshotEvent> CREATOR = new Creator<OplusLongshotEvent>() {
+        @Override
+        public OplusLongshotEvent createFromParcel(Parcel in) {
+            return new OplusLongshotEvent(in);
+        }
+
+        @Override
+        public OplusLongshotEvent[] newArray(int size) {
+            return new OplusLongshotEvent[size];
+        }
+    };
+
+    public OplusLongshotEvent() {
+    }
+
+    private OplusLongshotEvent(Parcel in) {
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+    }
+}

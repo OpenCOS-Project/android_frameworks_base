@@ -1,0 +1,56 @@
+package android.os.customize;
+
+/** @hide */
+interface IOplusCustomizePhoneManagerService {
+    boolean propSetNonEmergencyCallDisabled(boolean arg0);
+    boolean getPropSetNonEmergencyCallDisabled();
+    boolean propSetCallForwardSettingDisabled(boolean arg0);
+    boolean isCallForwardSettingDisabled();
+    boolean propEnablePhoneCallLimit(boolean arg0, boolean arg1);
+    boolean isEnablePhoneCallLimit(boolean arg0);
+    boolean propSetPhoneCallLimitation(boolean arg0, int arg1);
+    int propGetPhoneCallLimitation(boolean arg0);
+    boolean propRemoveCallLimitation(boolean arg0);
+    boolean propSetCallLimitTime(boolean arg0, int arg1);
+    void setSlot1SmsSendDisabled(in android.content.ComponentName arg0, boolean arg1);
+    void setSlot1SmsReceiveDisabled(in android.content.ComponentName arg0, boolean arg1);
+    void setSlot2SmsSendDisabled(in android.content.ComponentName arg0, boolean arg1);
+    void setSlot2SmsReceiveDisabled(in android.content.ComponentName arg0, boolean arg1);
+    void setSlot1SmsLimitation(in android.content.ComponentName arg0, int arg1);
+    void setSlot2SmsLimitation(in android.content.ComponentName arg0, int arg1);
+    void removeSmsLimitation(in android.content.ComponentName arg0);
+    int getSlot1SmsLimitation(in android.content.ComponentName arg0, boolean arg1);
+    int getSlot2SmsLimitation(in android.content.ComponentName arg0, boolean arg1);
+    void removeSlot1SmsLimitation(in android.content.ComponentName arg0, boolean arg1);
+    void removeSlot2SmsLimitation(in android.content.ComponentName arg0, boolean arg1);
+    String getSlot1SmsReceiveDisabled();
+    String getSlot2SmsReceiveDisabled();
+    String getSlot1SmsSendDisabled();
+    String getSlot2SmsSendDisabled();
+    int showSlot1SmsTimes(boolean arg0);
+    void storeSlot1SmsTimes(String arg0, boolean arg1);
+    int showSlot2SmsTimes(boolean arg0);
+    void storeSlot2SmsTimes(String arg0, boolean arg1);
+    void endCall(in android.content.ComponentName arg0);
+    boolean setVoiceIncomingDisabledforSlot1(in android.content.ComponentName arg0, boolean arg1);
+    boolean setVoiceOutgoingDisabledforSlot1(in android.content.ComponentName arg0, boolean arg1);
+    boolean setVoiceIncomingDisabledforSlot2(in android.content.ComponentName arg0, boolean arg1);
+    boolean setVoiceOutgoingDisabledforSlot2(in android.content.ComponentName arg0, boolean arg1);
+    boolean setRoamingCallDisabled(in android.content.ComponentName arg0, boolean arg1);
+    boolean isRoamingCallDisabled(in android.content.ComponentName arg0);
+    boolean setIncomingThirdCallDisabled(in android.content.ComponentName arg0, boolean arg1);
+    boolean isInComingThirdCallDisabled(in android.content.ComponentName arg0);
+    android.os.Bundle setDefaultVoiceCard(in android.content.ComponentName arg0, int arg1);
+    int getDefaultVoiceCard(in android.content.ComponentName arg0);
+    void setSlotTwoDisabled(boolean arg0);
+    boolean isSlotTwoDisabled();
+    void setSlotDisabled(in android.content.ComponentName arg0, int arg1, boolean arg2);
+    boolean isSlotDisabled(in android.content.ComponentName arg0, int arg1);
+    void answerRingingCall();
+    long propGetSms2LimitationTime(boolean arg0);
+    long propGetSms1LimitationTime(boolean arg0);
+    boolean setSlotOneSmsLimitation(in android.content.ComponentName arg0, boolean arg1, int arg2, int arg3);
+    boolean setSlotTwoSmsLimitation(in android.content.ComponentName arg0, boolean arg1, int arg2, int arg3);
+    void addPreciseCallStateChangedCallback(in android.os.customize.IOplusPreciseCallStateChangedInnerCallback arg0);
+    void removePreciseCallStateChangedCallback(in android.os.customize.IOplusPreciseCallStateChangedInnerCallback arg0);
+}

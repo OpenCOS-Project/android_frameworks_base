@@ -91,7 +91,7 @@ import java.util.Locale;
  * <pre>Configuration config = getResources().getConfiguration();</pre>
  */
 @RavenwoodKeepWholeClass
-public final class Configuration implements Parcelable, Comparable<Configuration> {
+public final class Configuration extends OplusBaseConfiguration implements Parcelable, Comparable<Configuration> {
     /** @hide */
     public static final Configuration EMPTY = new Configuration();
 

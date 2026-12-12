@@ -339,6 +339,8 @@ import com.android.internal.policy.PhoneLayoutInflater;
 import com.android.internal.telecom.TelecomDependencies;
 import com.android.internal.util.Preconditions;
 import com.android.modules.utils.ravenwood.RavenwoodHelper;
+import com.oplus.os.LinearmotorVibrator;
+import com.oplus.screenshot.OplusScreenshotManager;
 
 import java.util.Map;
 import java.util.Objects;
@@ -966,6 +968,20 @@ public final class SystemServiceRegistry {
             @Override
             public Vibrator createService(ContextImpl ctx) {
                 return new SystemVibrator(ctx);
+            }});
+
+        registerService("linearmotor", LinearmotorVibrator.class,
+                new CachedServiceFetcher<LinearmotorVibrator>() {
+            @Override
+            public LinearmotorVibrator createService(ContextImpl ctx) {
+                return new LinearmotorVibrator(ctx);
+            }});
+
+        registerService("color_screenshot", OplusScreenshotManager.class,
+                new CachedServiceFetcher<OplusScreenshotManager>() {
+            @Override
+            public OplusScreenshotManager createService(ContextImpl ctx) {
+                return OplusScreenshotManager.getInstance();
             }});
 
         if (assistSettingsPrivacyImprovementsEnabled()) {

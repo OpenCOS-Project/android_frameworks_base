@@ -1656,6 +1656,10 @@ public final class SystemServer implements Dumpable {
             ServiceManager.addService("scheduling_policy", new SchedulingPolicyService());
             t.traceEnd();
 
+            t.traceBegin("StartOplusLauncherServices");
+            OplusLauncherServices.publish(context);
+            t.traceEnd();
+
             if (com.android.server.ui_latency_stats.Flags.uiLatencyStatsService()) {
                 t.traceBegin("StartUiLatencyStatsService");
                 mSystemServiceManager.startService(

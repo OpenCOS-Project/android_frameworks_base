@@ -442,6 +442,7 @@ stubs_defaults {
         "--error UnflaggedApi",
         "--error UnhiddenSystemApi",
         "--force-convert-to-warning-nullability-annotations +*:-android.*:+android.icu.*:-dalvik.*",
+        "--hide-annotation android.annotation.Hide",
         // Disable CallbackInterface, as Java 8 default interface methods avoid the extensibility
         // issue interfaces had previously.
         "--hide CallbackInterface",

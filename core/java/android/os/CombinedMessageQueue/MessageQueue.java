@@ -68,6 +68,9 @@ import java.util.concurrent.locks.ReentrantLock;
 @RavenwoodKeepWholeClass
 @RavenwoodRedirectionClass("MessageQueue_ravenwood")
 public final class MessageQueue {
+    @android.annotation.Hide
+    public IMessageQueueExt mMessageQueueExt = IMessageQueueExt.EMPTY;
+
     private static final String TAG = "MessageQueue";
     private static final String TAG_L = "LegacyMessageQueue";
     private static final String TAG_C = "ConcurrentMessageQueue";

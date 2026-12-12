@@ -1943,6 +1943,11 @@ public class Build {
     public static final boolean IS_ARC =
             SystemProperties.getBoolean("ro.boot.container", false);
 
+    @android.annotation.Hide
+    public static final boolean IS_AGING_VERSION =
+            SystemProperties.getBoolean("ro.config.oplus_launcher", false)
+                    && "1".equals(SystemProperties.get("persist.sys.agingtest", "0"));
+
     /**
      * Specifies whether the permissions needed by a legacy app should be
      * reviewed before any of its components can run. A legacy app is one

@@ -48,6 +48,9 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 @RavenwoodKeepWholeClass
 public final class MessageQueue {
+    @android.annotation.Hide
+    public IMessageQueueExt mMessageQueueExt = IMessageQueueExt.EMPTY;
+
     private static final String TAG = "MessageQueue";
     private static final boolean DEBUG = false;
     private static final boolean TRACE = false;

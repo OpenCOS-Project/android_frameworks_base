@@ -1473,6 +1473,44 @@ public class Process {
     public static final native int getThreadPriority(int tid)
             throws IllegalArgumentException;
 
+    @android.annotation.Hide
+    public static final int[] ocdSetQosLevel(int qos, int tid, boolean needMax, boolean init) {
+        int priority = switch (qos) {
+            case 1 -> THREAD_PRIORITY_LOWEST;
+            case 2 -> THREAD_PRIORITY_BACKGROUND;
+            case 3 -> THREAD_PRIORITY_DEFAULT;
+            case 4 -> THREAD_PRIORITY_FOREGROUND;
+            case 5 -> THREAD_PRIORITY_TOP_APP_BOOST;
+            default -> Integer.MAX_VALUE;
+        };
+        if (tid < 0) {
+            tid = myTid();
+        }
+        try {
+            int previous = getThreadPriority(tid);
+            if (priority != Integer.MAX_VALUE && priority != previous
+                    && (!needMax || priority < previous)) {
+                setThreadPriority(tid, priority);
+                return new int[] {1, previous};
+            }
+        } catch (IllegalArgumentException | SecurityException ignored) {
+        }
+        return new int[] {0, Integer.MAX_VALUE};
+    }
+
+    @android.annotation.Hide
+    public static final boolean ocdPriorityReset(int oldNice, int oldQos, int tid) {
+        if (oldNice < THREAD_PRIORITY_URGENT_AUDIO || oldNice > THREAD_PRIORITY_LOWEST) {
+            return false;
+        }
+        try {
+            setThreadPriority(tid < 0 ? myTid() : tid, oldNice);
+            return true;
+        } catch (IllegalArgumentException | SecurityException ignored) {
+            return false;
+        }
+    }
+
     /**
      * Return the current scheduling policy of a thread, based on Linux.
      *

@@ -63,6 +63,9 @@ import java.util.concurrent.locks.LockSupport;
 @RavenwoodKeepWholeClass
 @RavenwoodRedirectionClass("MessageQueue_ravenwood")
 public final class MessageQueue {
+    @android.annotation.Hide
+    public IMessageQueueExt mMessageQueueExt = IMessageQueueExt.EMPTY;
+
     private static final String TAG_L = "LegacyMessageQueue";
     private static final String TAG_D = "DeliQueue";
     private static final boolean DEBUG = false;

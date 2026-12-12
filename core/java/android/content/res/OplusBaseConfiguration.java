@@ -4,13 +4,13 @@ import oplus.content.res.OplusExtraConfiguration;
 
 /** @hide */
 public class OplusBaseConfiguration {
-    private final OplusExtraConfiguration mExtraConfiguration =
+    public OplusExtraConfiguration mOplusExtraConfiguration =
             new OplusExtraConfiguration();
 
     public OplusBaseConfiguration() {
     }
 
     public OplusExtraConfiguration getOplusExtraConfiguration() {
-        return mExtraConfiguration;
+        return mOplusExtraConfiguration;
     }
 }

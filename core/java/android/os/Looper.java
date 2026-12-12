@@ -85,6 +85,15 @@ public final class Looper {
 
     private static final String TAG = "Looper";
 
+    private static final class LooperStaticWrapper implements ILooperStaticWrapper {
+        static final LooperStaticWrapper INSTANCE = new LooperStaticWrapper();
+    }
+
+    @android.annotation.Hide
+    public static ILooperStaticWrapper getLooperStaticWrapper() {
+        return LooperStaticWrapper.INSTANCE;
+    }
+
     private static class NoImagePreloadHolder {
         // Enable/Disable verbose logging with a system prop. e.g.
         // adb shell 'setprop log.looper.slow.verbose false && stop && start'

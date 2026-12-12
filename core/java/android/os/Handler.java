@@ -1031,6 +1031,11 @@ public class Handler {
         return mLooper;
     }
 
+    @android.annotation.Hide
+    public IHandlerWrapper getHandlerWrapper() {
+        return () -> () -> mQueue.mMessageQueueExt.getOCDMessageQueueObj();
+    }
+
     public final void dump(@NonNull Printer pw, @NonNull String prefix) {
         pw.println(prefix + this + " @ " + SystemClock.uptimeMillis());
         if (mLooper == null) {

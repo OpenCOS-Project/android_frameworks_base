@@ -2133,7 +2133,7 @@ public interface WindowManager extends ViewManager {
         return Math.max(Math.min(scale, 20), 0);
     }
 
-    public static class LayoutParams extends ViewGroup.LayoutParams implements Parcelable {
+    public static class LayoutParams extends OplusBaseLayoutParams implements Parcelable {
         /**
          * X position for this window.  With the default gravity it is ignored.
          * When using {@link Gravity#LEFT} or {@link Gravity#START} or {@link Gravity#RIGHT} or
@@ -5532,6 +5532,7 @@ public interface WindowManager extends ViewManager {
                 out.writeBoolean(mIsFrameRatePowerSavingsBalanced);
             }
             out.writeInt(renderingHints);
+            super.writeToParcel(out, parcelableFlags);
         }
 
         public static final @android.annotation.NonNull Parcelable.Creator<LayoutParams> CREATOR
@@ -5610,6 +5611,7 @@ public interface WindowManager extends ViewManager {
                 mIsFrameRatePowerSavingsBalanced = in.readBoolean();
             }
             renderingHints = in.readInt();
+            super.readFromParcel(in);
         }
 
         @SuppressWarnings({"PointlessBitwiseExpression"})
@@ -5675,7 +5677,7 @@ public interface WindowManager extends ViewManager {
         private int[] mCompatibilityParamsBackup = null;
 
         public final int copyFrom(LayoutParams o) {
-            int changes = 0;
+            int changes = super.copyFrom(o);
 
             if (width != o.width) {
                 width = o.width;

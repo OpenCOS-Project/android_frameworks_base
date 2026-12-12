@@ -683,7 +683,7 @@ import java.util.function.Consumer;
  * of all possible flags.
  */
 @android.ravenwood.annotation.RavenwoodKeepWholeClass
-public class Intent implements Parcelable, Cloneable {
+public class Intent extends OplusBaseIntent implements Parcelable, Cloneable {
     private static final String TAG = "Intent";
     private static final String ATTR_ACTION = "action";
     private static final String TAG_CATEGORIES = "categories";
@@ -8190,6 +8190,7 @@ public class Intent implements Parcelable, Cloneable {
     }
 
     private Intent(Intent o, @CopyMode int copyMode) {
+        super(o, copyMode);
         this.mAction = o.mAction;
         this.mData = o.mData;
         this.mType = o.mType;
@@ -8262,6 +8263,7 @@ public class Intent implements Parcelable, Cloneable {
                 .setPackage(this.mPackage)
                 .setComponent(this.mComponent)
                 .setFlags(this.mFlags & IMMUTABLE_FLAGS);
+        clone.copyOplusFields(this);
         if (this.mClipData != null) {
             clone.setClipData(this.mClipData.cloneOnlyUriItems());
         }
@@ -11900,7 +11902,7 @@ public class Intent implements Parcelable, Cloneable {
      */
     @FillInFlags
     public int fillIn(@NonNull Intent other, @FillInFlags int flags) {
-        int changes = 0;
+        int changes = super.fillIn(other, flags);
         boolean mayHaveCopiedUris = false;
         if (other.mAction != null
                 && (mAction == null || (flags&FILL_IN_ACTION) != 0)) {
@@ -12987,6 +12989,7 @@ public class Intent implements Parcelable, Cloneable {
                 }
             }
         }
+        super.writeToParcel(out, flags);
     }
 
     public static final @android.annotation.NonNull Parcelable.Creator<Intent> CREATOR
@@ -13063,6 +13066,7 @@ public class Intent implements Parcelable, Cloneable {
                 }
             }
         }
+        super.readFromParcel(in);
     }
 
     /**

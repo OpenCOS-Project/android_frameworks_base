@@ -2,7 +2,7 @@ package android.os.customize;
 
 /** @hide */
 interface IOplusCustomizeSettingsManagerService {
-    oneway boolean turnOnProtectEyes(in android.content.ComponentName arg0, boolean arg1);
+    boolean turnOnProtectEyes(in android.content.ComponentName arg0, boolean arg1);
     boolean isProtectEyesOn(in android.content.ComponentName arg0);
     boolean setSIMLockDisabled(in android.content.ComponentName arg0, boolean arg1);
     boolean isSIMLockDisabled(in android.content.ComponentName arg0);

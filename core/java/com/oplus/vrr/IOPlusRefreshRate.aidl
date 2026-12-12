@@ -1,5 +1,7 @@
 package com.oplus.vrr;
 
+import Bundle;
+
 /** @hide */
 interface IOPlusRefreshRate {
     void setExternalRefreshRateStatus(int status);
@@ -16,7 +18,7 @@ interface IOPlusRefreshRate {
     float getPreferredFrameRate(String packageName, String activity);
     boolean hasFlickerRisk();
     void updateAccelerationPkgName(String packageName, int a, int b);
-    void setTgpaGameData(in android.os.Bundle data);
+    void setTgpaGameData(in Bundle data);
     boolean isGameAccelerationScene();
     boolean isWhiteListGame(String packageName);
     List<String> getList(int type);
@@ -54,7 +56,7 @@ interface IOPlusRefreshRate {
     void unregisterDirectorStateCallback(com.oplus.vrr.IOPlusDirectorStateCallback callback);
     boolean inSrWhiteList(String packageName);
     boolean getAppLimitFpsCapability();
-    boolean setFrameRateWithToken(float rate, String packageName, String activity, int mode, in android.os.IBinder token);
+    boolean setFrameRateWithToken(float rate, String packageName, String activity, int mode, in IBinder token);
     void setGamePkgName(String packageName);
     void notifyUiMode(int mode);
     void setActivePhysicalDisplayId(long id);
@@ -63,16 +65,16 @@ interface IOPlusRefreshRate {
     int setDsrState(String feature, boolean enabled);
     void setPanelScaleUpState(int state);
     void setDynamicTeStatus(int status);
-    boolean setFrameRateTargetControlWithToken(float rate, String packageName, boolean a, String b, in android.os.IBinder token);
+    boolean setFrameRateTargetControlWithToken(float rate, String packageName, boolean a, String b, in IBinder token);
     boolean isCheckOplusTest(String packageName);
     void initSinglePulseOnSwitchUser();
-    void skipEnableSyntheticVsyncWithToken(boolean enabled, in android.os.IBinder token);
+    void skipEnableSyntheticVsyncWithToken(boolean enabled, in IBinder token);
     void setTsSmoothProcInfoByCosa(String info);
-    void setGameFilterWithToken(int filter, in android.os.IBinder token);
+    void setGameFilterWithToken(int filter, in IBinder token);
     oneway void setVsyncAppOffset(boolean enabled, int a, int b);
     String getRefreshRateInfo();
-    void setGameBattleStatusWithToken(boolean status, String packageName, in android.os.IBinder token);
-    void setAbutmentModeWithToken(boolean mode, in android.os.IBinder token);
+    void setGameBattleStatusWithToken(boolean status, String packageName, in IBinder token);
+    void setAbutmentModeWithToken(boolean mode, in IBinder token);
     String getICCapability(int type, String feature);
     int setICFunctionState(int type, String feature, int a, int b, String c);
     void registerOplusICCallback(int type, String feature, com.oplus.vrr.IOPlusMEMCCallback callback);

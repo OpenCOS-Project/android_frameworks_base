@@ -1,5 +1,7 @@
 package com.oplus.osense;
 
+import Bundle;
+
 import com.oplus.osense.eventinfo.EventConfig;
 import com.oplus.osense.eventinfo.IOsenseEventCallback;
 import com.oplus.osense.info.OsenseCtrlDataRequest;
@@ -10,9 +12,9 @@ import com.oplus.osense.uaf.ISceneListener;
 
 /** @hide */
 interface IOsenseResManager {
-    oneway void athenaReqSceneAction(String scene, in android.os.Bundle data);
-    oneway void updateConfig(String config, in android.os.Bundle data);
-    oneway void osenseSetSceneAction(in android.os.Bundle data);
+    oneway void athenaReqSceneAction(String scene, in Bundle data);
+    oneway void updateConfig(String config, in Bundle data);
+    oneway void osenseSetSceneAction(in Bundle data);
     oneway void osenseClrSceneAction(String scene, long id);
     oneway void osenseSetNotification(String packageName, in com.oplus.osense.info.OsenseNotifyRequest request);
     oneway void osenseSetCtrlData(String packageName, in com.oplus.osense.info.OsenseCtrlDataRequest request);
@@ -24,14 +26,14 @@ interface IOsenseResManager {
     int unregisterEventCallback(com.oplus.osense.eventinfo.IOsenseEventCallback callback);
     void notifyProcessTerminate(in int[] pids, String packageName);
     void notifyProcessTerminateFinish(com.oplus.osense.eventinfo.IOsenseEventCallback callback);
-    oneway void requestSceneAction(in android.os.Bundle data);
-    void requestSysResource(int resource, in android.os.Bundle data);
+    oneway void requestSceneAction(in Bundle data);
+    void requestSysResource(int resource, in Bundle data);
     void releaseSysResource(int resource);
-    oneway void reportEvent(int event, in android.os.Bundle data);
+    oneway void reportEvent(int event, in Bundle data);
     void registerScene(int scene, com.oplus.osense.uaf.ISceneListener listener);
     void unregisterScene(int scene, com.oplus.osense.uaf.ISceneListener listener);
-    void reportKeyThread(String packageName, int tid, int type, in android.os.Bundle data);
-    void removeKeyThread(String packageName, int tid, in android.os.Bundle data);
+    void reportKeyThread(String packageName, int tid, int type, in Bundle data);
+    void removeKeyThread(String packageName, int tid, in Bundle data);
     void setHookKeyThread(String a, String b, int c, int d, in int[] e);
     boolean isUafKeyThreadEnabled();
     boolean isUafEnabled();
@@ -45,7 +47,7 @@ interface IOsenseResManager {
     void requestInstantCpuLoad();
     void releaseInstantCpuLoad();
     boolean updateDozeWhitelist(String packageName, in List<String> list, boolean enabled);
-    boolean requestSceneActionSync(in android.os.Bundle data);
-    android.os.Bundle getOmqConfigAndRegisterListener();
+    boolean requestSceneActionSync(in Bundle data);
+    Bundle getOmqConfigAndRegisterListener();
     oneway void unregisterOmqConfigListener();
 }

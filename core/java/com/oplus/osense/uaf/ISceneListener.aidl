@@ -1,6 +1,6 @@
 package com.oplus.osense.uaf;
 
-import Bundle;
+import android.os.Bundle;
 
 /** @hide */
 oneway interface ISceneListener {

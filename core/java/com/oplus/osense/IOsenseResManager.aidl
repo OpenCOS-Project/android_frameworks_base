@@ -1,6 +1,6 @@
 package com.oplus.osense;
 
-import Bundle;
+import android.os.Bundle;
 
 import com.oplus.osense.eventinfo.EventConfig;
 import com.oplus.osense.eventinfo.IOsenseEventCallback;

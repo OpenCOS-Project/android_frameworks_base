@@ -1,6 +1,6 @@
 package com.oplus.globalgesture;
 
-import Bundle;
+import android.os.Bundle;
 
 /** @hide */
 oneway interface IOplusGlobalGestureObserver {

@@ -1,6 +1,6 @@
 package com.oplus.vrr;
 
-import Bundle;
+import android.os.Bundle;
 
 /** @hide */
 interface IOPlusRefreshRate {

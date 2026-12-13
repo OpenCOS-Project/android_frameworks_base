@@ -44,6 +44,8 @@ static const char* kPathAllowlist[] = {
         "/sys/kernel/debug/tracing/trace_marker",
         "/sys/kernel/tracing/trace_marker",
         "/system/framework/framework-res.apk",
+        "/system_ext/framework/oplus-framework-res.apk",
+        "/system/system_ext/framework/oplus-framework-res.apk",
         "/dev/urandom",
         "/dev/dri/renderD129", // Fixes b/31172436
         "/dev/stune/foreground/tasks",

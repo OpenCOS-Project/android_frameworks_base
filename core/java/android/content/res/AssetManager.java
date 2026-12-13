@@ -50,6 +50,7 @@ import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.content.om.OverlayConfig;
 import com.android.internal.ravenwood.RavenwoodHelperBridge;
 
+import java.io.File;
 import java.io.FileDescriptor;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -84,6 +85,8 @@ public final class AssetManager implements AutoCloseable {
     public static final String FRAMEWORK_APK_PATH = getFrameworkApkPath();
     private static final String FRAMEWORK_APK_PATH_DEVICE = "/system/framework/framework-res.apk";
     private static final String FRAMEWORK_APK_PATH_RAVENWOOD = "ravenwood-data/framework-res.apk";
+    private static final String OPLUS_FRAMEWORK_APK_PATH =
+            "/system_ext/framework/oplus-framework-res.apk";
 
     private static final Object sSync = new Object();
 
@@ -284,9 +287,19 @@ public final class AssetManager implements AutoCloseable {
             final ArrayList<ApkAssets> apkAssets = new ArrayList<>();
             apkAssets.add(ApkAssets.loadFromPath(frameworkPath, ApkAssets.PROPERTY_SYSTEM));
 
+            final boolean isRavenwood = RavenwoodHelperBridge.getInstance().isRunningOnRavenwood();
+            if (!isRavenwood && FRAMEWORK_APK_PATH_DEVICE.equals(frameworkPath)
+                    && new File(OPLUS_FRAMEWORK_APK_PATH).isFile()) {
+                try {
+                    apkAssets.add(ApkAssets.loadFromPath(
+                            OPLUS_FRAMEWORK_APK_PATH, ApkAssets.PROPERTY_SYSTEM));
+                } catch (IOException e) {
+                    Log.w(TAG, "Failed to load " + OPLUS_FRAMEWORK_APK_PATH, e);
+                }
+            }
+
             // TODO(Ravenwood): overlay support?
-            final String[] systemIdmapPaths =
-                    RavenwoodHelperBridge.getInstance().isRunningOnRavenwood() ? new String[0] :
+            final String[] systemIdmapPaths = isRavenwood ? new String[0] :
                     OverlayConfig.getZygoteInstance().createImmutableFrameworkIdmapsInZygote();
             for (String idmapPath : systemIdmapPaths) {
                 apkAssets.add(ApkAssets.loadOverlayFromPath(idmapPath, ApkAssets.PROPERTY_SYSTEM));

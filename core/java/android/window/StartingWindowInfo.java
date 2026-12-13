@@ -210,6 +210,9 @@ public final class StartingWindowInfo implements Parcelable {
 
     public IBinder transitionToken;
 
+    /** @hide */
+    public IStartingWindowInfoExt mExt;
+
     /**
      * Notify windowless surface is created.
      * @param addedSurface Created surface.

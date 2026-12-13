@@ -195,6 +195,9 @@ public final class Choreographer {
         }
     };
 
+    /** @hide */
+    public IChoreographerExt mChoreographerExt;
+
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.P, trackingBug = 115609023)
     private final Object mLock = new Object();
 

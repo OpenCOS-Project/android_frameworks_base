@@ -250,6 +250,9 @@ public class RemoteAnimationTarget implements Parcelable {
 
     public int rotationChange;
 
+    /** @hide */
+    public IRemoteAnimationTargetExt mExt;
+
     public RemoteAnimationTarget(int taskId, int mode, SurfaceControl leash, boolean isTranslucent,
             Rect clipRect, Rect contentInsets, int prefixOrderIndex, Point position,
             Rect localBounds, Rect screenSpaceBounds,

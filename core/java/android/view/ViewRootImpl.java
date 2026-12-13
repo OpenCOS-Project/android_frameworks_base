@@ -2057,6 +2057,11 @@ public final class ViewRootImpl implements ViewParent,
         return mWindowAttributes.getTitle();
     }
 
+    /** @hide */
+    public IViewRootImplWrapper getWrapper() {
+        return null;
+    }
+
     /**
      * @return the width of the root view. Note that this will return {@code -1} until the first
      *         layout traversal, when the width is set.

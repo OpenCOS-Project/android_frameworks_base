@@ -3,7 +3,7 @@ package android.common;
 /** @hide */
 @android.annotation.Hide
 public interface IOplusCommonFactory {
-    static IOplusCommonFeature getFeature(IOplusCommonFeature feature, Object... params) {
+    default IOplusCommonFeature getFeature(IOplusCommonFeature feature, Object... params) {
         if (feature == null) {
             return null;
         }
@@ -16,6 +16,6 @@ public interface IOplusCommonFactory {
     default void verityParams(IOplusCommonFeature feature) {
     }
 
-    static void verityParamsType(String name, Object[] params, int count, Class<?>... types) {
+    default void verityParamsType(String name, Object[] params, int count, Class<?>... types) {
     }
 }

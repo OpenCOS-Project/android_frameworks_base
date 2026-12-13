@@ -34,7 +34,7 @@ public class OplusFeatureCache {
             }
             for (IOplusCommonFactory factory : sFactories) {
                 if (factory.isValid(index.ordinal())) {
-                    result = IOplusCommonFactory.getFeature(feature, params);
+                    result = factory.getFeature(feature, params);
                     if (result != null) {
                         break;
                     }

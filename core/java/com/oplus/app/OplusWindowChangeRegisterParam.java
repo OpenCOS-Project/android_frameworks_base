@@ -21,6 +21,10 @@ public class OplusWindowChangeRegisterParam implements Parcelable {
     }
 
     private OplusWindowChangeRegisterParam(Parcel in) {
+        mActivityList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
+        mTaskList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
+        mType = in.readInt();
+        mWindowList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
     }
 
     @Override
@@ -30,5 +34,23 @@ public class OplusWindowChangeRegisterParam implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeValue(mActivityList);
+        dest.writeValue(mTaskList);
+        dest.writeInt(mType);
+        dest.writeValue(mWindowList);
     }
+
+    public static final int FLAG_TYPE_ACTIVITY = 2;
+
+    public static final int FLAG_TYPE_TASK = 4;
+
+    public static final int FLAG_TYPE_WINDOW = 1;
+
+    public java.util.ArrayList mActivityList;
+
+    public java.util.ArrayList mTaskList;
+
+    public int mType;
+
+    public java.util.ArrayList mWindowList;
 }

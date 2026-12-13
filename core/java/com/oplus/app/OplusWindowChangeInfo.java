@@ -21,6 +21,10 @@ public class OplusWindowChangeInfo implements Parcelable {
     }
 
     private OplusWindowChangeInfo(Parcel in) {
+        mActivityList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
+        mExtentsion = (android.os.Bundle) in.readValue(getClass().getClassLoader());
+        mTaskInfoList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
+        mWindowList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
     }
 
     @Override
@@ -30,5 +34,17 @@ public class OplusWindowChangeInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeValue(mActivityList);
+        dest.writeValue(mExtentsion);
+        dest.writeValue(mTaskInfoList);
+        dest.writeValue(mWindowList);
     }
+
+    public java.util.ArrayList mActivityList;
+
+    public android.os.Bundle mExtentsion;
+
+    public java.util.ArrayList mTaskInfoList;
+
+    public java.util.ArrayList mWindowList;
 }

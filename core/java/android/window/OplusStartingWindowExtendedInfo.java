@@ -205,4 +205,28 @@ public class OplusStartingWindowExtendedInfo implements Parcelable {
                 + ", forcePreview=" + mForcePreview
                 + ", forceBigIcon=" + mForceBigIcon + "}";
     }
+
+    public final android.view.SurfaceControl A = null;
+
+    public final android.os.IBinder c = null;
+
+    public final boolean q = false;
+
+    public final boolean r = false;
+
+    public final android.graphics.Bitmap s = null;
+
+    public final boolean t = false;
+
+    public final boolean u = false;
+
+    public final boolean v = false;
+
+    public final boolean w = false;
+
+    public final boolean x = false;
+
+    public final boolean y = false;
+
+    public final boolean z = false;
 }

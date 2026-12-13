@@ -202,4 +202,28 @@ public class WindowOrganizer {
                     }
                 }
             };
+
+    /** @hide */
+    public void notifyRemoteInterrupt(android.os.IBinder arg0, android.os.IBinder arg1) {
+    }
+
+    /** @hide */
+    public void notifyStartCompleted(android.window.WindowContainerToken arg0, boolean arg1) {
+    }
+
+    /** @hide */
+    public void notifyTransitionLogicEnd(android.os.IBinder arg0) {
+    }
+
+    /** @hide */
+    public void notifyTransitionMerged(android.os.IBinder arg0, android.os.IBinder arg1) {
+    }
+
+    /** @hide */
+    public void notifyTransitionRemoveTask(android.os.IBinder arg0, android.os.IBinder arg1, int arg2) {
+    }
+
+    /** @hide */
+    public void setTriggerPreBootLimitSize(int arg0, android.os.IBinder arg1) {
+    }
 }

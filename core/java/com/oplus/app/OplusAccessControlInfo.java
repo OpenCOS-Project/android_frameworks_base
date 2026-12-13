@@ -22,6 +22,12 @@ public class OplusAccessControlInfo implements Parcelable {
     }
 
     private OplusAccessControlInfo(Parcel in) {
+        isEncrypted = in.readBoolean();
+        isHideIcon = in.readBoolean();
+        isHideInRecent = in.readBoolean();
+        isHideNotice = in.readBoolean();
+        mName = (java.lang.String) in.readValue(getClass().getClassLoader());
+        userId = in.readInt();
     }
 
     @Override
@@ -31,5 +37,23 @@ public class OplusAccessControlInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeBoolean(isEncrypted);
+        dest.writeBoolean(isHideIcon);
+        dest.writeBoolean(isHideInRecent);
+        dest.writeBoolean(isHideNotice);
+        dest.writeValue(mName);
+        dest.writeInt(userId);
     }
+
+    public boolean isEncrypted;
+
+    public boolean isHideIcon;
+
+    public boolean isHideInRecent;
+
+    public boolean isHideNotice;
+
+    public java.lang.String mName;
+
+    public int userId;
 }

@@ -31,4 +31,31 @@ public class OplusMediaEventFilter implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
     }
+
+    public void addDeviceId(java.lang.String arg0) {
+    }
+
+    public void addEventType(int arg0) {
+    }
+
+    public void addPlayerId(java.lang.String arg0) {
+    }
+
+    public java.util.List getDeviceIds() {
+        return mDeviceIds;
+    }
+
+    public java.util.List getEventTypes() {
+        return mEventTypes;
+    }
+
+    public java.util.List getPlayerIds() {
+        return mPlayerIds;
+    }
+
+    private java.util.List mDeviceIds;
+
+    private java.util.List mEventTypes;
+
+    private java.util.List mPlayerIds;
 }

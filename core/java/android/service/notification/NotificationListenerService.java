@@ -2335,7 +2335,14 @@ public abstract class NotificationListenerService extends Service {
                     && Objects.equals(mSensitiveContent, other.mSensitiveContent)
                     && Objects.equals(mSummarization, other.mSummarization);
         }
+    
+    /** @hide */
+    public float getRankingScore() {
+        return mRankingScore;
     }
+
+    private float mRankingScore;
+}
 
     /**
      * Provides access to ranking information on currently active

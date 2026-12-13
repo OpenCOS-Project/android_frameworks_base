@@ -23,4 +23,6 @@ public final class OplusBaseLayoutParamsAddon {
     public static void setOplusFlags(LayoutParams params, int flags) {
         params.oplusFlags = flags;
     }
+
+    public static final android.view.OplusBaseLayoutParamsAddon INSTANCE = new OplusBaseLayoutParamsAddon();
 }

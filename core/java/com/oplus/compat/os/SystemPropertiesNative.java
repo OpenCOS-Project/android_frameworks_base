@@ -17,4 +17,14 @@ public class SystemPropertiesNative {
     public static long getLong(String key, long def) {
         return android.os.SystemProperties.getLong(key, def);
     }
+
+    public static java.lang.String get(java.lang.String arg0) {
+        return "";
+    }
+
+    public static void set(java.lang.String arg0, java.lang.String arg1) {
+    }
+
+    private static void setCompat(java.lang.String arg0, java.lang.String arg1) {
+    }
 }

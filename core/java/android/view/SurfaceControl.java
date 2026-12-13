@@ -5915,7 +5915,12 @@ public final class SurfaceControl implements Parcelable {
                         return new Transaction[size];
                     }
                 };
+    
+    /** @hide */
+    public android.view.SurfaceControl.Transaction setVfxAnimation(android.view.SurfaceControl arg0, java.util.List arg1) {
+        return this;
     }
+}
 
     /**
      * A debugging utility subclass of SurfaceControl.Transaction. At construction

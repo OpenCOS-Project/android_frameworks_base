@@ -21,6 +21,9 @@ public class OplusCastScreenState implements Parcelable {
     }
 
     private OplusCastScreenState(Parcel in) {
+        castName = (java.lang.String) in.readValue(getClass().getClassLoader());
+        castState = in.readInt();
+        extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
     }
 
     @Override
@@ -30,5 +33,20 @@ public class OplusCastScreenState implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeValue(castName);
+        dest.writeInt(castState);
+        dest.writeValue(extension);
     }
+
+    public static final int FINISHED = 3;
+
+    public static final int INITIALIZING = 1;
+
+    public static final int RUNNING = 2;
+
+    public java.lang.String castName;
+
+    public int castState;
+
+    public android.os.Bundle extension;
 }

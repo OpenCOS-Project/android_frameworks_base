@@ -81,4 +81,6 @@ oneway interface IRemoteTransition {
      * @param aborted Whether the transition is aborted or not.
      */
     void onTransitionConsumed(in IBinder transition, in boolean aborted);
+
+    void onTransitionAbort();
 }

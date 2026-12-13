@@ -51,4 +51,7 @@ public class UserSwitchObserver extends IUserSwitchObserver.Stub {
 
     @Override
     public void onLockedBootComplete(int newUserId) throws RemoteException {}
+
+    public void onBeforeUserSwitching(int arg0) {
+    }
 }

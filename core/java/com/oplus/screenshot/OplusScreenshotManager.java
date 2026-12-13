@@ -90,4 +90,22 @@ public class OplusScreenshotManager {
     public void stopLongshot() {
         mLongshotMode = false;
     }
+
+    public static final java.lang.String GLOBAL_ACTION_VISIBLE = "global_action_visible";
+
+    public static final java.lang.String NAVIGATIONBAR_VISIBLE = "navigationbar_visible";
+
+    public static final java.lang.String SCREENSHOT_DIRECTION = "screenshot_direction";
+
+    public static final java.lang.String SCREENSHOT_ORIENTATION = "screenshot_orientation";
+
+    public static final java.lang.String SCREENSHOT_SOURCE = "screenshot_source";
+
+    public static final java.lang.String STATUSBAR_VISIBLE = "statusbar_visible";
+
+    public void notifyOverScroll(com.oplus.screenshot.OplusLongshotEvent arg0) {
+    }
+
+    public void reportLongshotDumpResult(com.oplus.screenshot.OplusLongshotDump arg0) {
+    }
 }

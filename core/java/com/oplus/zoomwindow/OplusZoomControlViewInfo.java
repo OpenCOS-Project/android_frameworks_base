@@ -21,6 +21,9 @@ public class OplusZoomControlViewInfo implements Parcelable {
     }
 
     private OplusZoomControlViewInfo(Parcel in) {
+        cvActionFlag = in.readInt();
+        cvRectMap = (java.util.Map) in.readValue(getClass().getClassLoader());
+        extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
     }
 
     @Override
@@ -30,5 +33,24 @@ public class OplusZoomControlViewInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(cvActionFlag);
+        dest.writeValue(cvRectMap);
+        dest.writeValue(extension);
+    }
+
+    public int cvActionFlag;
+
+    public java.util.Map cvRectMap;
+
+    public android.os.Bundle extension;
+
+    public void clear() {
+    }
+
+    public void copyFrom(com.oplus.zoomwindow.OplusZoomControlViewInfo arg0) {
+    }
+
+    public boolean isEmpty() {
+        return false;
     }
 }

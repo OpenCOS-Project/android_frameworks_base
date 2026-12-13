@@ -31,4 +31,19 @@ public class OplusLongshotEvent implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
     }
+
+    public OplusLongshotEvent(java.lang.String arg0, int arg1, boolean arg2) {
+        this.mSource = arg0;
+        this.mOffset = arg1;
+        this.mIsOverScroll = arg2;
+    }
+
+    public void readFromParcel(android.os.Parcel arg0) {
+    }
+
+    private boolean mIsOverScroll;
+
+    private int mOffset;
+
+    private java.lang.String mSource;
 }

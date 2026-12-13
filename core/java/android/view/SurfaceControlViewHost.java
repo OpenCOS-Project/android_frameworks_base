@@ -781,4 +781,11 @@ public class SurfaceControlViewHost {
             return layoutParams;
         }
     }
+
+    /** @hide */
+    public SurfaceControlViewHost(android.content.Context arg0, android.view.Display arg1, android.os.IBinder arg2, java.lang.String arg3) {
+        mViewRoot = null;
+        mWm = null;
+        mOwnsSurfaceControl = false;
+    }
 }

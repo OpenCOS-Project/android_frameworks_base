@@ -66,4 +66,22 @@ public class OplusScreenCapture {
         public void writeToParcel(Parcel dest, int flags) {
         }
     }
+
+    /** @hide */
+    public static class ScreenshotHardwareBuffer {
+        public ScreenshotHardwareBuffer() {
+        }
+    }
+
+    public com.oplus.screenshot.OplusScreenCapture.ScreenshotHardwareBuffer captureDisplay(com.oplus.screenshot.OplusScreenCapture.DisplayCaptureArgs arg0) {
+        return null;
+    }
+
+    public com.oplus.screenshot.OplusScreenCapture.ScreenshotHardwareBuffer captureLayers(com.oplus.screenshot.OplusScreenCapture.LayerCaptureArgs arg0) {
+        return null;
+    }
+
+    public static com.oplus.screenshot.OplusScreenCapture getInstance() {
+        return null;
+    }
 }

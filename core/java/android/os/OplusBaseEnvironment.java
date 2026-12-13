@@ -90,4 +90,6 @@ public class OplusBaseEnvironment {
     public static boolean isWhiteListMcp() {
         return false;
     }
+
+    public static final boolean NOT_ALLOW_EXT4_ACCESS = true;
 }

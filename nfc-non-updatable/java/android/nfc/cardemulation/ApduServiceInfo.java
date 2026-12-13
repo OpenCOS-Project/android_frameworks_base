@@ -1270,4 +1270,27 @@ public final class ApduServiceInfo implements Parcelable {
 
         return true;
     }
+
+    /** @hide */
+    public ApduServiceInfo(android.content.pm.ResolveInfo arg0, boolean arg1, java.lang.String arg2, java.util.ArrayList arg3, java.util.ArrayList arg4, boolean arg5, int arg6, int arg7, java.lang.String arg8, java.lang.String arg9, java.lang.String arg10) {
+        this.mService = arg0;
+        this.mDescription = arg2;
+        this.mOnHost = arg1;
+        this.mStaticOffHostName = arg8;
+        this.mStaticAidGroups = new java.util.HashMap<>();
+        this.mDynamicAidGroups = new java.util.HashMap<>();
+        this.mAutoTransact = new java.util.HashMap<>();
+        this.mAutoTransactPatterns = new java.util.HashMap<>();
+        this.mBannerResourceId = arg6;
+        this.mUid = arg7;
+        this.mSettingsActivityName = arg9;
+    }
+
+    /** @hide */
+    public void setOrReplaceDynamicAidGroup(android.nfc.cardemulation.AidGroup arg0) {
+    }
+
+    /** @hide */
+    public void unsetOffHostSecureElement() {
+    }
 }

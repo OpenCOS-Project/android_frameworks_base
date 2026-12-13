@@ -44,4 +44,7 @@ public abstract class RemoteTransitionStub extends IRemoteTransition.Stub {
     @Override
     public void onTransitionConsumed(IBinder transition, boolean aborted)
             throws RemoteException {}
+
+    @Override
+    public void onTransitionAbort() throws RemoteException {}
 }

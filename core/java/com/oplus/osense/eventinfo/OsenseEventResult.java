@@ -32,4 +32,26 @@ public class OsenseEventResult implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
     }
+
+    public OsenseEventResult(int arg0, int arg1, android.os.Bundle arg2) {
+        this.mExtraData = arg2;
+    }
+
+    public int getEventStateType() {
+        return mEventStateType;
+    }
+
+    public int getEventType() {
+        return mEventType;
+    }
+
+    public android.os.Bundle getExtraData() {
+        return mExtraData;
+    }
+
+    private int mEventStateType;
+
+    private int mEventType;
+
+    private android.os.Bundle mExtraData;
 }

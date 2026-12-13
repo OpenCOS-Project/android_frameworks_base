@@ -21,6 +21,9 @@ public class OplusScreenShotResult implements Parcelable {
     }
 
     private OplusScreenShotResult(Parcel in) {
+        mColorSpaceNamed = in.readInt();
+        mContainsSecureLayers = in.readBoolean();
+        mHardwareBuffer = (android.hardware.HardwareBuffer) in.readValue(getClass().getClassLoader());
     }
 
     @Override
@@ -30,5 +33,20 @@ public class OplusScreenShotResult implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(mColorSpaceNamed);
+        dest.writeBoolean(mContainsSecureLayers);
+        dest.writeValue(mHardwareBuffer);
+    }
+
+    public int mColorSpaceNamed;
+
+    public boolean mContainsSecureLayers;
+
+    public android.hardware.HardwareBuffer mHardwareBuffer;
+
+    public OplusScreenShotResult(com.oplus.app.OplusScreenShotResult arg0) {
+        this.mColorSpaceNamed = arg0.mColorSpaceNamed;
+        this.mContainsSecureLayers = arg0.mContainsSecureLayers;
+        this.mHardwareBuffer = arg0.mHardwareBuffer;
     }
 }

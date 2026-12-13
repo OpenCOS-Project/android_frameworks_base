@@ -201,4 +201,12 @@ public class FingerprintSensorPropertiesInternal extends SensorPropertiesInterna
     public String toString() {
         return "ID: " + sensorId + ", Strength: " + sensorStrength + ", Type: " + sensorType;
     }
+
+    public FingerprintSensorPropertiesInternal(int arg0, int arg1, int arg2, java.util.List arg3, int arg4, boolean arg5, boolean arg6, java.util.List arg7) {
+        super(arg0, arg1, arg4, arg7, arg5, arg6);
+        this.sensorType = arg2;
+        this.mSensorLocations = arg3;
+        this.halControlsIllumination = arg5;
+        this.halHandlesDisplayTouches = false;
+    }
 }

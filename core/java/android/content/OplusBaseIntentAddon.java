@@ -13,4 +13,6 @@ public final class OplusBaseIntentAddon {
     public static int getCallingUid(Intent intent) {
         return intent.getCallingUid();
     }
+
+    public static final android.content.OplusBaseIntentAddon INSTANCE = new OplusBaseIntentAddon();
 }

@@ -21,6 +21,13 @@ public class OplusAppEnterInfo implements Parcelable {
     }
 
     private OplusAppEnterInfo(Parcel in) {
+        extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
+        firstStart = in.readBoolean();
+        intent = (android.content.Intent) in.readValue(getClass().getClassLoader());
+        launchedFromPackage = (java.lang.String) in.readValue(getClass().getClassLoader());
+        multiApp = in.readBoolean();
+        targetName = (java.lang.String) in.readValue(getClass().getClassLoader());
+        windowMode = in.readInt();
     }
 
     @Override
@@ -30,5 +37,30 @@ public class OplusAppEnterInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeValue(extension);
+        dest.writeBoolean(firstStart);
+        dest.writeValue(intent);
+        dest.writeValue(launchedFromPackage);
+        dest.writeBoolean(multiApp);
+        dest.writeValue(targetName);
+        dest.writeInt(windowMode);
     }
+
+    public static final int SWITCH_TYPE_ACTIVITY = 1;
+
+    public static final int SWITCH_TYPE_APP = 2;
+
+    public android.os.Bundle extension;
+
+    public boolean firstStart;
+
+    public android.content.Intent intent;
+
+    public java.lang.String launchedFromPackage;
+
+    public boolean multiApp;
+
+    public java.lang.String targetName;
+
+    public int windowMode;
 }

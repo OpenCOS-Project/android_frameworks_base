@@ -46,6 +46,8 @@ public class BitmapFactory {
     private static final int DECODE_BUFFER_SIZE = 16 * 1024;
 
     public static class Options {
+        /** @hide */
+    public boolean disableMT;
         /**
          * Create a default Options object, which if left unchanged will give
          * the same result from the decoder as if null were passed.

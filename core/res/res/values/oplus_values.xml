@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <item type="id" name="app_name_divider" />
+  <item type="id" name="conversation_header" />
+  <item type="id" name="conversation_text" />
+  <item type="id" name="custom_container" />
+  <item type="id" name="enter_pin_section" />
+  <item type="id" name="feedback" />
+  <item type="id" name="info" />
+  <item type="id" name="metric_first_row" />
+  <item type="id" name="metric_second_row" />
+  <item type="id" name="name" />
+  <item type="id" name="notification_action_list_margin_target" />
+  <item type="id" name="notification_media_content" />
+  <item type="id" name="wifi_p2p_wps_pin" />
+  <style name="wifi_item">
+    <item name="android:gravity">start</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:layout_width">200dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">8dp</item>
+    <item name="android:layout_marginStart">16dp</item>
+    <item name="android:layout_marginEnd">16dp</item>
+  </style>
+  <style name="wifi_item_content">
+    <item name="android:textSize">18sp</item>
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+  </style>
+  <style name="wifi_item_label">
+    <item name="android:textSize">14sp</item>
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+  </style>
+  <style name="wifi_section">
+    <item name="android:orientation">vertical</item>
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+  </style>
+  <string name="android_upgrading_apk">%1$d| %2$d| preparing new system, please wait …</string>
+  <string name="config_auxDisplayLightSensorType">qti.sensor.light_rear</string>
+  <string name="config_mainBuiltInDisplayCutoutRectAppSwitchResolution">@string/config_mainBuiltInDisplayCutout</string>
+  <string name="config_mainDisplayLightSensorType">android.sensor.light</string>
+  <string name="config_secondaryHomeComponent">com.android.launcher/com.android.launcher3.SecondaryDisplayLauncher</string>
+  <string name="config_wifi_tcp_buffers">524288,1048576,4525824,524288,1048576,4525824</string>
+  <string name="display_sunlightmode_notification_content">Sunlight readable mode on</string>
+  <string name="media_projection_notification_content">Recording your screen…</string>
+  <string name="media_projection_notification_ds">Tap to manage screen recording.</string>
+  <string name="status_bar_wlb">wlb</string>
+  <string name="tethered_notification_message">Tap to set up</string>
+  <string name="wifi_p2p_dialog_title">Wi-Fi Direct</string>
+  <string name="wifi_p2p_enabled_notification_message">Tap for settings</string>
+  <string name="wifi_p2p_enabled_notification_title">Wi-Fi Direct is on</string>
+  <string name="wifi_p2p_enter_pin_message">Type the required PIN:</string>
+  <string name="wifi_p2p_failed_message">Couldn\'t start Wi-Fi Direct.</string>
+  <string name="wifi_p2p_frequency_conflict_message">The phone will temporarily disconnect from Wi-Fi while it\'s connected to %1$s</string>
+  <string name="wifi_p2p_from_message">From:</string>
+  <string name="wifi_p2p_invitation_sent_title">Invitation sent</string>
+  <string name="wifi_p2p_invitation_to_connect_title">Invitation to connect</string>
+  <string name="wifi_p2p_show_pin_message">PIN:</string>
+  <string name="wifi_p2p_to_message">To:</string>
+  <string name="wifi_p2p_turnon_message">Start Wi-Fi Direct. This will turn off Wi-Fi client/hotspot.</string>
+  <string name="work_mode_off_message">Your work apps, notifications, data, and other work profile features will be turned on</string>
+  <dimen name="config_auxLightSensorLuxLimit">8500dp</dimen>
+  <dimen name="conversation_avatar_size">33dp</dimen>
+  <dimen name="messaging_layout_icon_padding_start">20dp</dimen>
+  <dimen name="navigation_bar_frame_height_gestural">44dp</dimen>
+  <dimen name="navigation_bar_height_gestural">16dp</dimen>
+  <dimen name="navigation_bar_height_landscape_gestural">16dp</dimen>
+  <dimen name="navigation_bar_width_gestural">16dp</dimen>
+  <dimen name="notification_action_list_height">56dp</dimen>
+  <dimen name="notification_badge_size">14dp</dimen>
+  <dimen name="notification_content_margin">16dp</dimen>
+  <dimen name="notification_content_margin_end">14dp</dimen>
+  <dimen name="notification_content_margin_start">58dp</dimen>
+  <dimen name="notification_content_margin_top">32dp</dimen>
+  <dimen name="notification_content_text_size">14sp</dimen>
+  <dimen name="notification_expand_button_pill_height">18dp</dimen>
+  <dimen name="notification_feedback_size">14dp</dimen>
+  <dimen name="notification_header_expand_icon_size">14dp</dimen>
+  <dimen name="notification_header_height">54dp</dimen>
+  <dimen name="notification_header_padding_bottom">0dp</dimen>
+  <dimen name="notification_header_padding_top">0dp</dimen>
+  <dimen name="notification_header_text_padding_start">36dp</dimen>
+  <dimen name="notification_headerless_margin_oneline">8dp</dimen>
+  <dimen name="notification_headerless_margin_twoline">12dp</dimen>
+  <dimen name="notification_icon_circle_padding">0dp</dimen>
+  <dimen name="notification_icon_circle_size">32dp</dimen>
+  <dimen name="notification_icon_circle_start">14dp</dimen>
+  <dimen name="notification_left_icon_size">34dp</dimen>
+  <dimen name="notification_progress_bar_padding_end">52dp</dimen>
+  <dimen name="notification_right_icon_content_margin">6dp</dimen>
+  <dimen name="notification_right_icon_headerless_margin">32dp</dimen>
+  <dimen name="password_keyboard_height">48mm</dimen>
+  <color name="notification_expand_button_pill_color">#0a000000</color>
+  <color name="settings_window_default_background">#fff0f1f2</color>
+  <integer name="config_bluetooth_max_advertisers">0</integer>
+  <integer name="config_bluetooth_max_connected_audio_devices">5</integer>
+  <integer name="config_bluetooth_max_scan_filters">0</integer>
+  <integer name="config_max_pan_devices">5</integer>
+  <integer name="devicestate_all">99</integer>
+  <integer name="devicestate_all2">100</integer>
+  <integer name="devicestate_closed">0</integer>
+  <integer name="devicestate_half_opened">2</integer>
+  <integer name="devicestate_opened">3</integer>
+  <integer name="devicestate_sub_default">102</integer>
+  <integer name="devicestate_tent">1</integer>
+  <bool name="config_bluetooth_default_profiles">true</bool>
+  <bool name="config_bluetooth_hfp_inband_ringing_support">false</bool>
+  <bool name="config_bluetooth_le_peripheral_mode_supported">false</bool>
+  <bool name="config_bluetooth_pan_enable_autoconnect">false</bool>
+  <bool name="config_bluetooth_reload_supported_profiles_when_enabled">false</bool>
+  <bool name="config_dualLightSensorSupport">true</bool>
+  <bool name="config_hearing_aid_profile_supported">false</bool>
+  <bool name="config_supportBluetoothPersistedState">true</bool>
+  <bool name="config_supportDoubleTapWake">false</bool>
+  <bool name="config_wait_for_ims_deregistration_before_radio_poweroff">false</bool>
+  <bool name="force_iwlan_mms_feature_enabled">false</bool>
+</resources>

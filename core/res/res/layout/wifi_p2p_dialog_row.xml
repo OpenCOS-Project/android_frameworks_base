@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@android:style/wifi_item">
+  <TextView android:id="@android:id/name" style="@android:style/wifi_item_label"/>
+  <TextView android:textStyle="bold" android:id="@android:id/value" android:textAlignment="viewStart" style="@android:style/wifi_item_content"/>
+</LinearLayout>

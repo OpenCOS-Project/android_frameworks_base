@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.internal.widget.MediaNotificationView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/status_bar_latest_event_content" android:tag="media" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <include android:layout_width="match_parent" android:layout_height="@android:dimen/notification_header_height" layout="@android:layout/notification_template_header"/>
+  <LinearLayout android:orientation="vertical" android:id="@android:id/notification_media_content" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@android:id/notification_main_column" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@android:dimen/notification_content_margin_top" android:layout_marginBottom="@android:dimen/notification_content_margin" android:layout_marginStart="@android:dimen/notification_content_margin_start" android:layout_marginEnd="@android:dimen/notification_content_margin_end">
+      <include layout="@android:layout/notification_template_part_line1"/>
+      <include layout="@android:layout/notification_template_text"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="top" android:orientation="horizontal" android:id="@android:id/media_actions" android:paddingBottom="@android:dimen/media_notification_actions_padding_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16777199dp" android:layoutDirection="ltr" android:paddingStart="@android:dimen/notification_content_margin_start" android:paddingEnd="@android:dimen/notification_content_margin_end">
+      <include android:id="@android:id/action0" layout="@android:layout/notification_material_media_action"/>
+      <include android:id="@android:id/action1" layout="@android:layout/notification_material_media_action"/>
+      <include android:id="@android:id/action2" layout="@android:layout/notification_material_media_action"/>
+      <include android:id="@android:id/action3" layout="@android:layout/notification_material_media_action"/>
+      <include android:id="@android:id/action4" layout="@android:layout/notification_material_media_action"/>
+    </LinearLayout>
+  </LinearLayout>
+</com.android.internal.widget.MediaNotificationView>

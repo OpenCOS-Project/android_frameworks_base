@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.internal.widget.ConversationHeaderLinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:id="@android:id/conversation_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+  <TextView android:textAppearance="@android:style/TextAppearance.DeviceDefault.Notification.Title" android:textSize="20sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" android:ellipsize="marquee" android:gravity="center_vertical" android:id="@android:id/title" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="0dp" android:layout_height="match_parent" android:scrollHorizontally="true" android:singleLine="true" android:layout_weight="1.000000" android:marqueeRepeatLimit="1"/>
+  <FrameLayout android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <TextView android:id="@android:id/app_name_divider" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <com.android.internal.widget.ObservableTextView android:id="@android:id/app_name_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:id="@android:id/time_divider" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <android.widget.OplusNotificationDateTimeView android:id="@android:id/time" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ViewStub android:id="@android:id/chronometer" android:visibility="gone" android:layout="@android:layout/notification_template_part_chronometer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp"/>
+    <TextView android:id="@android:id/verification_divider" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ImageView android:id="@android:id/verification_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:id="@android:id/verification_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ImageButton android:id="@android:id/feedback" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ImageView android:id="@android:id/phishing_alert" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ImageView android:id="@android:id/profile_badge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <ImageView android:id="@android:id/alerted_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  </FrameLayout>
+</com.android.internal.widget.ConversationHeaderLinearLayout>

@@ -54,6 +54,14 @@ public final class BackgroundBlurDrawable extends Drawable {
     private static final String TAG = BackgroundBlurDrawable.class.getSimpleName();
     private static final boolean DEBUG = Log.isLoggable(TAG, Log.DEBUG);
 
+    private static final IBackgroundBlurDrawableExt EXT = new IBackgroundBlurDrawableExt() {};
+    private static final IBackgroundBlurDrawableWrapper WRAPPER = () -> EXT;
+
+    @android.annotation.Hide
+    public IBackgroundBlurDrawableWrapper getWrapper() {
+        return WRAPPER;
+    }
+
     private final Aggregator mAggregator;
     private final RenderNode mRenderNode;
     private final Paint mPaint = new Paint();

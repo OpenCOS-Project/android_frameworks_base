@@ -47,6 +47,9 @@ import java.util.Objects;
  * Stores information about a particular Task.
  */
 public class TaskInfo {
+    @android.annotation.Hide
+    public android.os.Bundle mOplusExtraBundle = new android.os.Bundle();
+
     private static final String TAG = "TaskInfo";
 
     /**

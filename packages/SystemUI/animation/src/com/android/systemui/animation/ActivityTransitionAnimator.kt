@@ -1581,6 +1581,10 @@ constructor(
             delegate.onTransitionConsumed(transition, aborted)
         }
 
+        override fun onTransitionAbort() {
+            delegate.onTransitionAbort()
+        }
+
         override fun takeOverAnimation(
             token: IBinder?,
             info: TransitionInfo?,

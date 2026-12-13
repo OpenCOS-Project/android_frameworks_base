@@ -79,4 +79,8 @@ class RemoteTransitionPickerDelegate(
     override fun onTransitionConsumed(token: IBinder, aborted: Boolean) {
         currentRemoteTransition?.onTransitionConsumed(token, aborted)
     }
+
+    override fun onTransitionAbort() {
+        currentRemoteTransition?.onTransitionAbort()
+    }
 }

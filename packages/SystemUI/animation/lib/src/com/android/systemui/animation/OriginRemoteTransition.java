@@ -167,6 +167,12 @@ public class OriginRemoteTransition extends IRemoteTransition.Stub implements
         cancel();
     }
 
+    @Override
+    public void onTransitionAbort() {
+        logD("onTransitionAbort");
+        cancel();
+    }
+
     private void startAnimationInternal(
             TransitionInfo info, @Nullable WindowAnimationState[] states) {
 

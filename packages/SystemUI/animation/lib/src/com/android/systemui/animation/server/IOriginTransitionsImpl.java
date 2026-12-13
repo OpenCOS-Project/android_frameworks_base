@@ -227,6 +227,14 @@ public class IOriginTransitionsImpl extends IOriginTransitions.Stub {
         }
 
         @Override
+        public void onTransitionAbort() throws RemoteException {
+            if (DEBUG) {
+                Log.d(TAG, "onTransitionAbort");
+            }
+            mTransition.onTransitionAbort();
+        }
+
+        @Override
         public String toString() {
             return "RemoteTransitionDelegate{transition=" + mTransition + "}";
         }

@@ -418,6 +418,9 @@ public final class OriginTransitionSessionTest {
         @Override
         public void onTransitionConsumed(IBinder transition, boolean aborted) {}
 
+        @Override
+        public void onTransitionAbort() {}
+
         public boolean started() {
             return mStarted;
         }

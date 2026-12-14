@@ -1,5 +1,6 @@
 package com.oplus.providers;
 
+import android.content.ContentProviderClient;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.res.Configuration;
@@ -51,6 +52,118 @@ public class AppSettings implements BaseColumns {
             } catch (Exception e) {
                 return false;
             }
+        }
+    }
+
+
+    public static class ContentProviderHolder {
+        public static final int USER_CURRENT = -2;
+        public final Uri mUri;
+        public final Object mLock = new Object();
+        public final ConcurrentHashMap<Integer, ContentProviderClient> mContentProviders =
+                new ConcurrentHashMap<>();
+
+        public ContentProviderHolder(Uri uri) {
+            mUri = uri;
+        }
+
+        public Uri getUriWithUserId(int userId) {
+            if (userId == USER_CURRENT || userId == 0) {
+                return mUri;
+            }
+            return Uri.parse(SCHEME + userId + "@" + mUri.getAuthority() + mUri.getPath());
+        }
+
+        public ContentProviderClient getProviderForUser(ContentResolver resolver, int userId) {
+            try {
+                return resolver.acquireContentProviderClient(getUriWithUserId(userId));
+            } catch (Exception e) {
+                return null;
+            }
+        }
+
+        public ContentProviderClient refreshProviderCache(ContentResolver resolver, int userId) {
+            return getProviderForUser(resolver, userId);
+        }
+    }
+
+    public static class NameValueCache {
+        public static final String NAME = "name";
+        public static final String VALUE = "value";
+        public static final String NAME_EQ_PLACEHOLDER = "name=?";
+        public static final String CALL_METHOD_MAKE_DEFAULT_KEY = "MAKE_DEFAULT_KEY";
+        public static final String[] SELECT_VALUE_PROJECTION = new String[] {VALUE};
+        public final Uri mUri;
+        public final String mCallGetCommand;
+        public final String mCallSetCommand;
+        public final ContentProviderHolder mProviderHolder;
+
+        public NameValueCache(Uri uri) {
+            this(uri, null, null, new ContentProviderHolder(uri));
+        }
+
+        public NameValueCache(Uri uri, String callGetCommand, NameValueCache other) {
+            this(uri, callGetCommand, null,
+                    other != null ? other.mProviderHolder : new ContentProviderHolder(uri));
+        }
+
+        public NameValueCache(Uri uri, String callGetCommand, String callSetCommand,
+                ContentProviderHolder providerHolder) {
+            mUri = uri;
+            mCallGetCommand = callGetCommand;
+            mCallSetCommand = callSetCommand;
+            mProviderHolder = providerHolder != null ? providerHolder
+                    : new ContentProviderHolder(uri);
+        }
+
+        public Uri getUriWithUserId(int userId) {
+            return mProviderHolder.getUriWithUserId(userId);
+        }
+
+        public ContentProviderClient getProviderForUser(ContentResolver resolver, int userId) {
+            return mProviderHolder.getProviderForUser(resolver, userId);
+        }
+
+        public ContentProviderClient reacquireProviderForUser(ContentResolver resolver,
+                int userId) {
+            return mProviderHolder.refreshProviderCache(resolver, userId);
+        }
+
+        public String getStringForUser(ContentResolver resolver, String name, int userId) {
+            String table = mUri.getLastPathSegment();
+            if ("secure".equals(table)) {
+                return Settings.Secure.getStringForUser(resolver, name, userId);
+            } else if ("global".equals(table)) {
+                return Settings.Global.getStringForUser(resolver, name, userId);
+            } else if ("system".equals(table)) {
+                return Settings.System.getStringForUser(resolver, name, userId);
+            } else if ("nonpersist".equals(table)) {
+                return Nonpersist.VALUES.get(name);
+            }
+            return null;
+        }
+
+        public int putStringForUser(ContentResolver resolver, String name, String value,
+                String tag, boolean makeDefault, int userId) {
+            String table = mUri.getLastPathSegment();
+            boolean ok;
+            if ("secure".equals(table)) {
+                ok = Settings.Secure.putString(resolver, name, value);
+            } else if ("global".equals(table)) {
+                ok = Settings.Global.putString(resolver, name, value);
+            } else if ("system".equals(table)) {
+                ok = Settings.System.putString(resolver, name, value);
+            } else if ("nonpersist".equals(table)) {
+                if (value == null) {
+                    Nonpersist.VALUES.remove(name);
+                } else {
+                    Nonpersist.VALUES.put(name, value);
+                }
+                ok = true;
+            } else {
+                ok = false;
+            }
+            return ok ? 1 : 0;
         }
     }
 
@@ -135,6 +248,10 @@ public class AppSettings implements BaseColumns {
         private static final String URI_STRING = SCHEME + AUTHORITY + PATH;
         private static final String CALL_METHOD_GET_SECURE = "GET_secure";
         private static final String CALL_METHOD_PUT_SECURE = "PUT_secure";
+        public static final ContentProviderHolder sProviderHolder =
+                new ContentProviderHolder(CONTENT_URI);
+        public static final NameValueCache sNameValueCache = new NameValueCache(CONTENT_URI,
+                CALL_METHOD_GET_SECURE, CALL_METHOD_PUT_SECURE, sProviderHolder);
 
         private static final Table TABLE = new Table() {
             @Override
@@ -218,6 +335,10 @@ public class AppSettings implements BaseColumns {
         private static final String URI_STRING = SCHEME + AUTHORITY + PATH;
         private static final String CALL_METHOD_GET_GLOBAL = "GET_global";
         private static final String CALL_METHOD_PUT_GLOBAL = "PUT_global";
+        public static final ContentProviderHolder sProviderHolder =
+                new ContentProviderHolder(CONTENT_URI);
+        public static final NameValueCache sNameValueCache = new NameValueCache(CONTENT_URI,
+                CALL_METHOD_GET_GLOBAL, CALL_METHOD_PUT_GLOBAL, sProviderHolder);
 
         private static final Table TABLE = new Table() {
             @Override
@@ -301,6 +422,10 @@ public class AppSettings implements BaseColumns {
         private static final String URI_STRING = SCHEME + AUTHORITY + PATH;
         private static final String CALL_METHOD_GET_SYSTEM = "GET_system";
         private static final String CALL_METHOD_PUT_SYSTEM = "PUT_system";
+        public static final ContentProviderHolder sProviderHolder =
+                new ContentProviderHolder(CONTENT_URI);
+        public static final NameValueCache sNameValueCache = new NameValueCache(CONTENT_URI,
+                CALL_METHOD_GET_SYSTEM, CALL_METHOD_PUT_SYSTEM, sProviderHolder);
 
         private static final Table TABLE = new Table() {
             @Override
@@ -384,6 +509,10 @@ public class AppSettings implements BaseColumns {
         private static final String URI_STRING = SCHEME + AUTHORITY + PATH;
         private static final String CALL_METHOD_GET_NONPERSIST = "GET_nonpersist";
         private static final String CALL_METHOD_PUT_NONPERSIST = "PUT_nonpersist";
+        public static final ContentProviderHolder sProviderHolder =
+                new ContentProviderHolder(CONTENT_URI);
+        public static final NameValueCache sNameValueCache = new NameValueCache(CONTENT_URI,
+                CALL_METHOD_GET_NONPERSIST, CALL_METHOD_PUT_NONPERSIST, sProviderHolder);
 
         private static final Map<String, String> VALUES = new ConcurrentHashMap<>();
 

@@ -108,4 +108,8 @@ public interface IViewRootImplExt {
 
     default void updateFlexibleTaskFrame(android.os.Bundle frame, boolean force) {
     }
+    interface HardwareRendererInitListener {
+        default void onHardwareRendererCreated(ThreadedRenderer renderer) {
+        }
+    }
 }

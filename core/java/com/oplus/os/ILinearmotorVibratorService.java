@@ -1,8 +1,28 @@
 package com.oplus.os;
 
-/** @hide */
+@android.annotation.Hide
 public interface ILinearmotorVibratorService extends android.os.IInterface {
     public static final java.lang.String DESCRIPTOR = "com.oplus.os.ILinearmotorVibratorService";
+
+    abstract class Stub extends android.os.Binder implements ILinearmotorVibratorService {
+        public Stub() {
+            attachInterface(this, DESCRIPTOR);
+        }
+
+        public static ILinearmotorVibratorService asInterface(android.os.IBinder binder) {
+            if (binder == null) {
+                return null;
+            }
+            android.os.IInterface local = binder.queryLocalInterface(DESCRIPTOR);
+            return local instanceof ILinearmotorVibratorService
+                    ? (ILinearmotorVibratorService) local : null;
+        }
+
+        @Override
+        public android.os.IBinder asBinder() {
+            return this;
+        }
+    }
 
     void cancelVibrate(com.oplus.os.WaveformEffect arg0, android.os.IBinder arg1);
 

@@ -37,6 +37,10 @@ public interface IEditorWrapper {
         }
     }
     public interface IInsertionPointCursorControllerWrapper extends android.widget.IEditorWrapper.ICursorControllerWrapper {
+        @Override
+        default IInsertionPointCursorControllerExt getCursorControllerExt() {
+            return null;
+        }
         default android.graphics.drawable.Drawable getCursorDrawable() {
             return null;
         }

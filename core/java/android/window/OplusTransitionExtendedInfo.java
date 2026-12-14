@@ -53,6 +53,10 @@ public class OplusTransitionExtendedInfo implements Parcelable {
         return android.view.SurfaceControl.Transaction.getDefaultApplyToken();
     }
 
+    public Integer getAbortTransitionOnShellReason() {
+        return 0;
+    }
+
     public int getTransitionContinuousType() {
         return 0;
     }

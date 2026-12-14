@@ -2,6 +2,10 @@ package com.android.internal.policy;
 
 @android.annotation.Hide
 public interface IPhoneWindowWrapper extends android.view.IWindowWrapper {
+    @Override
+    default IPhoneWindowExt getExtImpl() {
+        return null;
+    }
     default android.view.View getContentView() {
         return null;
     }

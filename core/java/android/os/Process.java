@@ -2064,4 +2064,37 @@ public class Process {
      * @hide
      */
     public static native boolean sendMallocPurgeSignalToPid(int pid);
+
+    @android.annotation.Hide
+    public static final int[] getCpuClusters(int[] clusters) {
+        if (clusters == null) {
+            return new int[0];
+        }
+        java.util.Arrays.fill(clusters, -1);
+        if (clusters.length > 0) {
+            clusters[0] = 0;
+        }
+        return clusters;
+    }
+
+    @android.annotation.Hide
+    public static final int getCpuNum() {
+        return Runtime.getRuntime().availableProcessors();
+    }
+
+    @android.annotation.Hide
+    public static boolean nativeFreeFilePages(String[] paths, long[][] ranges, long[] sizes,
+            int flags, boolean sync) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public static String[] nativeGetLoadApk() {
+        return new String[0];
+    }
+
+    @android.annotation.Hide
+    public static final boolean setThreadAffinity(int tid, byte[] mask) {
+        return false;
+    }
 }

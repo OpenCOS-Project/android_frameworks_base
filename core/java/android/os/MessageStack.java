@@ -466,4 +466,9 @@ public final class MessageStack {
             msg = msg.next;
         }
     }
+
+    @android.annotation.Hide
+    public Message peekReadonly(boolean async) {
+        return getHeap(async).peek();
+    }
 }

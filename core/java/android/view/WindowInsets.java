@@ -2221,4 +2221,27 @@ public final class WindowInsets {
             return result.toString();
         }
     }
+
+    @android.annotation.Hide
+    public WindowInsets removeCutoutInsets() {
+        return consumeDisplayCutout();
+    }
+
+    @android.annotation.Hide
+    public void setNavBarInsets(android.graphics.Rect insets) {
+        if (insets != null) {
+            int index = indexOf(Type.navigationBars());
+            mTypeInsetsMap[index] = Insets.of(0, 0, 0, insets.bottom);
+            mTypeMaxInsetsMap[index] = mTypeInsetsMap[index];
+        }
+    }
+
+    @android.annotation.Hide
+    public void setStatusBarInsets(android.graphics.Rect insets) {
+        if (insets != null) {
+            int index = indexOf(Type.statusBars());
+            mTypeInsetsMap[index] = Insets.of(0, insets.top, 0, 0);
+            mTypeMaxInsetsMap[index] = mTypeInsetsMap[index];
+        }
+    }
 }

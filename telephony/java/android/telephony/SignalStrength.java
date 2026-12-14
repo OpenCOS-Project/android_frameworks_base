@@ -901,4 +901,10 @@ public class SignalStrength implements Parcelable {
     private static void loge(String s) {
         Rlog.e(LOG_TAG, s);
     }
+
+    @android.annotation.Hide
+    public int[] getSignalStrengthLevel() {
+        int level = getLevel();
+        return new int[] {level, level};
+    }
 }

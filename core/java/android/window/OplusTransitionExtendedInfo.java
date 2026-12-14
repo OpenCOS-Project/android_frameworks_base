@@ -48,4 +48,15 @@ public class OplusTransitionExtendedInfo implements Parcelable {
                     return new OplusTransitionExtendedInfo[size];
                 }
             };
+
+    public android.os.IBinder getShellApplyToken() {
+        return android.view.SurfaceControl.Transaction.getDefaultApplyToken();
+    }
+
+    public int getTransitionContinuousType() {
+        return 0;
+    }
+
+    public void setTransitionContinuousType(int type) {
+    }
 }

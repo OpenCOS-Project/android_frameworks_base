@@ -1718,4 +1718,14 @@ public class Environment {
     public static File maybeTranslateEmulatedPathToInternal(File path) {
         return StorageManager.maybeTranslateEmulatedPathToInternal(path);
     }
+
+    @android.annotation.Hide
+    public static java.io.File getMyProductDirectory() {
+        return OplusBaseEnvironment.getMyProductDirectory();
+    }
+
+    @android.annotation.Hide
+    public static java.io.File getMyStockDirectory() {
+        return OplusBaseEnvironment.getMyStockDirectory();
+    }
 }

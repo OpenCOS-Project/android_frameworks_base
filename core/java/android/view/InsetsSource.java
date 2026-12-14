@@ -961,4 +961,9 @@ public class InsetsSource implements Parcelable {
             return new InsetsSource[size];
         }
     };
+
+    @android.annotation.Hide
+    public android.os.Bundle getOplusInsetsExtra() {
+        return new android.os.Bundle();
+    }
 }

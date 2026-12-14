@@ -1821,7 +1821,7 @@ public final class InputMethodManager {
      * @see #startStylusHandwriting(View)
      */
     public boolean isStylusHandwritingAvailable() {
-        return isStylusHandwritingAvailableAsUser(UserHandle.of(UserHandle.myUserId()));
+        return isStylusHandwritingAvailableAsUser(android.os.UserHandle.of(UserHandle.myUserId()));
     }
 
     /**
@@ -5522,5 +5522,24 @@ public final class InputMethodManager {
             editorInfo.fieldId = 0;
         }
         return new Pair<>(ic, editorInfo);
+    }
+
+    @android.annotation.Hide
+    public static final class MultiUserHandle {
+        public int myUserId() {
+            return android.os.UserHandle.myUserId();
+        }
+    }
+
+    static final InputMethodManager.MultiUserHandle UserHandle = new MultiUserHandle();
+
+    @android.annotation.Hide
+    public static InputMethodManager getDefaultInstance() {
+        return getInstanceForDisplay(Display.DEFAULT_DISPLAY);
+    }
+
+    @android.annotation.Hide
+    public static InputMethodManager getInstanceForDisplay(int displayId) {
+        return forContextInternal(displayId, Looper.getMainLooper());
     }
 }

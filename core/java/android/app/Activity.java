@@ -10377,4 +10377,12 @@ public class Activity extends ContextThemeWrapper
             default: return String.valueOf(request);
         }
     }
+
+    @android.annotation.Hide
+    public void enableRootViewBackAnim(boolean enabled) {
+    }
+
+    @android.annotation.Hide
+    public void onBackInvokeForOplus() {
+    }
 }

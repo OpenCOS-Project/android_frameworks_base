@@ -642,5 +642,10 @@ public class RuntimeShader extends Shader {
             long shaderBuilder, String colorFilterName, long colorFilter);
     private static native void nativeUpdateChild(
             long shaderBuilder, String childName, long child);
+
+    @android.annotation.Hide
+    public RuntimeShader(String shader, boolean opaque) {
+        this(shader);
+    }
 }
 

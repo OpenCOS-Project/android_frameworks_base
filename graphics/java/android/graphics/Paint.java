@@ -4006,4 +4006,86 @@ public class Paint {
     private static native float nGetRunCharacterAdvance(long paintPtr, char[] text,
             int start, int end, int contextStart, int contextEnd, boolean isRtl, int offset,
             float[] advances, int advancesIndex, RectF drawingBounds);
+
+    private boolean mEnableCnEnMixLayout;
+    private boolean mEnableCnEnMixSpaceSqueeze;
+    private boolean mEnableGlyphStretch;
+    private boolean mIsEnableBig5PunctuationSqueeze;
+    private boolean mIsEnableCnPunctuationSqueeze;
+    private boolean mFLayoutEnable;
+
+    @android.annotation.Hide
+    public boolean getEnableCnEnMixLayout() {
+        return mEnableCnEnMixLayout;
+    }
+
+    @android.annotation.Hide
+    public boolean getEnableCnEnMixSpaceSqueeze() {
+        return mEnableCnEnMixSpaceSqueeze;
+    }
+
+    @android.annotation.Hide
+    public boolean getEnableGlyphStretch() {
+        return mEnableGlyphStretch;
+    }
+
+    @android.annotation.Hide
+    public boolean getIsEnableBig5PunctuationSqueeze() {
+        return mIsEnableBig5PunctuationSqueeze;
+    }
+
+    @android.annotation.Hide
+    public boolean getIsEnableCnPunctuationSqueeze() {
+        return mIsEnableCnPunctuationSqueeze;
+    }
+
+    @android.annotation.Hide
+    public boolean getIsMeasureBeforeLayout() {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean isEnableBoringLayoutEllipUseFLayout() {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean isFLayoutEnable() {
+        return mFLayoutEnable;
+    }
+
+    @android.annotation.Hide
+    public boolean isTextLineMeasureForBoringLayout() {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public void setEnableCnEnMixLayout(boolean enabled) {
+        mEnableCnEnMixLayout = enabled;
+    }
+
+    @android.annotation.Hide
+    public void setEnableCnEnMixSpaceSqueeze(boolean enabled) {
+        mEnableCnEnMixSpaceSqueeze = enabled;
+    }
+
+    @android.annotation.Hide
+    public void setEnableGlyphStretch(boolean enabled) {
+        mEnableGlyphStretch = enabled;
+    }
+
+    @android.annotation.Hide
+    public void setFLayoutEnable(boolean enabled) {
+        mFLayoutEnable = enabled;
+    }
+
+    @android.annotation.Hide
+    public void setIsEnableBig5PunctuationSqueeze(boolean enabled) {
+        mIsEnableBig5PunctuationSqueeze = enabled;
+    }
+
+    @android.annotation.Hide
+    public void setIsEnableCnPunctuationSqueeze(boolean enabled) {
+        mIsEnableCnPunctuationSqueeze = enabled;
+    }
 }

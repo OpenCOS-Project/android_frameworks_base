@@ -2980,4 +2980,26 @@ public class ActivityOptions extends ComponentOptions {
                     + ", mExitCoordinatorIndex=" + mExitCoordinatorIndex;
         }
     }
+
+    private final Bundle mExtraBundle = new Bundle();
+
+    @android.annotation.Hide
+    public void addExtraBundle(android.os.Bundle extras) {
+        if (extras != null) {
+            mExtraBundle.putAll(extras);
+        }
+    }
+
+    @android.annotation.Hide
+    public android.os.Bundle getExtraBundle() {
+        return mExtraBundle;
+    }
+
+    @android.annotation.Hide
+    public void setExtraBundle(android.os.Bundle extras) {
+        if (extras != mExtraBundle) {
+            mExtraBundle.clear();
+            addExtraBundle(extras);
+        }
+    }
 }

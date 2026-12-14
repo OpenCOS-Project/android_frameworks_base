@@ -2008,4 +2008,7 @@ public abstract class SensorManager {
 
     /** @hide */
     protected abstract boolean setOperationParameterImpl(SensorAdditionalInfo parameter);
+
+    @android.annotation.Hide
+    public static boolean mInMirage;
 }

@@ -813,4 +813,8 @@ public final class CursorAnchorInfo implements Parcelable {
     public int describeContents() {
         return 0;
     }
+
+    @android.annotation.Hide
+    public void setMatrix(android.graphics.Matrix matrix) {
+    }
 }

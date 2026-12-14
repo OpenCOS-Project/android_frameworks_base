@@ -1142,5 +1142,10 @@ public final class DisplayTopology implements Parcelable {
         public void addChild(TreeNode child) {
             mChildren.add(child);
         }
+
+        @android.annotation.Hide
+        public void setOffset(float offset) {
+            mOffset = offset;
+        }
     }
 }

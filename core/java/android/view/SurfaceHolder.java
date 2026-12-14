@@ -324,4 +324,9 @@ public interface SurfaceHolder {
      * @return Surface The surface.
      */
     public Surface getSurface();
+
+    @android.annotation.Hide
+    default android.graphics.BLASTBufferQueue getBlastBufferQueue() {
+        return null;
+    }
 }

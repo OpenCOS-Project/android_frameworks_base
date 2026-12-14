@@ -11454,4 +11454,9 @@ public class AudioManager {
             return mHandler;
         }
     }
+
+    @android.annotation.Hide
+    public void setIPDeviceConnectionState(int device, int state, String address, String name,
+            boolean enabled) {
+    }
 }

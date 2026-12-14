@@ -243,4 +243,8 @@ public class TransactionExecutor {
             }
         }
     }
+
+    @android.annotation.Hide
+    public static void setDebugResolver(boolean enabled) {
+    }
 }

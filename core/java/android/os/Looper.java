@@ -728,4 +728,9 @@ public final class Looper {
          */
         void dispatchingThrewException(Object token, Message msg, Exception exception);
     }
+
+    private static final ILooperExt DEFAULT_LOOPER_EXT = new ILooperExt() {};
+
+    @android.annotation.Hide
+    public ILooperExt mLooperExt = DEFAULT_LOOPER_EXT;
 }

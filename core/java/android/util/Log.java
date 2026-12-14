@@ -627,4 +627,9 @@ public final class Log {
             // Ignored.
         }
     }
+
+    @android.annotation.Hide
+    public static int p(String tag, String message) {
+        return 0;
+    }
 }

@@ -2057,9 +2057,130 @@ public final class ViewRootImpl implements ViewParent,
         return mWindowAttributes.getTitle();
     }
 
+    private final IViewRootImplWrapper mOplusWrapper = new IViewRootImplWrapper() {
+        private final IViewRootImplExt mExt = new IViewRootImplExt() {
+            private boolean mConnected;
+
+            @Override
+            public boolean isConnected() {
+                return mConnected;
+            }
+
+            @Override
+            public void setConnected(boolean connected) {
+                mConnected = connected;
+            }
+        };
+
+        @Override
+        public IViewRootImplExt getExtImpl() {
+            return mExt;
+        }
+
+        @Override
+        public android.graphics.BLASTBufferQueue getBLASTBufferQueue() {
+            return mBlastBufferQueue;
+        }
+
+        @Override
+        public String getBasePackageName() {
+            return mBasePackageName;
+        }
+
+        @Override
+        public Choreographer getChoreographer() {
+            return mChoreographer;
+        }
+
+        @Override
+        public android.content.Context getContext() {
+            return mContext;
+        }
+
+        @Override
+        public android.os.Handler getHandler() {
+            return mHandler;
+        }
+
+        @Override
+        public ViewRootImpl.WindowInputEventReceiver getInputEventReceiver() {
+            return mInputEventReceiver;
+        }
+
+        @Override
+        public android.window.ActivityWindowInfo getLastReportedActivityWindowInfo() {
+            return mLastReportedActivityWindowInfo;
+        }
+
+        @Override
+        public android.util.MergedConfiguration getLastReportedMergedConfiguration() {
+            return mLastReportedMergedConfiguration;
+        }
+
+        @Override
+        public Thread getMainThread() {
+            return mThread;
+        }
+
+        @Override
+        public WindowRelayoutResult getRelayoutResult() {
+            return mRelayoutResult;
+        }
+
+        @Override
+        public ArrayList<SurfaceChangedCallback> getSurfaceChangedCallbacks() {
+            return mSurfaceChangedCallbacks;
+        }
+
+        @Override
+        public SurfaceControl getSurfaceControl() {
+            return mSurfaceControl;
+        }
+
+        @Override
+        public SurfaceControl.Transaction getSurfaceControlTransaction() {
+            return mTransaction;
+        }
+
+        @Override
+        public SurfaceControl getSurfaceViewBoundsLayer() {
+            return mBoundsLayer;
+        }
+
+        @Override
+        public int getTraversalBarrier() {
+            return mTraversalBarrier;
+        }
+
+        @Override
+        public Choreographer.VsyncCallback getTraversalCallback() {
+            return mTraversalCallback;
+        }
+
+        @Override
+        public boolean getTraversalScheduled() {
+            return mTraversalScheduled;
+        }
+
+        @Override
+        public boolean getUnbufferedInputDispatch() {
+            return mUnbufferedInputDispatch;
+        }
+
+        @Override
+        public WindowManager.LayoutParams getWindowAttributes() {
+            return mWindowAttributes;
+        }
+
+        @Override
+        public boolean isRemoved() {
+            return mRemoved;
+        }
+    };
+
     /** @hide */
     public IViewRootImplWrapper getWrapper() {
-        return null;
+        return mOplusWrapper;
     }
 
     /**
@@ -14798,4 +14919,11 @@ public final class ViewRootImpl implements ViewParent,
         sDebugWrongThreadInit = enabled;
         return true;
     }
+
+    boolean isBurstHostRemoved() {
+        return mRemoved;
+    }
+
+    @android.annotation.Hide
+    public boolean mHasPreventFocusChange;
 }

@@ -265,4 +265,8 @@ public final class BLASTBufferQueue {
     public void setCornerRadiiCallback(CornerRadiiCallback callback) {
         nativeSetCornerRadiiCallback(mNativeObject, callback);
     }
+
+    @android.annotation.Hide
+    public void clearQueuedBuffers() {
+    }
 }

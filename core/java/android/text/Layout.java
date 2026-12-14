@@ -4703,4 +4703,12 @@ public abstract class Layout {
         /** Called after the last character has been sent to {@link #onCharacterBounds}. */
         default void onEnd() {}
     }
+
+    @android.annotation.Hide
+    public void setAnimatedTextPaintNativePtr(long pointer) {
+    }
+
+    @android.annotation.Hide
+    public void clearTextLayoutHelper() {
+    }
 }

@@ -1360,4 +1360,7 @@ public abstract class Animation implements Cloneable {
          */
         void onAnimationRepeat(Animation animation);
     }
+
+    @android.annotation.Hide
+    public boolean mSpeeduped;
 }

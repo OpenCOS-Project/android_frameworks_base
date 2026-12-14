@@ -9684,4 +9684,21 @@ public final class ActivityThread extends ClientTransactionHandler
     // ------------------ Regular JNI ------------------------
     private native void nPurgePendingResources();
     private native void nInitZygoteChildHeapProfiling();
+
+    @android.annotation.Hide
+    public static boolean DEBUG_BROADCAST_LIGHT = false;
+
+    static boolean DEBUG_PANIC = false;
+
+    @android.annotation.Hide
+    public static int mBgBrState;
+
+    @android.annotation.Hide
+    public static int mFgBrState;
+
+    @android.annotation.Hide
+    public static int mOplusBgBrState;
+
+    @android.annotation.Hide
+    public static int mOplusFgBrState;
 }

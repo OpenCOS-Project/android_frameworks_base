@@ -401,4 +401,8 @@ public abstract class DisplayEventReceiver {
         onHdcpLevelsChanged(physicalDisplayId, connectedLevel, maxLevel);
     }
 
+    @android.annotation.Hide
+    public void onBrightnessScale(long timestamp, long displayId, int frame, float scale,
+            boolean enabled, int flags) {
+    }
 }

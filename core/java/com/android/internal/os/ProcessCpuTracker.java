@@ -294,6 +294,8 @@ public class ProcessCpuTracker {
                 return -1;
             }
         }
+
+        public int cpuThousandths;
     }
 
     private final static Comparator<Stats> sLoadComparator = new Comparator<Stats>() {

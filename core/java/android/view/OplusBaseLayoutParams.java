@@ -133,4 +133,7 @@ public class OplusBaseLayoutParams extends ViewGroup.LayoutParams {
                 + " scrollsToTop=" + scrollsToTop
                 + " supportColorPickFill=" + supportColorPickFill;
     }
+
+    public final com.oplus.view.OplusLayoutParams mOplusLayoutParams =
+            new com.oplus.view.OplusLayoutParams();
 }

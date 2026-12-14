@@ -113,6 +113,12 @@ public class NotificationRowIconView extends CachingIconView {
         mIconProvider = iconProvider;
     }
 
+    public void updateAppIcon(Drawable icon) {
+        if (mAppIcon != null && icon != null) {
+            mAppIcon = icon;
+        }
+    }
+
     private Drawable loadAppIcon() {
         if (android.app.Flags.bridgedNotifications() && mIconProvider != null) {
             int effectiveIconType = mIconTypeOverride != ICON_TYPE_INVALID

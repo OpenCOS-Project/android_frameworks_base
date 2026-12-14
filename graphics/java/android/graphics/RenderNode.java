@@ -1978,4 +1978,82 @@ public final class RenderNode {
 
     @CriticalNative
     private static native void nSetIsTextureView(long renderNode);
+
+    private int mOutlineCausticShadowColor;
+
+    @android.annotation.Hide
+    public boolean addOplusMaterialInfluenceNode(RenderNode node) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public void clearOplusMaterialInfluenceNodes() {
+    }
+
+    @android.annotation.Hide
+    public int getOutlineCausticShadowColor() {
+        return mOutlineCausticShadowColor;
+    }
+
+    @android.annotation.Hide
+    public boolean setBackdropRenderEffect(RenderEffect effect, int mode) {
+        return setBackdropRenderEffect(effect);
+    }
+
+    @android.annotation.Hide
+    public boolean setBackgroundRenderEffect(RenderEffect effect) {
+        return setBackdropRenderEffect(effect);
+    }
+
+    @android.annotation.Hide
+    public boolean setOplusMaterialBaseParams(int type, Rect bounds) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOplusMaterialCornerParams(int type, float radius, float weight) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOplusMaterialEdgeParams(int type, float width, float height, float radius) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOplusMaterialMetaBallParams(int type, int color, int flags, float radius,
+            float threshold) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOplusMaterialShadowParams(int type, float radius, float x, float y) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOutlineCausticShadowColor(int color) {
+        if (mOutlineCausticShadowColor == color) {
+            return false;
+        }
+        mOutlineCausticShadowColor = color;
+        return true;
+    }
+
+    @android.annotation.Hide
+    public boolean setOutlineCausticShadowLayout(int left, int top, int right, int bottom) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOutlineCausticShadowParams(float x, float y, float z, float radius,
+            float alpha, float intensity) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public boolean setOverrideLightSourceGeometry(float x, float y, float z, float radius,
+            float alpha) {
+        return false;
+    }
 }

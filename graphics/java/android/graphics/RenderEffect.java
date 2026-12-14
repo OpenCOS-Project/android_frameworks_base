@@ -338,4 +338,28 @@ public final class RenderEffect {
     private static native long nativeCreateRuntimeShaderEffect(
             long shaderBuilder, String inputShaderName);
     private static native long nativeGetFinalizer();
+
+    @android.annotation.Hide
+    public static RenderEffect createGradientBlurEffect(float radiusX, float radiusY,
+            boolean vertical, float offset, int start, int end, int mode, RenderEffect input) {
+        if (radiusX <= 0 || radiusY <= 0) {
+            return input != null ? input : createOffsetEffect(0f, 0f);
+        }
+        return input == null
+                ? createBlurEffect(radiusX, radiusY, Shader.TileMode.CLAMP)
+                : createBlurEffect(radiusX, radiusY, input, Shader.TileMode.CLAMP);
+    }
+
+    @android.annotation.Hide
+    public static RenderEffect createRuntimeShaderEffect(RuntimeShader shader, String[] names,
+            android.graphics.RenderEffect[] inputs, float scale) {
+        if (names == null || names.length == 0) {
+            return createOffsetEffect(0f, 0f);
+        }
+        RenderEffect effect = createRuntimeShaderEffect(shader, names[0]);
+        if (inputs != null && inputs.length > 0 && inputs[0] != null) {
+            return createChainEffect(effect, inputs[0]);
+        }
+        return effect;
+    }
 }

@@ -1966,4 +1966,49 @@ public class HardwareRenderer {
     private static native SurfaceControl.Transaction nGatherPendingTransactions(long ptr,
             long frameNumber);
     private static native void nUpdateRenderTargetSize(long ptr, long width, long height);
+
+    @android.annotation.Hide
+    public static void acquireLastQueuedBuffer(android.view.Surface surface,
+            HardwareRenderer.CopyRequest request) {
+        copySurfaceInto(surface, request);
+    }
+
+    @android.annotation.Hide
+    public long getLatestDestroyStartTime() {
+        return 0L;
+    }
+
+    @android.annotation.Hide
+    public long getLatestDrawStartTime() {
+        return 0L;
+    }
+
+    @android.annotation.Hide
+    public void setColorPickFillCachedColor(int color) {
+    }
+
+    @android.annotation.Hide
+    public void setColorPickFillEnabled(boolean enabled) {
+    }
+
+    @android.annotation.Hide
+    public void setColorPickFillFrameRate(int frameRate) {
+    }
+
+    @android.annotation.Hide
+    public void setColorPickFillRegions(Rect left, Rect top, Rect right, Rect bottom) {
+    }
+
+    @android.annotation.Hide
+    public void setColorPickFillVarianceLimits(int min, int max) {
+    }
+
+    @android.annotation.Hide
+    public void discardFreeBuffers() {
+    }
+
+    @android.annotation.Hide
+    public int getForceDark() {
+        return mForceDark;
+    }
 }

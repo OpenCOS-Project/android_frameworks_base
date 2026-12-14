@@ -20262,4 +20262,24 @@ public class TelephonyManager {
             ex.rethrowFromSystemServer();
         }
     }
+
+    @android.annotation.Hide
+    public enum MultiSimVariants {
+        DSDS, DSDA, TSTS, UNKNOWN
+    }
+
+    @android.annotation.Hide
+    public TelephonyManager.MultiSimVariants getMultiSimConfiguration() {
+        return switch (TelephonyProperties.multi_sim_config().orElse("").toLowerCase(Locale.ROOT)) {
+            case "dsds" -> MultiSimVariants.DSDS;
+            case "dsda" -> MultiSimVariants.DSDA;
+            case "tsts" -> MultiSimVariants.TSTS;
+            default -> MultiSimVariants.UNKNOWN;
+        };
+    }
+
+    @android.annotation.Hide
+    public boolean isConcurrentCallsPossible() {
+        return getMultiSimConfiguration() == MultiSimVariants.DSDA;
+    }
 }

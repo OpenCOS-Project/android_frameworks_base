@@ -608,4 +608,12 @@ public final class HardwareBuffer implements Parcelable, AutoCloseable {
     private static native long nGetId(long nativeObject);
     private static native void nSetSmpte2094_50(
             long nativeObject, byte[] metadat, int offset, int length);
+
+    @android.annotation.Hide
+    public static HardwareBuffer createFromNativeObject(long nativeObject) {
+        if (nativeObject == 0) {
+            throw new IllegalArgumentException("Invalid hardware buffer");
+        }
+        return new HardwareBuffer(nativeObject);
+    }
 }

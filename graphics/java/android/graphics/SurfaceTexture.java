@@ -532,4 +532,23 @@ public class SurfaceTexture {
     private native int nativeAttachToGLContext(int texName);
     private native void nativeRelease();
     private native boolean nativeIsReleased();
+
+    @android.annotation.Hide
+    public boolean configureProducerQueue(long producer, int bufferCount) {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public void setOnProducerFrameListener(android.view.OnProducerFrameListener listener) {
+    }
+
+    @android.annotation.Hide
+    public void setStNotDroppableEnabled(boolean enabled) {
+    }
+
+    @android.annotation.Hide
+    public int updateTexImage(long timestamp) {
+        updateTexImage();
+        return 0;
+    }
 }

@@ -1828,4 +1828,9 @@ public final class InputDevice implements Parcelable {
             description.append(sourceName);
         }
     }
+
+    @android.annotation.Hide
+    public int getVersionId() {
+        return 0;
+    }
 }

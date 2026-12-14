@@ -12484,4 +12484,10 @@ public abstract class PackageManager {
         throw new UnsupportedOperationException(
                 "getAppUidForPrivateComputeCoreUid not implemented in subclass");
     }
+
+    @android.annotation.Hide
+    public android.graphics.drawable.Drawable getDrawableInternal(String packageName, int resId,
+            ApplicationInfo appInfo, boolean useTheme) {
+        return getDrawable(packageName, resId, appInfo);
+    }
 }

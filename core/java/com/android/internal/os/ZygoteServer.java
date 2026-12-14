@@ -656,4 +656,16 @@ class ZygoteServer {
             }
         }
     }
+
+    ZygoteServer(String socketName, String usapSocketName) {
+        this(socketName, usapSocketName, true);
+    }
+
+    ZygoteServer(String socketName, String usapSocketName, Boolean usapSupported) {
+        mUsapPoolEventFD = Zygote.getUsapPoolEventFD();
+        mZygoteSocket = Zygote.createManagedSocketFromInitSocket(socketName);
+        mUsapPoolSocket = Zygote.createManagedSocketFromInitSocket(usapSocketName);
+        mUsapPoolSupported = Boolean.TRUE.equals(usapSupported);
+        fetchUsapPoolPolicyProps();
+    }
 }

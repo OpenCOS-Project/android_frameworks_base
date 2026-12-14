@@ -2008,4 +2008,26 @@ public class Build {
                 .collect(Collectors.joining(","));
         return ret.isEmpty() ? defaultValue : ret;
     }
+
+    @android.annotation.Hide
+    public static final boolean OPLUS_OTRANSLATOR_64BIT_ONLY_CHIP = false;
+
+    @android.annotation.Hide
+    public static final boolean QCOM_TANGO_ON_64BIT_ONLY_CHIP = false;
+
+    @android.annotation.Hide
+    public static boolean isMtkPlatform() {
+        return "MediaTek".equalsIgnoreCase(SOC_MANUFACTURER);
+    }
+
+    @android.annotation.Hide
+    public static boolean isQcomPlatform() {
+        return "qcom".equalsIgnoreCase(HARDWARE)
+                || "Qualcomm".equalsIgnoreCase(SOC_MANUFACTURER);
+    }
+
+    @android.annotation.Hide
+    public static boolean isUniPlatform() {
+        return "Unisoc".equalsIgnoreCase(SOC_MANUFACTURER);
+    }
 }

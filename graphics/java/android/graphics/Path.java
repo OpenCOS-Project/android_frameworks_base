@@ -918,4 +918,16 @@ public class Path {
     private static native int nGetFillType(long nPath);
     @CriticalNative
     private static native void nSetFillType(long nPath, int ft);
+
+    @android.annotation.Hide
+    public void addSmoothRoundRect(RectF rect, float[] radii, Path.Direction direction,
+            float weight) {
+        addRoundRect(rect, radii, direction);
+    }
+
+    @android.annotation.Hide
+    public void addSmoothRoundRect16(RectF rect, float[] radii, Path.Direction direction,
+            float weight) {
+        addRoundRect(rect, radii, direction);
+    }
 }

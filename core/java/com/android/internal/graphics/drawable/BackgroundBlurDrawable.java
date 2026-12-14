@@ -55,11 +55,26 @@ public final class BackgroundBlurDrawable extends Drawable {
     private static final boolean DEBUG = Log.isLoggable(TAG, Log.DEBUG);
 
     private static final IBackgroundBlurDrawableExt EXT = new IBackgroundBlurDrawableExt() {};
-    private static final IBackgroundBlurDrawableWrapper WRAPPER = () -> EXT;
+    private final IBackgroundBlurDrawableWrapper mWrapper = new IBackgroundBlurDrawableWrapper() {
+        @Override
+        public IBackgroundBlurDrawableExt getExtImpl() {
+            return EXT;
+        }
+
+        @Override
+        public Aggregator getAggregator() {
+            return mAggregator;
+        }
+
+        @Override
+        public void updatePathWhenWeightChange() {
+            updatePath();
+        }
+    };
 
     @android.annotation.Hide
     public IBackgroundBlurDrawableWrapper getWrapper() {
-        return WRAPPER;
+        return mWrapper;
     }
 
     private final Aggregator mAggregator;

@@ -3539,4 +3539,14 @@ public final class StrictMode {
             }
         }
     }
+
+    @android.annotation.Hide
+    public static boolean isAnimating() {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public static boolean isPerfMonitorEnable() {
+        return false;
+    }
 }

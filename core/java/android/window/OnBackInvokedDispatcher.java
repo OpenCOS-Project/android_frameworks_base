@@ -130,4 +130,8 @@ public interface OnBackInvokedDispatcher {
      * @hide
      */
     default void setImeBackCallbackSender(@NonNull ImeBackCallbackSender imeBackCallbackSender) { }
+
+    @android.annotation.Hide
+    default void registerOplusOverrideInvokedCallback(OnBackInvokedCallback callback) {
+    }
 }

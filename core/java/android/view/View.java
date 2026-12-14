@@ -33269,6 +33269,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
             writer.println(innerPrefix + "mUnbufferedDispatchRequested="
                     + mUnbufferedDispatchRequested);
         }
+
+        boolean mCOUIDebugLayout;
+
+        String mDragBitmapPath;
     }
 
     /**
@@ -35266,4 +35270,36 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
         return frameRate;
     }
 
+    private boolean mShadowClippingEnabled;
+
+    @android.annotation.Hide
+    public int[] getLocationOnScreenForSplit() {
+        int[] location = new int[2];
+        getLocationOnScreen(location);
+        return location;
+    }
+
+    @android.annotation.Hide
+    public boolean isShadowClippingEnabled() {
+        return mShadowClippingEnabled;
+    }
+
+    @android.annotation.Hide
+    public void setClipExpandSize(int left, int top, int right, int bottom) {
+    }
+
+    @android.annotation.Hide
+    public void setEnvLightReceiver(boolean enabled, int type, float x, float y, float z,
+            float width, float height, float radius, float intensity, int flags) {
+    }
+
+    @android.annotation.Hide
+    public void setEnvLightSource(boolean enabled, int type, float x, float y, float z,
+            float radius, float intensity) {
+    }
+
+    @android.annotation.Hide
+    public void setShadowClippingEnabled(boolean enabled) {
+        mShadowClippingEnabled = enabled;
+    }
 }

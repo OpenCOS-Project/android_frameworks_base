@@ -2889,4 +2889,10 @@ public class Resources {
             @NonNull ApplicationInfo appInfo) {
         ResourcesManager.getInstance().registerResourcePaths(uniqueId, appInfo);
     }
+
+    @android.annotation.Hide
+    public android.graphics.drawable.Drawable getDrawableForDensityCapped(int id, int density,
+            Resources.Theme theme) {
+        return getDrawableForDensity(id, density, theme);
+    }
 }

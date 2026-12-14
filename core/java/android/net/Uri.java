@@ -2439,4 +2439,13 @@ public abstract class Uri implements Parcelable, Comparable<Uri> {
 
         return true;
     }
+
+    @android.annotation.Hide
+    public boolean isQuery() {
+        return false;
+    }
+
+    @android.annotation.Hide
+    public void setQuery(boolean enabled) {
+    }
 }

@@ -1216,4 +1216,14 @@ public class SmsMessage {
     public String getRecipientAddress() {
         return mWrappedSmsMessage.getRecipientAddress();
     }
+
+    @android.annotation.Hide
+    public static boolean oemUseCdmaFormatForMoSms() {
+        return useCdmaFormatForMoSms();
+    }
+
+    @android.annotation.Hide
+    public static boolean oemUseCdmaFormatForMoSms(int subId) {
+        return useCdmaFormatForMoSms(subId);
+    }
 }

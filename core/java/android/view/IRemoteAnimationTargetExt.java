@@ -6,4 +6,8 @@ import android.os.Parcel;
 public interface IRemoteAnimationTargetExt {
     default void readFromParcel(Parcel in) {
     }
+
+    default Object getOplusLaunchViewInfo() {
+        return null;
+    }
 }

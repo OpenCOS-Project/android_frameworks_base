@@ -16858,4 +16858,41 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
         }
         requestsCollector.accept(requestBuilder.build());
     }
+
+    private final class TextViewWrapper implements ITextViewWrapper, ITextViewExt {
+        @Override
+        public Editor getEditor() {
+            return mEditor;
+        }
+
+        @Override
+        public android.text.Layout.Alignment getLayoutAlignment() {
+            return TextView.this.getLayoutAlignment();
+        }
+
+        @Override
+        public CharSequence getText() {
+            return TextView.this.getText();
+        }
+
+        @Override
+        public ITextViewExt getTextViewExt() {
+            return this;
+        }
+
+        @Override
+        public android.graphics.Paint getRtTextPaint() {
+            return getPaint();
+        }
+    }
+
+    @android.annotation.Hide
+    public Object getWrapper() {
+        return new TextViewWrapper();
+    }
+
+    @android.annotation.Hide
+    public void setTextColor(long color) {
+        setTextColor(android.graphics.Color.toArgb(color));
+    }
 }

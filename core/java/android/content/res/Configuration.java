@@ -3030,4 +3030,8 @@ public final class Configuration extends OplusBaseConfiguration implements Parce
         // For persistence, we don't care about assetsSeq and WindowConfiguration, so do not read it
         // out.
     }
+
+    @android.annotation.Hide
+    public void setMultiWindowConfigTo(Configuration other) {
+    }
 }

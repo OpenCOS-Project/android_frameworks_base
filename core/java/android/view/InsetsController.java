@@ -2273,4 +2273,6 @@ public class InsetsController implements WindowInsetsController, InsetsAnimation
     public Host getHost() {
         return mHost;
     }
+
+    static boolean DEBUG_PANIC = false;
 }

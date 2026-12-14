@@ -2860,4 +2860,37 @@ public final class Bitmap implements Parcelable {
 
     @CriticalNative
     private static native boolean nativeHasGainmap(long nativePtr);
+
+    @android.annotation.Hide
+    public static final String dump(int format) {
+        return "";
+    }
+
+    @android.annotation.Hide
+    public static final void enableTracking(int flags) {
+    }
+
+    @android.annotation.Hide
+    public static java.util.List<Bitmap> getAllBitmap() {
+        return getAllBitmaps();
+    }
+
+    @android.annotation.Hide
+    public long getId() {
+        return mId;
+    }
+
+    @android.annotation.Hide
+    public int getResId() {
+        return 0;
+    }
+
+    @android.annotation.Hide
+    public long getSourceId() {
+        return mSourceId;
+    }
+
+    @android.annotation.Hide
+    public void setResId(int resId) {
+    }
 }

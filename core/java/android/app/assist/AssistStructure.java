@@ -2942,4 +2942,16 @@ public class AssistStructure implements Parcelable {
         }
         return sb.toString();
     }
+
+    @android.annotation.Hide
+    public AssistStructure(ArrayList<android.view.ViewRootImpl> roots, boolean forAutoFill,
+            int flags) {
+        this();
+        mFlags = flags;
+        for (android.view.ViewRootImpl root : roots) {
+            if (root.getView() != null) {
+                mWindowNodes.add(new WindowNode(this, root, forAutoFill, flags));
+            }
+        }
+    }
 }

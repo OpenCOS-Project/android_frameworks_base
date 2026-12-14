@@ -157,4 +157,14 @@ public final class ActivityWindowInfo implements Parcelable {
                 .getActivityClient(activity.getActivityToken());
         return record != null ? record.getActivityWindowInfo() : null;
     }
+
+    @android.annotation.Hide
+    public android.os.Bundle getExtraBundle() {
+        return new android.os.Bundle();
+    }
+
+    @android.annotation.Hide
+    public float getTaskScale() {
+        return 1f;
+    }
 }

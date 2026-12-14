@@ -2181,6 +2181,11 @@ public class SurfaceView extends View implements ViewRootImpl.SurfaceChangedCall
             maxTargetSdk = Build.VERSION_CODES.TIRAMISU,
             publicAlternatives = "Use {@link SurfaceView#getHolder} instead")
     private final SurfaceHolder mSurfaceHolder = new SurfaceHolder() {
+        @Override
+        public BLASTBufferQueue getBlastBufferQueue() {
+            return mBlastBufferQueue;
+        }
+
         private static final String LOG_TAG = "SurfaceHolder";
 
         @Override
@@ -2777,5 +2782,9 @@ public class SurfaceView extends View implements ViewRootImpl.SurfaceChangedCall
     @Override
     public CharSequence getAccessibilityClassName() {
         return SurfaceView.class.getName();
+    }
+
+    @android.annotation.Hide
+    public void setExcludeSnapshot(boolean enabled) {
     }
 }

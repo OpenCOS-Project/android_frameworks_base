@@ -11233,4 +11233,9 @@ public class RemoteViews implements Parcelable, Filter {
         return getScaledFloatingPixelsFromComplexValue(params, displayMetrics,
                 TypedValue.createComplexDimension(value, unit));
     }
+
+    @android.annotation.Hide
+    public void setTextColor(int viewId, long color) {
+        setTextColor(viewId, android.graphics.Color.toArgb(color));
+    }
 }

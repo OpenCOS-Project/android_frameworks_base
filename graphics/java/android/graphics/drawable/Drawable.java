@@ -1736,4 +1736,16 @@ public abstract class Drawable {
             default: return defaultMode;
         }
     }
+
+    private int mResId;
+
+    @android.annotation.Hide
+    public int getResId() {
+        return mResId;
+    }
+
+    @android.annotation.Hide
+    public void setResId(int resId) {
+        mResId = resId;
+    }
 }

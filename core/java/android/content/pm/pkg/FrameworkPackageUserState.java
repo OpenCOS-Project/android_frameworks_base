@@ -85,4 +85,9 @@ public interface FrameworkPackageUserState {
 
     @Nullable
     String getSplashScreenTheme();
+
+    @android.annotation.Hide
+    default int getOplusFreezeState() {
+        return 0;
+    }
 }

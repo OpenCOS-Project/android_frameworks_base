@@ -304,4 +304,9 @@ public final class DeviceStateManager {
             return lastResult;
         }
     }
+
+    @android.annotation.Hide
+    public static boolean isFoldedDeviceState(int state) {
+        return false;
+    }
 }

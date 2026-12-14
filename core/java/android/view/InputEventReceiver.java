@@ -291,4 +291,8 @@ public abstract class InputEventReceiver {
         writer.println(prefix + " mSeqMap: " + mSeqMap);
         writer.println(prefix + " mReceiverPtr:\n" + nativeDump(mReceiverPtr, prefix + "  "));
     }
+
+    @android.annotation.Hide
+    public final void setOplusResampleTouch(boolean enabled) {
+    }
 }

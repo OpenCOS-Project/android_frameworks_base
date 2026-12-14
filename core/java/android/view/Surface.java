@@ -1551,4 +1551,8 @@ public class Surface implements Parcelable {
     private static void freeNativeMemoryUsage() {
         VMRuntime.getRuntime().registerNativeFree(SURFACE_NATIVE_ALLOCATION_SIZE_BYTES);
     }
+
+    @android.annotation.Hide
+    public void setBuffersTimestamp(long timestamp) {
+    }
 }

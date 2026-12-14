@@ -266,4 +266,10 @@ public class MimeIconUtils {
             return res;
         }
     }
+
+    public static void clearCache() {
+        synchronized (sCache) {
+            sCache.clear();
+        }
+    }
 }

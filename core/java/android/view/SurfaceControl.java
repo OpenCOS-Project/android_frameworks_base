@@ -812,6 +812,12 @@ public final class SurfaceControl implements Parcelable {
     }
 
 
+    private static final ISurfaceControlExt DEFAULT_SURFACE_CONTROL_EXT =
+            new ISurfaceControlExt() {};
+
+    @android.annotation.Hide
+    public ISurfaceControlExt mSurfaceControlExt = DEFAULT_SURFACE_CONTROL_EXT;
+
     private final CloseGuard mCloseGuard = CloseGuard.get();
     private NativeProperties mNativeProperties = RELEASED_NATIVE_PROPERTIES;
     private String mCallsite;
@@ -4212,6 +4218,155 @@ public final class SurfaceControl implements Parcelable {
                         "setBackgroundBlurRadius", this, sc, "radius=" + radius);
             }
             nativeSetBackgroundBlurRadius(mNativeObject, sc.mNativeObject, radius);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setBackgroundBlurRadius(SurfaceControl sc, int radius,
+                float[] customizedInfo) {
+            return setBackgroundBlurRadius(sc, radius);
+        }
+
+        @android.annotation.Hide
+        public Transaction setCornerRadiusExt(SurfaceControl sc, float radius, float weight) {
+            return setCornerRadius(sc, radius);
+        }
+
+        @android.annotation.Hide
+        public Transaction setCornerRadiusExt(SurfaceControl sc, float radius, float weight,
+                int type) {
+            return setCornerRadius(sc, radius);
+        }
+
+        private static final ITransactionExt DEFAULT_TRANSACTION_EXT = new ITransactionExt() {};
+        private static final ITransactionWrapper DEFAULT_WRAPPER = () -> DEFAULT_TRANSACTION_EXT;
+
+        @android.annotation.Hide
+        public ITransactionWrapper getWrapper() {
+            return DEFAULT_WRAPPER;
+        }
+
+        @android.annotation.Hide
+        public void setApplyToken(IBinder token) {
+        }
+
+        @android.annotation.Hide
+        public Transaction setDisplayFrtcRequest(IBinder displayToken, Parcel request) {
+            if (displayToken == null) {
+                throw new IllegalArgumentException("displayToken must not be null");
+            }
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setBlurColor(SurfaceControl sc, float r, float g, float b, float a) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setCastFlags(SurfaceControl sc, int flags) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrAnimDuration(SurfaceControl sc, int duration, int type) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrAuxiliaryImage(SurfaceControl sc,
+                android.graphics.Bitmap image, int type) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrFlags(SurfaceControl sc, int flags) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrGainmapInfo(SurfaceControl sc, Parcel info, int type) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrImageMetadata(SurfaceControl sc, byte[] metadata, int type) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrImageSize(SurfaceControl sc, android.util.Size size, int type) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrSdrRatio(SurfaceControl sc, float ratio) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrSdrRatio(SurfaceControl sc, float ratio, boolean animate) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setEdrViewTransform(SurfaceControl sc, int transform, int[] values,
+                Rect bounds, float[] matrix, int type) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setFrtcRequest(SurfaceControl sc, Parcel request) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setFullSmoothRadius(SurfaceControl sc, float radius, float weight) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setHdrUiFlags(SurfaceControl sc, boolean enabled) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setShadowParams(SurfaceControl sc, float x, float y, float radius,
+                float alpha) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setTransformationMatrix4x4(SurfaceControl sc, float[] matrix) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction setWarpEffect(SurfaceControl sc, boolean enabled, float[] params) {
+            checkPreconditions(sc);
+            return this;
+        }
+
+        @android.annotation.Hide
+        public Transaction startVfxAnimation(SurfaceControl sc, int effect, float progress,
+                float[] params, float start, float end) {
+            checkPreconditions(sc);
             return this;
         }
 

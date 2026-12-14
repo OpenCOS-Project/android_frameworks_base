@@ -3147,4 +3147,8 @@ public class AudioSystem
      */
     public static native int resetProductStrategiesZoneIdForUserId(int userId);
 
+    @android.annotation.Hide
+    public static int checkAudioPolicyService() {
+        return checkAudioFlinger();
+    }
 }

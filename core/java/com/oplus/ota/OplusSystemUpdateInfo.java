@@ -21,8 +21,8 @@ public class OplusSystemUpdateInfo implements Parcelable {
     }
 
     private OplusSystemUpdateInfo(Parcel in) {
-        mUpdateType = in.readInt();
         mUpdated = in.readBoolean();
+        mUpdateType = in.readInt();
         mUpdateSucc = in.readBoolean();
         mFailedType = in.readInt();
         mFailedMsg = in.readString();
@@ -35,8 +35,8 @@ public class OplusSystemUpdateInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeInt(mUpdateType);
         dest.writeBoolean(mUpdated);
+        dest.writeInt(mUpdateType);
         dest.writeBoolean(mUpdateSucc);
         dest.writeInt(mFailedType);
         dest.writeString(mFailedMsg);
@@ -53,7 +53,7 @@ public class OplusSystemUpdateInfo implements Parcelable {
     public OplusSystemUpdateInfo(int arg0, boolean arg1, int arg2, java.lang.String arg3) {
         this.mUpdateType = arg0;
         this.mUpdateSucc = arg1;
-        this.mUpdated = arg0 != TYPE_NO_UPDATE;
+        this.mUpdated = true;
         this.mFailedType = arg2;
         this.mFailedMsg = arg3;
     }
@@ -78,7 +78,34 @@ public class OplusSystemUpdateInfo implements Parcelable {
         return mUpdated;
     }
 
-    private java.lang.String mFailedMsg;
+    public void setUpdateType(int updateType) {
+        mUpdateType = updateType;
+        mUpdated = true;
+    }
+
+    public void setUpdateSucc(boolean updateSucc) {
+        mUpdateSucc = updateSucc;
+        mUpdated = true;
+    }
+
+    public void setFailedType(int failedType) {
+        mFailedType = failedType;
+    }
+
+    public void setFailedMsg(java.lang.String failedMsg) {
+        mFailedMsg = failedMsg;
+    }
+
+    @Override
+    public java.lang.String toString() {
+        return "OplusSystemUpdateInfo{mUpdated=" + mUpdated
+                + ", mUpdateType=" + mUpdateType
+                + ", mUpdateSucc=" + mUpdateSucc
+                + ", mFailedType=" + mFailedType
+                + ", mFailedMsg=" + mFailedMsg + "}";
+    }
+
+    private java.lang.String mFailedMsg = "";
 
     private int mFailedType;
 

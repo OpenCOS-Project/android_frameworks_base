@@ -1481,6 +1481,7 @@ public final class PowerManagerService extends SystemService
     public void onBootPhase(int phase) {
         if (phase == PHASE_SYSTEM_SERVICES_READY) {
             systemReady();
+            com.android.server.OplusLauncherServices.onPowerExtensionSystemReady();
 
         } else if (phase == PHASE_THIRD_PARTY_APPS_CAN_START) {
             incrementBootCount();

@@ -31,7 +31,7 @@ public class OplusLauncherServices {
     private static IBinder sNotificationExtension;
     private static IBinder sWindowExtension;
     private static IBinder sLockSettingsExtension;
-    private static IBinder sPowerExtension;
+    private static OplusPowerManagerImpl sPowerExtension;
 
     public static void attachExtension(android.os.Binder binder, IBinder extension) {
         if (enabled() && binder != null && extension != null) {
@@ -137,6 +137,12 @@ public class OplusLauncherServices {
             sPowerExtension = new OplusPowerManagerImpl(context);
         }
         return sPowerExtension;
+    }
+
+    public static synchronized void onPowerExtensionSystemReady() {
+        if (sPowerExtension != null) {
+            sPowerExtension.onSystemReady();
+        }
     }
 
     public static synchronized IBinder createLockSettingsExtension(Context context) {

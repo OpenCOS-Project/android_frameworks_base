@@ -10,6 +10,7 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.RemoteCallbackList;
 import android.os.RemoteException;
+import android.util.Slog;
 import android.view.Display;
 
 import com.android.internal.display.BrightnessSynchronizer;
@@ -19,23 +20,35 @@ public class OplusPowerManagerImpl extends android.os.IOplusPowerManager.Stub {
     private final Context mContext;
     private final RemoteCallbackList<IOplusScreenStatusListener> mListeners =
             new RemoteCallbackList<>();
+    private boolean mReceiverRegistered;
     private long mMinScreenOffTimeout;
 
     public OplusPowerManagerImpl(Context context) {
         mContext = context;
+    }
+
+    public synchronized void onSystemReady() {
+        if (mContext == null || mReceiverRegistered) {
+            return;
+        }
         IntentFilter filter = new IntentFilter();
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
-        mContext.registerReceiver(new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context receiverContext, Intent intent) {
-                notifyScreenStatus(Intent.ACTION_SCREEN_ON.equals(intent.getAction()));
-            }
-        }, filter);
+        try {
+            mContext.registerReceiver(new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context receiverContext, Intent intent) {
+                    notifyScreenStatus(Intent.ACTION_SCREEN_ON.equals(intent.getAction()));
+                }
+            }, filter);
+            mReceiverRegistered = true;
+        } catch (RuntimeException e) {
+            Slog.w("OplusPowerManagerImpl", "Failed to register screen status receiver", e);
+        }
     }
 
     private PowerManager powerManager() {
-        return mContext.getSystemService(PowerManager.class);
+        return mContext != null ? mContext.getSystemService(PowerManager.class) : null;
     }
 
     private void notifyScreenStatus(boolean screenOn) {
@@ -156,32 +169,46 @@ public class OplusPowerManagerImpl extends android.os.IOplusPowerManager.Stub {
 
     @Override
     public void shutdown(boolean confirm, String reason, boolean wait) {
-        powerManager().shutdown(confirm, reason, wait);
+        PowerManager pm = powerManager();
+        if (pm != null) {
+            pm.shutdown(confirm, reason, wait);
+        }
     }
 
     @Override
     public void goToSleep(long time) {
-        powerManager().goToSleep(time);
+        PowerManager pm = powerManager();
+        if (pm != null) {
+            pm.goToSleep(time);
+        }
     }
 
     @Override
     public void reboot(String reason) {
-        powerManager().reboot(reason);
+        PowerManager pm = powerManager();
+        if (pm != null) {
+            pm.reboot(reason);
+        }
     }
 
     @Override
     public boolean setPowerSaveModeEnabled(boolean enabled) {
-        return powerManager().setPowerSaveModeEnabled(enabled);
+        PowerManager pm = powerManager();
+        return pm != null && pm.setPowerSaveModeEnabled(enabled);
     }
 
     @Override
     public int getLastSleepReason() {
-        return powerManager().getLastSleepReason();
+        PowerManager pm = powerManager();
+        return pm != null ? pm.getLastSleepReason() : 0;
     }
 
     @Override
     public void userActivity(long time, int event, int flags) {
-        powerManager().userActivity(time, event, flags);
+        PowerManager pm = powerManager();
+        if (pm != null) {
+            pm.userActivity(time, event, flags);
+        }
     }
 
     @Override
@@ -200,6 +227,9 @@ public class OplusPowerManagerImpl extends android.os.IOplusPowerManager.Stub {
 
     @Override
     public void wakeUp(int reason, String details, long time, Bundle bundle) {
-        powerManager().wakeUp(time, reason, details);
+        PowerManager pm = powerManager();
+        if (pm != null) {
+            pm.wakeUp(time, reason, details);
+        }
     }
 }

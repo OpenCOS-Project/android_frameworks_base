@@ -231,7 +231,7 @@ public final class TransitionInfo implements Parcelable {
     private int mDebugId = -1;
 
     /** @hide */
-    public ITransitionInfoExt mExt;
+    public ITransitionInfoExt mExt = new OplusTransitionExtendedInfo();
 
     /** @hide */
     public TransitionInfo(@TransitionType int type, @TransitionFlags int flags) {

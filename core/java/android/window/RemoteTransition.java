@@ -41,6 +41,16 @@ public final class RemoteTransition implements Parcelable {
     /** The filter for this remote transition. If null, this transition is not filtered. */
     private @Nullable TransitionFilter mFilter;
 
+    private int mUserIdTransition = android.os.UserHandle.myUserId();
+
+    public int getUserIdTransition() {
+        return mUserIdTransition;
+    }
+
+    public void setUserIdTransition(int userId) {
+        mUserIdTransition = userId;
+    }
+
     /**
      * Constructs with no app thread (animation runs in shell).
      * @hide

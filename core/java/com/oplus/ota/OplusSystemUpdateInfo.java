@@ -21,6 +21,11 @@ public class OplusSystemUpdateInfo implements Parcelable {
     }
 
     private OplusSystemUpdateInfo(Parcel in) {
+        mUpdateType = in.readInt();
+        mUpdated = in.readBoolean();
+        mUpdateSucc = in.readBoolean();
+        mFailedType = in.readInt();
+        mFailedMsg = in.readString();
     }
 
     @Override
@@ -30,6 +35,11 @@ public class OplusSystemUpdateInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(mUpdateType);
+        dest.writeBoolean(mUpdated);
+        dest.writeBoolean(mUpdateSucc);
+        dest.writeInt(mFailedType);
+        dest.writeString(mFailedMsg);
     }
 
     public static final int TYPE_NO_UPDATE = 0;
@@ -41,6 +51,10 @@ public class OplusSystemUpdateInfo implements Parcelable {
     public static final int TYPE_SAU_UPDATE = 2;
 
     public OplusSystemUpdateInfo(int arg0, boolean arg1, int arg2, java.lang.String arg3) {
+        this.mUpdateType = arg0;
+        this.mUpdateSucc = arg1;
+        this.mUpdated = arg0 != TYPE_NO_UPDATE;
+        this.mFailedType = arg2;
         this.mFailedMsg = arg3;
     }
 

@@ -240,7 +240,7 @@ public class OplusPackageManagerImpl extends android.content.pm.IOplusPackageMan
 
     @Override
     public com.oplus.ota.OplusSystemUpdateInfo getSystemUpdateInfo() {
-        return null;
+        return new com.oplus.ota.OplusSystemUpdateInfo();
     }
 
     @Override

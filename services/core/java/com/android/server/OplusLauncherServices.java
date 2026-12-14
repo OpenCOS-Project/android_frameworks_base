@@ -16,6 +16,7 @@ import com.android.server.oplus.OplusLockPatternUtilsImpl;
 import com.android.server.oplus.OplusMediaControlManagerImpl;
 import com.android.server.oplus.OplusNotificationManagerImpl;
 import com.android.server.oplus.OplusPackageManagerImpl;
+import com.android.server.oplus.OplusPowerManagerImpl;
 import com.android.server.oplus.OplusScreenModeImpl;
 import com.android.server.oplus.OplusScreenshotManagerImpl;
 import com.android.server.oplus.OplusStatusBarManagerImpl;
@@ -30,6 +31,7 @@ public class OplusLauncherServices {
     private static IBinder sNotificationExtension;
     private static IBinder sWindowExtension;
     private static IBinder sLockSettingsExtension;
+    private static IBinder sPowerExtension;
 
     public static void attachExtension(android.os.Binder binder, IBinder extension) {
         if (enabled() && binder != null && extension != null) {
@@ -128,6 +130,13 @@ public class OplusLauncherServices {
             sWindowExtension = new OplusWindowManagerImpl();
         }
         return sWindowExtension;
+    }
+
+    public static synchronized IBinder createPowerExtension(Context context) {
+        if (sPowerExtension == null) {
+            sPowerExtension = new OplusPowerManagerImpl(context);
+        }
+        return sPowerExtension;
     }
 
     public static synchronized IBinder createLockSettingsExtension(Context context) {

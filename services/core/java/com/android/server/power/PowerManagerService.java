@@ -1467,6 +1467,8 @@ public final class PowerManagerService extends SystemService
 
     @Override
     public void onStart() {
+        com.android.server.OplusLauncherServices.attachExtension(mBinderService,
+                com.android.server.OplusLauncherServices.createPowerExtension(mContext));
         publishBinderService(Context.POWER_SERVICE, mBinderService, /* allowIsolated= */ false,
                 DUMP_FLAG_PRIORITY_CRITICAL);
         publishLocalService(PowerManagerInternal.class, mLocalService);

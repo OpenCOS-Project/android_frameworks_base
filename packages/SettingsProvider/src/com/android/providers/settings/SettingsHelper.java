@@ -106,6 +106,16 @@ public class SettingsHelper {
     }
 
     private Context mContext;
+
+    private int getIntegerOrDefault(int resId, int defaultValue) {
+        try {
+            return mContext.getResources().getInteger(resId);
+        } catch (android.content.res.Resources.NotFoundException e) {
+            Log.w(TAG, "Missing integer resource 0x" + Integer.toHexString(resId), e);
+            return defaultValue;
+        }
+    }
+
     private AudioManager mAudioManager;
     private TelephonyManager mTelephonyManager;
     @Nullable private BackupRestoreEventLogger mBackupRestoreEventLogger;
@@ -654,8 +664,9 @@ public class SettingsHelper {
         } else {
             // We're restoring "LPP for Assistant Disabled" state, prefer OEM config.xml Behavior
             // if possible.
-            int longPressOnPowerDeviceBehavior = mContext.getResources().getInteger(
-                    com.android.internal.R.integer.config_longPressOnPowerBehavior);
+            int longPressOnPowerDeviceBehavior = getIntegerOrDefault(
+                    com.android.internal.R.integer.config_longPressOnPowerBehavior,
+                    LONG_PRESS_POWER_GLOBAL_ACTIONS);
             if (longPressOnPowerDeviceBehavior == LONG_PRESS_POWER_FOR_ASSISTANT) {
                 // The default on device IS "LPP for Assistant Enabled" so fall back to power menu.
                 Settings.Global.putInt(cr, Settings.Global.POWER_BUTTON_LONG_PRESS,
@@ -667,8 +678,8 @@ public class SettingsHelper {
             }
 
             // Clear and restore default power + volume up Behavior as well.
-            int powerVolumeUpDefaultBehavior = mContext.getResources().getInteger(
-                    com.android.internal.R.integer.config_keyChordPowerVolumeUp);
+            int powerVolumeUpDefaultBehavior = getIntegerOrDefault(
+                    com.android.internal.R.integer.config_keyChordPowerVolumeUp, 1);
             Settings.Global.putInt(cr, Settings.Global.KEY_CHORD_POWER_VOLUME_UP,
                     powerVolumeUpDefaultBehavior);
         }

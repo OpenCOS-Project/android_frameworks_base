@@ -297,18 +297,39 @@ final class KeyGestureController {
         mHasFeatureLeanback = pm.hasSystemFeature(FEATURE_LEANBACK);
 
         Resources res = mContext.getResources();
-        mSearchKeyBehavior = res.getInteger(R.integer.config_searchKeyBehavior);
+        mSearchKeyBehavior = getIntegerOrDefault(res, R.integer.config_searchKeyBehavior,
+                SEARCH_KEY_BEHAVIOR_DEFAULT_SEARCH);
         if (mSearchKeyBehavior < SEARCH_KEY_BEHAVIOR_DEFAULT_SEARCH
                 || mSearchKeyBehavior > LAST_SEARCH_KEY_BEHAVIOR) {
             mSearchKeyBehavior = SEARCH_KEY_BEHAVIOR_DEFAULT_SEARCH;
         }
-        mSettingsKeyBehavior = res.getInteger(R.integer.config_settingsKeyBehavior);
+        mSettingsKeyBehavior = getIntegerOrDefault(res, R.integer.config_settingsKeyBehavior,
+                SETTINGS_KEY_BEHAVIOR_SETTINGS_ACTIVITY);
         if (mSettingsKeyBehavior < SETTINGS_KEY_BEHAVIOR_SETTINGS_ACTIVITY
                 || mSettingsKeyBehavior > LAST_SETTINGS_KEY_BEHAVIOR) {
             mSettingsKeyBehavior = SETTINGS_KEY_BEHAVIOR_SETTINGS_ACTIVITY;
         }
 
         mHandler.post(this::initBehaviorsFromSettings);
+    }
+
+    private static int getIntegerOrDefault(Resources res, int resId, int defaultValue) {
+        try {
+            return res.getInteger(resId);
+        } catch (Resources.NotFoundException e) {
+            Slog.w(TAG, "Missing integer resource 0x" + Integer.toHexString(resId), e);
+            return defaultValue;
+        }
+    }
+
+    private static boolean getBooleanOrDefault(Resources res, int resId,
+            boolean defaultValue) {
+        try {
+            return res.getBoolean(resId);
+        } catch (Resources.NotFoundException e) {
+            Slog.w(TAG, "Missing boolean resource 0x" + Integer.toHexString(resId), e);
+            return defaultValue;
+        }
     }
 
     private void initBehaviorsFromSettings() {
@@ -319,15 +340,16 @@ final class KeyGestureController {
 
         mPowerVolUpBehavior = Settings.Global.getInt(resolver,
                 Settings.Global.KEY_CHORD_POWER_VOLUME_UP,
-                mContext.getResources().getInteger(
-                        com.android.internal.R.integer.config_keyChordPowerVolumeUp));
+                getIntegerOrDefault(mContext.getResources(),
+                        com.android.internal.R.integer.config_keyChordPowerVolumeUp,
+                        POWER_VOLUME_UP_BEHAVIOR_MUTE));
     }
 
     private void initKeyCombinationRules() {
         // TODO(b/358569822): Handle Power, Back key properly since key combination gesture is
         //  captured here and rest of the Power, Back key behaviors are handled in PWM
-        final boolean screenshotChordEnabled = mContext.getResources().getBoolean(
-                com.android.internal.R.bool.config_enableScreenshotChord);
+        final boolean screenshotChordEnabled = getBooleanOrDefault(mContext.getResources(),
+                com.android.internal.R.bool.config_enableScreenshotChord, true);
 
         if (screenshotChordEnabled) {
             mKeyCombinationManager.addRule(

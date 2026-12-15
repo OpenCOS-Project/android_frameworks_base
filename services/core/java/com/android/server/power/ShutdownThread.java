@@ -194,8 +194,14 @@ public final class ShutdownThread extends Thread {
         // this point preserves the system trace of the trigger point of the ShutdownThread.
         ShutdownCheckPoints.recordCheckPoint(/* reason= */ null);
 
-        final int longPressBehavior = context.getResources().getInteger(
-                        com.android.internal.R.integer.config_longPressOnPowerBehavior);
+        int longPressBehaviorValue = 1;
+        try {
+            longPressBehaviorValue = context.getResources().getInteger(
+                    com.android.internal.R.integer.config_longPressOnPowerBehavior);
+        } catch (android.content.res.Resources.NotFoundException e) {
+            Slog.w(TAG, "Missing config_longPressOnPowerBehavior resource", e);
+        }
+        final int longPressBehavior = longPressBehaviorValue;
         final int resourceId = mRebootSafeMode
                 ? com.android.internal.R.string.reboot_safemode_confirm
                 : (longPressBehavior == 2

@@ -2368,6 +2368,24 @@ public class PhoneWindowManager implements WindowManagerPolicy {
 
     protected Object mPhoneWindowManagerExt;
 
+    private int getIntegerOrDefault(int resId, int defaultValue) {
+        try {
+            return mContext.getResources().getInteger(resId);
+        } catch (Resources.NotFoundException e) {
+            Slog.w(TAG, "Missing integer resource 0x" + Integer.toHexString(resId), e);
+            return defaultValue;
+        }
+    }
+
+    private boolean getBooleanOrDefault(int resId, boolean defaultValue) {
+        try {
+            return mContext.getResources().getBoolean(resId);
+        } catch (Resources.NotFoundException e) {
+            Slog.w(TAG, "Missing boolean resource 0x" + Integer.toHexString(resId), e);
+            return defaultValue;
+        }
+    }
+
     @VisibleForTesting
     void init(Injector injector) {
         mInjector = injector;
@@ -2475,8 +2493,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         mLidNavigationAccessibility = mContext.getResources().getInteger(
                 com.android.internal.R.integer.config_lidNavigationAccessibility);
 
-        mSupportLongPressPowerWhenNonInteractive = mContext.getResources().getBoolean(
-                com.android.internal.R.bool.config_supportLongPressPowerWhenNonInteractive);
+        mSupportLongPressPowerWhenNonInteractive = getBooleanOrDefault(
+                com.android.internal.R.bool.config_supportLongPressPowerWhenNonInteractive, true);
         mSupportShortPressPowerWhenDefaultDisplayOn =
                 mContext.getResources()
                         .getBoolean(
@@ -2486,8 +2504,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         mLongPressOnBackBehavior = mContext.getResources().getInteger(
                 com.android.internal.R.integer.config_longPressOnBackBehavior);
 
-        mLongPressOnPowerBehavior = mContext.getResources().getInteger(
-                com.android.internal.R.integer.config_longPressOnPowerBehavior);
+        mLongPressOnPowerBehavior = getIntegerOrDefault(
+                com.android.internal.R.integer.config_longPressOnPowerBehavior, 1);
         mLongPressOnPowerAssistantTimeoutMs = mContext.getResources().getInteger(
                 com.android.internal.R.integer.config_longPressOnPowerDurationMs);
         mVeryLongPressOnPowerBehavior = mContext.getResources().getInteger(
@@ -3146,8 +3164,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
 
             final int longPressOnPowerBehavior = Settings.Global.getInt(resolver,
                     Settings.Global.POWER_BUTTON_LONG_PRESS,
-                    mContext.getResources().getInteger(
-                            com.android.internal.R.integer.config_longPressOnPowerBehavior));
+                    getIntegerOrDefault(
+                            com.android.internal.R.integer.config_longPressOnPowerBehavior, 1));
             final int veryLongPressOnPowerBehavior = Settings.Global.getInt(resolver,
                     Settings.Global.POWER_BUTTON_VERY_LONG_PRESS,
                     mContext.getResources().getInteger(

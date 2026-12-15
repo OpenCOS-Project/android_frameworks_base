@@ -1980,6 +1980,13 @@ class ContextImpl extends Context {
     private Intent registerReceiverInternal(BroadcastReceiver receiver, int userId,
             IntentFilter filter, String broadcastPermission,
             Handler scheduler, Context context, int flags) {
+        if ((flags & (Context.RECEIVER_EXPORTED | Context.RECEIVER_NOT_EXPORTED)) == 0
+                && mPackageInfo != null
+                && (mPackageInfo.getApplicationInfo().flags
+                        & (ApplicationInfo.FLAG_SYSTEM
+                                | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0) {
+            flags |= Context.RECEIVER_EXPORTED;
+        }
         IIntentReceiver rd = null;
         if (receiver != null) {
             if (mPackageInfo != null && context != null) {

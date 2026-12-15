@@ -316,6 +316,7 @@ public abstract class Window {
     private boolean mHasChildren = false;
     private boolean mCloseOnTouchOutside = false;
     private boolean mSetCloseOnTouchOutside = false;
+    private IWindowWrapper mWindowWrapper;
     private int mForcedWindowFlags = 0;
 
     @UnsupportedAppUsage
@@ -3111,5 +3112,40 @@ public abstract class Window {
     @NonNull
     public OnBackInvokedDispatcher getOnBackInvokedDispatcher() {
         throw new RuntimeException("Not implemented. Must override in a subclass.");
+    }
+
+    @android.annotation.Hide
+    public IWindowWrapper getWrapper() {
+        IWindowWrapper wrapper = mWindowWrapper;
+        if (wrapper == null) {
+            wrapper = new WindowWrapper();
+            mWindowWrapper = wrapper;
+        }
+        return wrapper;
+    }
+
+    private final class WindowWrapper implements IWindowWrapper {
+        private IWindowExt mWindowExt;
+
+        @Override
+        public IWindowExt getExtImpl() {
+            IWindowExt ext = mWindowExt;
+            if (ext == null) {
+                ext = new IWindowExt() {
+                };
+                mWindowExt = ext;
+            }
+            return ext;
+        }
+
+        @Override
+        public boolean isSetCloseOnTouchOutside() {
+            return mSetCloseOnTouchOutside;
+        }
+
+        @Override
+        public void setCloseOnTouchOutside(boolean close) {
+            Window.this.setCloseOnTouchOutside(close);
+        }
     }
 }

@@ -926,6 +926,7 @@ public class Activity extends ContextThemeWrapper
     @UnsupportedAppUsage
     /*package*/ Configuration mCurrentConfig = Configuration.EMPTY;
     private SearchManager mSearchManager;
+    private IActivityWrapper mActivityWrapper;
     private MenuInflater mMenuInflater;
 
     /** The content capture manager. Access via {@link #getContentCaptureManager()}. */
@@ -10384,5 +10385,30 @@ public class Activity extends ContextThemeWrapper
 
     @android.annotation.Hide
     public void onBackInvokeForOplus() {
+    }
+
+    @android.annotation.Hide
+    public IActivityWrapper getWrapper() {
+        IActivityWrapper wrapper = mActivityWrapper;
+        if (wrapper == null) {
+            wrapper = new ActivityWrapper();
+            mActivityWrapper = wrapper;
+        }
+        return wrapper;
+    }
+
+    private final class ActivityWrapper implements IActivityWrapper {
+        private IActivityExt mActivityExt;
+
+        @Override
+        public IActivityExt getExtImpl() {
+            IActivityExt ext = mActivityExt;
+            if (ext == null) {
+                ext = new IActivityExt() {
+                };
+                mActivityExt = ext;
+            }
+            return ext;
+        }
     }
 }

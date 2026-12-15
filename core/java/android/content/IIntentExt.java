@@ -24,13 +24,13 @@ public interface IIntentExt extends android.os.Parcelable {
         return 0;
     }
     default int getCallingUid() {
-        return 0;
+        return -1;
     }
-    default int getGlobalDragTargetTaskIdOrNot(int arg0) {
-        return 0;
+    default int getGlobalDragTargetTaskIdOrNot(int fallback) {
+        return fallback;
     }
-    default int getGlobalDragTargetUserIdOrNot(int arg0) {
-        return 0;
+    default int getGlobalDragTargetUserIdOrNot(int fallback) {
+        return fallback;
     }
     default int getIsForFreeForm() {
         return 0;
@@ -51,13 +51,13 @@ public interface IIntentExt extends android.os.Parcelable {
         return 0;
     }
     default int getPid() {
-        return 0;
+        return -1;
     }
     default int getRealCallingPid() {
-        return 0;
+        return -1;
     }
     default int getRealCallingUid() {
-        return 0;
+        return -1;
     }
     default int getStartFromOcar() {
         return 0;
@@ -66,10 +66,10 @@ public interface IIntentExt extends android.os.Parcelable {
         return false;
     }
     default java.lang.String getTopActivityCmp() {
-        return null;
+        return "";
     }
     default int getUid() {
-        return 0;
+        return -1;
     }
     default void readFromParcel(android.os.Parcel arg0) {
     }

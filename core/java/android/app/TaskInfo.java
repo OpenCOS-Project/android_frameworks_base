@@ -117,6 +117,12 @@ public class TaskInfo {
      */
     public int effectiveUid;
 
+    @android.annotation.Hide public int uid = -1;
+    @android.annotation.Hide public int pid = -1;
+    @android.annotation.Hide public boolean isInFlexibleEmbedded;
+    @android.annotation.Hide public boolean supportsPocketStudioMultiWindow;
+    @android.annotation.Hide public boolean supportsSplitScreenMultiWindow;
+
     /**
      * Whether or not this task has any running activities.
      */
@@ -467,6 +473,11 @@ public class TaskInfo {
         userId = other.userId;
         taskId = other.taskId;
         effectiveUid = other.effectiveUid;
+        uid = other.uid;
+        pid = other.pid;
+        isInFlexibleEmbedded = other.isInFlexibleEmbedded;
+        supportsPocketStudioMultiWindow = other.supportsPocketStudioMultiWindow;
+        supportsSplitScreenMultiWindow = other.supportsSplitScreenMultiWindow;
         displayId = other.displayId;
         isRunning = other.isRunning;
         baseIntent = other.baseIntent != null ? new Intent(other.baseIntent) : null;
@@ -722,6 +733,11 @@ public class TaskInfo {
         userId = source.readInt();
         taskId = source.readInt();
         effectiveUid = source.readInt();
+        uid = -1;
+        pid = -1;
+        isInFlexibleEmbedded = false;
+        supportsPocketStudioMultiWindow = false;
+        supportsSplitScreenMultiWindow = false;
         displayId = source.readInt();
         isRunning = source.readBoolean();
         baseIntent = source.readTypedObject(Intent.CREATOR);

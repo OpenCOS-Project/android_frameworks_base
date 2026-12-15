@@ -24,6 +24,7 @@ public class OplusBaseIntent {
     @Hide public static final int OPLUS_FLAG_RECEIVER_OPLUSQUEUE = 2;
     @Hide public static final int OPLUS_FLAG_RECEIVER_QUEUE_PRIOR = 1;
 
+    private OplusIntentExt mIntentExt;
     private int mOplusFlags;
     private int mOplusUserId = -1;
     private int mCallingUid = -1;
@@ -41,6 +42,13 @@ public class OplusBaseIntent {
         copyOplusFields(other);
     }
 
+    final synchronized OplusIntentExt getOrCreateIntentExt() {
+        if (mIntentExt == null) {
+            mIntentExt = new OplusIntentExt(this);
+        }
+        return mIntentExt;
+    }
+
     final void copyOplusFields(OplusBaseIntent other) {
         mOplusFlags = other.mOplusFlags;
         mOplusUserId = other.mOplusUserId;
@@ -51,6 +59,9 @@ public class OplusBaseIntent {
         mIsForFreeForm = other.mIsForFreeForm;
         mPairLaunchWindowingMode = other.mPairLaunchWindowingMode;
         mStartFromOcar = other.mStartFromOcar;
+        if (other.mIntentExt != null || mIntentExt != null) {
+            getOrCreateIntentExt().copyLocalFields(other.mIntentExt);
+        }
     }
 
     @Hide
@@ -175,6 +186,9 @@ public class OplusBaseIntent {
                 mIsForFreeForm = in.readInt();
                 mPairLaunchWindowingMode = in.readInt();
                 mStartFromOcar = in.readInt();
+                if (mIntentExt != null) {
+                    mIntentExt.copyLocalFields(null);
+                }
                 return;
             }
             in.setDataPosition(position);

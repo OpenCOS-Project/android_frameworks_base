@@ -211,7 +211,36 @@ public final class StartingWindowInfo implements Parcelable {
     public IBinder transitionToken;
 
     /** @hide */
-    public IStartingWindowInfoExt mExt;
+    public IStartingWindowInfoExt mExt = new StartingWindowExt();
+
+    public final class StartingWindowExt implements IStartingWindowInfoExt {
+        private OplusStartingWindowExtendedInfo mInfo = new OplusStartingWindowExtendedInfo();
+
+        @Override
+        public Object getExtendedInfo() {
+            if (mInfo.getAppToken() == null) {
+                mInfo.setAppToken(appToken);
+            }
+            return mInfo;
+        }
+
+        @Override
+        public void setExtendedInfo(Object info) {
+            mInfo = info instanceof OplusStartingWindowExtendedInfo extended
+                    ? extended : new OplusStartingWindowExtendedInfo();
+        }
+
+        @Override
+        public void readFromParcel(Parcel in) {
+            setExtendedInfo(in.readParcelable(OplusStartingWindowExtendedInfo.class.getClassLoader(),
+                    OplusStartingWindowExtendedInfo.class));
+        }
+
+        @Override
+        public void writeToParcel(Parcel dest, int flags) {
+            dest.writeParcelable(mInfo, flags);
+        }
+    }
 
     /**
      * Notify windowless surface is created.

@@ -8182,6 +8182,11 @@ public class Intent extends OplusBaseIntent implements Parcelable, Cloneable {
     public Intent() {
     }
 
+    @android.annotation.Hide
+    public @NonNull IIntentExt getIntentExt() {
+        return getOrCreateIntentExt();
+    }
+
     /**
      * Copy constructor.
      */

@@ -151,6 +151,7 @@ public class Resources {
     @UnsupportedAppUsage
     private ResourcesImpl mResourcesImpl;
 
+    /** @hide */
     public IResourcesExt mResourcesExt;
 
     // Pool of TypedArrays targeted to this Resources object.

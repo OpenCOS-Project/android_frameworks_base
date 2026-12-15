@@ -2393,6 +2393,12 @@ public class SettingsProvider extends ContentProvider {
             return;
         }
 
+        if (getContext().checkCallingOrSelfPermission(
+                "com.oplus.permission.safe.SETTINGS")
+                == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
         switch (operation) {
             // Insert updates.
             case MUTATION_OPERATION_INSERT, MUTATION_OPERATION_UPDATE -> {

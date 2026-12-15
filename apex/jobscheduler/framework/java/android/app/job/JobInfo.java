@@ -72,7 +72,14 @@ import java.util.Set;
  * exception when building. From Android version {@link Build.VERSION_CODES#Q} and onwards, it is
  * valid to schedule jobs with no constraints.
  */
-public class JobInfo implements Parcelable {
+public class JobInfo implements Parcelable, IJobInfoWrapper {
+    private final IJobInfoExt mExtImpl = new IJobInfoExt();
+
+    @Override
+    public IJobInfoExt getExtImpl() {
+        return mExtImpl;
+    }
+
     private static String TAG = "JobInfo";
 
     /**
@@ -1242,7 +1249,19 @@ public class JobInfo implements Parcelable {
     }
 
     /** Builder class for constructing {@link JobInfo} objects. */
-    public static final class Builder {
+    public static final class Builder implements IJobInfoWrapper.IBuilderWrapper {
+        private final IJobInfoExt.JobBuilderExt mExtImpl = new IJobInfoExt.JobBuilderExt();
+
+        @Override
+        public IJobInfoExt.JobBuilderExt getExtImpl() {
+            return mExtImpl;
+        }
+
+        @Override
+        public IJobInfoExt.JobBuilderExt makeBuilderExt() {
+            return mExtImpl;
+        }
+
         private final int mJobId;
         private final ComponentName mJobService;
         private PersistableBundle mExtras = PersistableBundle.EMPTY;

@@ -1,8 +1,8 @@
 package android.app.job;
 
-@android.annotation.Hide
+/** @hide */
 public class IJobInfoExt {
-    @android.annotation.Hide
+    /** @hide */
     public static class JobBuilderExt {
         public boolean mHasCpuConstraint;
         public boolean mHasProtectSceneConstraint;

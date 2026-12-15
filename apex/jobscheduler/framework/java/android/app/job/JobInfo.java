@@ -76,7 +76,7 @@ public class JobInfo implements Parcelable, IJobInfoWrapper {
     private final IJobInfoExt mExtImpl = new IJobInfoExt();
 
     @Override
-    @android.annotation.Hide
+    /** @hide */
     public IJobInfoExt getExtImpl() {
         return mExtImpl;
     }
@@ -1254,13 +1254,13 @@ public class JobInfo implements Parcelable, IJobInfoWrapper {
         private final IJobInfoExt.JobBuilderExt mExtImpl = new IJobInfoExt.JobBuilderExt();
 
         @Override
-        @android.annotation.Hide
+        /** @hide */
         public IJobInfoExt.JobBuilderExt getExtImpl() {
             return mExtImpl;
         }
 
         @Override
-        @android.annotation.Hide
+        /** @hide */
         public IJobInfoExt.JobBuilderExt makeBuilderExt() {
             return mExtImpl;
         }

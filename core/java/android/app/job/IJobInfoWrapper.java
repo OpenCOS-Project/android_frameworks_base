@@ -1,6 +1,6 @@
 package android.app.job;
 
-@android.annotation.Hide
+/** @hide */
 public interface IJobInfoWrapper {
     default android.app.job.IJobInfoExt getExtImpl() {
         return null;

@@ -308,6 +308,7 @@ import com.android.server.statusbar.StatusBarManagerInternal;
 import com.android.server.uri.NeededUriGrants;
 import com.android.server.uri.UriGrantsManagerInternal;
 import com.android.server.wm.utils.WindowStyleCache;
+import com.android.server.OplusExt;
 import com.android.wm.shell.Flags;
 
 import java.io.BufferedReader;
@@ -885,6 +886,8 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
     }
 
     @VisibleForTesting(visibility = VisibleForTesting.Visibility.PACKAGE)
+    private Object mActivityTaskManagerExt;
+
     public ActivityTaskManagerService(Context context) {
         mContext = context;
         mFactoryTest = FactoryTest.getMode();
@@ -900,6 +903,8 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
         mTaskFragmentOrganizerController =
                 mWindowOrganizerController.mTaskFragmentOrganizerController;
         mBackNavigationController = new BackNavigationController();
+        mActivityTaskManagerExt = OplusExt.create("wm",
+                "com.android.server.wm.IActivityTaskManagerServiceExt", this);
     }
 
     public void onSystemReady() {

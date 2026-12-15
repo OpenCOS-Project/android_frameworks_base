@@ -572,6 +572,7 @@ import com.android.server.wm.WindowManagerService;
 import com.android.server.wm.WindowProcessController;
 // QTI_BEGIN: 2019-11-13: Core: Add mechanism to improve consistancy of notification
 import com.android.server.ActivityTriggerService;
+import com.android.server.OplusExt;
 // QTI_END: 2019-11-13: Core: Add mechanism to improve consistancy of notification
 
 import dalvik.annotation.optimization.NeverCompile;
@@ -2677,6 +2678,9 @@ public class ActivityManagerService extends IActivityManager.Stub
 
     // Note: This method is invoked on the main thread but may need to attach various
     // handlers to other threads.  So take care to be explicit about the looper.
+    public Object mActivityManagerServiceExt;
+    private static Object mStaticExt;
+
     public ActivityManagerService(Context systemContext, ActivityTaskManagerService atm) {
         LockGuard.installLock(this, LockGuard.INDEX_ACTIVITY);
         mInjector = new Injector(systemContext);
@@ -2810,6 +2814,10 @@ public class ActivityManagerService extends IActivityManager.Stub
             Slog.e(TAG, "Failed to get read only fd for shared memory", e);
             throw new RuntimeException(e);
         }
+        mActivityManagerServiceExt = OplusExt.create("am",
+                "com.android.server.am.IActivityManagerServiceExt", this);
+        mStaticExt = OplusExt.createStatic("am",
+                "com.android.server.am.IActivityManagerServiceExt$IStaticExt");
     }
 
     void setBroadcastQueueForTest(BroadcastQueue broadcastQueue) {

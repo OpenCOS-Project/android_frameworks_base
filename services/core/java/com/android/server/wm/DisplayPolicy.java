@@ -180,6 +180,7 @@ import com.android.server.policy.WindowManagerPolicy.ScreenOnListener;
 import com.android.server.policy.WindowManagerPolicy.WindowManagerFuncs;
 import com.android.server.statusbar.StatusBarManagerInternal;
 import com.android.server.wallpaper.WallpaperManagerInternal;
+import com.android.server.OplusExt;
 import com.android.wm.shell.Flags;
 
 import java.io.PrintWriter;
@@ -540,6 +541,8 @@ public class DisplayPolicy {
     }
 
 // QTI_END: 2019-01-29: Core: Revert "Temporarily revert am, wm, and policy servers to upstream QP1A.181202.001"
+    private Object mDisplayPolicyExt;
+
     DisplayPolicy(WindowManagerService service, DisplayContent displayContent) {
         mService = service;
         mContext = displayContent.isDefaultDisplay ? service.mContext
@@ -1003,6 +1006,8 @@ public class DisplayPolicy {
         mForceShowNavBarSettingsObserver.setOnChangeRunnable(this::updateForceShowNavBarSettings);
         mForceShowNavigationBarEnabled = mForceShowNavBarSettingsObserver.isEnabled();
         mHandler.post(mForceShowNavBarSettingsObserver::register);
+        mDisplayPolicyExt = OplusExt.create("wm",
+                "com.android.server.wm.IDisplayPolicyExt", this);
     }
 
     private void updateForceShowNavBarSettings() {

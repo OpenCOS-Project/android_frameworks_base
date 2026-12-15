@@ -268,6 +268,7 @@ import com.android.server.utils.WatchedSparseBooleanArray;
 import com.android.server.utils.WatchedSparseIntArray;
 import com.android.server.utils.Watcher;
 import com.android.server.wm.ActivityTaskManagerInternal;
+import com.android.server.OplusExt;
 
 import libcore.util.EmptyArray;
 import libcore.util.HexEncoding;
@@ -2023,6 +2024,9 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
         mIsMockUpgrade = false;
     }
 
+    public Object mPackageManagerServiceExt;
+    public static Object sStaticExt;
+
     public PackageManagerService(PackageManagerServiceInjector injector, boolean factoryTest,
             final String partitionsFingerprint, final boolean isEngBuild,
             final boolean isUserDebugBuild, final int sdkVersion, final String incrementalVersion,
@@ -2677,6 +2681,10 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
         mServiceStartWithDelay = SystemClock.uptimeMillis() + (60 * 1000L);
 
         Slog.i(TAG, "Fix for b/169414761 is applied");
+        mPackageManagerServiceExt = OplusExt.create("pm",
+                "com.android.server.pm.IPackageManagerServiceExt", this);
+        sStaticExt = OplusExt.createStatic("pm",
+                "com.android.server.pm.IPackageManagerServiceExt$IStaticExt");
     }
 
     private void enableComponents(String[] components, boolean enable) {

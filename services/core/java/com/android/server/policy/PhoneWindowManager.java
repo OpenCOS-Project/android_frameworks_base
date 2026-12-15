@@ -262,6 +262,7 @@ import com.android.server.wm.DisplayPolicy;
 import com.android.server.wm.DisplayRotation;
 import com.android.server.wm.WindowManagerInternal;
 import com.android.server.wm.WindowManagerInternal.AppTransitionListener;
+import com.android.server.OplusExt;
 
 import dalvik.system.PathClassLoader;
 
@@ -2363,6 +2364,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         init(new Injector(context, funcs));
     }
 
+    protected Object mPhoneWindowManagerExt;
+
     @VisibleForTesting
     void init(Injector injector) {
         mInjector = injector;
@@ -2639,6 +2642,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         if (enableKeyHandler) {
             mKeyHandler = new KeyHandler(mContext);
         }
+        mPhoneWindowManagerExt = OplusExt.create("policy",
+                "com.android.server.policy.IPhoneWindowManagerExt", this);
     }
 
     /**

@@ -17,6 +17,7 @@
 package com.android.server.wm;
 
 import static android.window.StartingWindowInfo.TYPE_PARAMETER_ACTIVITY_CREATED;
+import com.android.server.OplusExt;
 import static android.window.StartingWindowInfo.TYPE_PARAMETER_ACTIVITY_DRAWN;
 import static android.window.StartingWindowInfo.TYPE_PARAMETER_ALLOW_HANDLE_SOLID_COLOR_SCREEN;
 import static android.window.StartingWindowInfo.TYPE_PARAMETER_ALLOW_TASK_SNAPSHOT;
@@ -75,9 +76,13 @@ public class StartingSurfaceController {
             new ArrayList<>();
     private boolean mDeferringAddStartingWindow;
 
+    private Object mStartingSurfaceControllerExt;
+
     public StartingSurfaceController(WindowManagerService wm) {
         mService = wm;
         mSplashScreenExceptionsList = new SplashScreenExceptionList(wm.mContext.getMainExecutor());
+        mStartingSurfaceControllerExt = OplusExt.create("wm",
+                "com.android.server.wm.IStartingSurfaceControllerExt", this);
     }
 
     StartingSurface createSplashScreenStartingSurface(ActivityRecord activity, int theme) {

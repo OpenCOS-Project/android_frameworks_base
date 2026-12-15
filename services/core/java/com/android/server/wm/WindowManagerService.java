@@ -383,6 +383,7 @@ import com.android.server.policy.WindowManagerPolicy.ScreenOffListener;
 import com.android.server.power.ShutdownThread;
 import com.android.server.utils.PriorityDump;
 import com.android.server.am.QtiBackgroundManager;
+import com.android.server.OplusExt;
 import com.android.window.flags.Flags;
 
 import dalvik.annotation.optimization.NeverCompile;
@@ -1360,6 +1361,8 @@ public class WindowManagerService extends IWindowManager.Stub
         new WindowManagerShellCommand(this).exec(this, in, out, err, args, callback, result);
     }
 
+    private Object mWindowManagerServiceExt;
+
     private WindowManagerService(@NonNull Context context,
             @NonNull InputManagerService inputManager, boolean showBootMsgs,
             @NonNull WindowManagerPolicy policy, @NonNull ActivityTaskManagerService atm,
@@ -1591,6 +1594,8 @@ public class WindowManagerService extends IWindowManager.Stub
         LocalServices.addService(
                 ConfigurationChangeSetting.ConfigurationChangeSettingInternal.class,
                 new ConfigurationChangeSettingInternalImpl());
+        mWindowManagerServiceExt = OplusExt.create("wm",
+                "com.android.server.wm.IWindowManagerServiceExt", this);
     }
 
     boolean isMagnifyImeEnabled() {

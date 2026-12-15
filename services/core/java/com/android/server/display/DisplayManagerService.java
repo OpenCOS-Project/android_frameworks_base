@@ -223,6 +223,7 @@ import com.android.server.wm.ActivityTaskManagerInternal;
 import com.android.server.wm.DesktopModeHelper;
 import com.android.server.wm.SurfaceAnimationThread;
 import com.android.server.wm.WindowManagerInternal;
+import com.android.server.OplusExt;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
@@ -689,6 +690,9 @@ public final class DisplayManagerService extends SystemService {
     }
 
     @VisibleForTesting
+    public Object mDmsExt;
+    private static Object sDmsStaticExt;
+
     DisplayManagerService(Context context, Injector injector) {
         super(context);
         FoldSettingProvider foldSettingProvider = new FoldSettingProvider(context,
@@ -772,6 +776,10 @@ public final class DisplayManagerService extends SystemService {
                 new PluginManager(context, new PluginProviderDependencyInjector() , mFlags);
         mSecondaryDisplayPolicy =
                 new SecondaryDisplayPolicy(mContext, () -> mInjector.canEnterDesktopMode(mContext));
+        mDmsExt = OplusExt.create("display",
+                "com.android.server.display.IDisplayManagerServiceExt", this);
+        sDmsStaticExt = OplusExt.createStatic("display",
+                "com.android.server.display.IDisplayManagerServiceExt$IStaticExt");
     }
 
     public void setupSchedulerPolicies() {

@@ -63,6 +63,7 @@ import android.view.Display;
 import com.android.internal.policy.IKeyguardDismissCallback;
 import com.android.server.inputmethod.InputMethodManagerInternal;
 import com.android.server.policy.WindowManagerPolicy;
+import com.android.server.OplusExt;
 import com.android.window.flags.Flags;
 
 import java.io.PrintWriter;
@@ -96,10 +97,14 @@ class KeyguardController {
     private boolean mWaitingForWakeTransition;
     private Transition.ReadyCondition mWaitAodHide = null;
 
+    private Object mKeyguardControllerExt;
+
     KeyguardController(ActivityTaskManagerService service,
             ActivityTaskSupervisor taskSupervisor) {
         mService = service;
         mTaskSupervisor = taskSupervisor;
+        mKeyguardControllerExt = OplusExt.create("policy",
+                "com.android.server.wm.IKeyguardControllerExt", this);
     }
 
     void setWindowManager(WindowManagerService windowManager) {

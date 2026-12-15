@@ -61,6 +61,9 @@ import java.util.Objects;
 @RavenwoodKeepWholeClass
 public class WindowConfiguration implements Parcelable, Comparable<WindowConfiguration> {
 
+    /** @hide */
+    public static IWindowConfigurationExt sExtImpl = new IWindowConfigurationExt() {};
+
     /**
      * Bounds that can differ from app bounds, which may include things such as insets.
      *

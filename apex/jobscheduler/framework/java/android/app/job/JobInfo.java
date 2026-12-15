@@ -76,6 +76,7 @@ public class JobInfo implements Parcelable, IJobInfoWrapper {
     private final IJobInfoExt mExtImpl = new IJobInfoExt();
 
     @Override
+    /** @hide */
     public IJobInfoExt getExtImpl() {
         return mExtImpl;
     }
@@ -1253,11 +1254,13 @@ public class JobInfo implements Parcelable, IJobInfoWrapper {
         private final IJobInfoExt.JobBuilderExt mExtImpl = new IJobInfoExt.JobBuilderExt();
 
         @Override
+        /** @hide */
         public IJobInfoExt.JobBuilderExt getExtImpl() {
             return mExtImpl;
         }
 
         @Override
+        /** @hide */
         public IJobInfoExt.JobBuilderExt makeBuilderExt() {
             return mExtImpl;
         }

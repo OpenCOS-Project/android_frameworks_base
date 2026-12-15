@@ -38,6 +38,7 @@ import android.util.IntArray;
 import android.util.Slog;
 
 import com.android.internal.annotations.GuardedBy;
+import com.android.internal.telecom.ITelecomLoader;
 import com.android.internal.telephony.SmsApplication;
 import com.android.server.LocalServices;
 import com.android.server.SystemService;
@@ -72,7 +73,25 @@ public class TelecomLoaderService extends SystemService {
             // Normally, we would listen for death here, but since telecom runs in the same process
             // as this loader (process="system") that's redundant here.
             SmsApplication.getDefaultMmsApplication(mContext, false);
-            ServiceManager.addService(Context.TELECOM_SERVICE, service);
+            IBinder telecomService = service;
+            try {
+                if (ITelecomLoader.class.getName().equals(service.getInterfaceDescriptor())) {
+                    PackageManagerInternal packageManagerInternal =
+                            LocalServices.getService(PackageManagerInternal.class);
+                    String sysUiPackage = packageManagerInternal
+                            .getSystemUiServiceComponent().getPackageName();
+                    telecomService = ITelecomLoader.Stub.asInterface(service)
+                            .createTelecomService(sysUiPackage);
+                }
+            } catch (Exception e) {
+                Slog.e(TAG, "Failed to create telecom service", e);
+                return;
+            }
+            if (telecomService == null) {
+                Slog.e(TAG, "Telecom service binder is null");
+                return;
+            }
+            ServiceManager.addService(Context.TELECOM_SERVICE, telecomService);
 
             synchronized (mLock) {
                 final LegacyPermissionManagerInternal permissionManager =
@@ -80,7 +99,12 @@ public class TelecomLoaderService extends SystemService {
                 if (mDefaultSimCallManagerRequests != null) {
                     TelecomManager telecomManager =
                             (TelecomManager) mContext.getSystemService(Context.TELECOM_SERVICE);
-                    PhoneAccountHandle phoneAccount = telecomManager.getSimCallManager();
+                    PhoneAccountHandle phoneAccount = null;
+                    try {
+                        phoneAccount = telecomManager.getSimCallManager();
+                    } catch (Exception e) {
+                        Slog.e(TAG, "Failed to get SIM call manager", e);
+                    }
                     if (phoneAccount != null) {
                         final int requestCount = mDefaultSimCallManagerRequests.size();
                         final String packageName =

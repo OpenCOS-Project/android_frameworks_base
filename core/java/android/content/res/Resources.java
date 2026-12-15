@@ -151,6 +151,8 @@ public class Resources {
     @UnsupportedAppUsage
     private ResourcesImpl mResourcesImpl;
 
+    public IResourcesExt mResourcesExt;
+
     // Pool of TypedArrays targeted to this Resources object.
     @UnsupportedAppUsage
     final SynchronizedPool<TypedArray> mTypedArrayPool = new SynchronizedPool<>(5);

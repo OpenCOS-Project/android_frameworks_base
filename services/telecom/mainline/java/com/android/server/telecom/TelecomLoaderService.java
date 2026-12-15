@@ -28,6 +28,7 @@ import android.content.pm.PackageManagerInternal;
 import android.os.Binder;
 import android.os.IBinder;
 import android.os.PackageTagsList;
+import android.os.Parcel;
 import android.os.ServiceManager;
 import android.os.UserHandle;
 import android.telecom.PhoneAccountHandle;
@@ -38,7 +39,6 @@ import android.util.IntArray;
 import android.util.Slog;
 
 import com.android.internal.annotations.GuardedBy;
-import com.android.internal.telecom.ITelecomLoader;
 import com.android.internal.telephony.SmsApplication;
 import com.android.server.LocalServices;
 import com.android.server.SystemService;
@@ -75,13 +75,25 @@ public class TelecomLoaderService extends SystemService {
             SmsApplication.getDefaultMmsApplication(mContext, false);
             IBinder telecomService = service;
             try {
-                if (ITelecomLoader.class.getName().equals(service.getInterfaceDescriptor())) {
+                if ("com.android.internal.telecom.ITelecomLoader".equals(
+                        service.getInterfaceDescriptor())) {
                     PackageManagerInternal packageManagerInternal =
                             LocalServices.getService(PackageManagerInternal.class);
                     String sysUiPackage = packageManagerInternal
                             .getSystemUiServiceComponent().getPackageName();
-                    telecomService = ITelecomLoader.Stub.asInterface(service)
-                            .createTelecomService(sysUiPackage);
+                    Parcel data = Parcel.obtain();
+                    Parcel reply = Parcel.obtain();
+                    try {
+                        data.writeInterfaceToken(
+                                "com.android.internal.telecom.ITelecomLoader");
+                        data.writeString(sysUiPackage);
+                        service.transact(IBinder.FIRST_CALL_TRANSACTION, data, reply, 0);
+                        reply.readException();
+                        telecomService = reply.readStrongBinder();
+                    } finally {
+                        reply.recycle();
+                        data.recycle();
+                    }
                 }
             } catch (Exception e) {
                 Slog.e(TAG, "Failed to create telecom service", e);

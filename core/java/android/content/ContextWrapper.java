@@ -176,20 +176,20 @@ public class ContextWrapper extends Context {
 
     @Override
     public String getPackageName() {
-        return mBase.getPackageName();
+        return mBase != null ? mBase.getPackageName() : "";
     }
 
     /** @hide */
     @Override
     @UnsupportedAppUsage
     public String getBasePackageName() {
-        return mBase.getBasePackageName();
+        return mBase != null ? mBase.getBasePackageName() : "";
     }
 
     /** @hide */
     @Override
     public String getOpPackageName() {
-        return mBase.getOpPackageName();
+        return mBase != null ? mBase.getOpPackageName() : "";
     }
 
     /** @hide */

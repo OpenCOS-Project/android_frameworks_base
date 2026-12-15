@@ -4678,6 +4678,8 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.P)
     AttachInfo mAttachInfo;
 
+    private IViewWrapper mViewWrapper;
+
     /**
      * @hide
      */
@@ -24308,6 +24310,125 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
      */
     public boolean canHaveDisplayList() {
         return !(mAttachInfo == null || mAttachInfo.mThreadedRenderer == null);
+    }
+
+    @android.annotation.Hide
+    public IViewWrapper getViewWrapper() {
+        IViewWrapper wrapper = mViewWrapper;
+        if (wrapper == null) {
+            wrapper = new ViewWrapper();
+            mViewWrapper = wrapper;
+        }
+        return wrapper;
+    }
+
+    private final class ViewWrapper implements IViewWrapper {
+        private IViewExt mViewExt;
+
+        @Override
+        public boolean canReceivePointerEvents() {
+            return View.this.canReceivePointerEvents();
+        }
+
+        @Override
+        public int computeHorizontalScrollExtent() {
+            return View.this.computeHorizontalScrollExtent();
+        }
+
+        @Override
+        public int computeHorizontalScrollOffset() {
+            return View.this.computeHorizontalScrollOffset();
+        }
+
+        @Override
+        public int computeHorizontalScrollRange() {
+            return View.this.computeHorizontalScrollRange();
+        }
+
+        @Override
+        public int computeVerticalScrollExtent() {
+            return View.this.computeVerticalScrollExtent();
+        }
+
+        @Override
+        public int computeVerticalScrollOffset() {
+            return View.this.computeVerticalScrollOffset();
+        }
+
+        @Override
+        public int computeVerticalScrollRange() {
+            return View.this.computeVerticalScrollRange();
+        }
+
+        @Override
+        public void damageInParent() {
+            View.this.damageInParent();
+        }
+
+        @Override
+        public CharSequence getContentDescription() {
+            return View.this.getContentDescription();
+        }
+
+        @Override
+        public android.graphics.Paint getLayerPaint() {
+            return mLayerPaint;
+        }
+
+        @Override
+        public ViewParent getParent() {
+            return View.this.getParent();
+        }
+
+        @Override
+        public RenderNode getRenderNode() {
+            return mRenderNode;
+        }
+
+        @Override
+        public int getScrollX() {
+            return View.this.getScrollX();
+        }
+
+        @Override
+        public int getScrollY() {
+            return View.this.getScrollY();
+        }
+
+        @Override
+        public IViewExt getViewExt() {
+            IViewExt ext = mViewExt;
+            if (ext == null) {
+                ext = new IViewExt() {
+                    @Override
+                    public View getView() {
+                        return View.this;
+                    }
+                };
+                mViewExt = ext;
+            }
+            return ext;
+        }
+
+        @Override
+        public boolean isSkipDraw() {
+            return (mPrivateFlags & PFLAG_SKIP_DRAW) != 0;
+        }
+
+        @Override
+        public boolean setFrame(int left, int top, int right, int bottom) {
+            return View.this.setFrame(left, top, right, bottom);
+        }
+
+        @Override
+        public void setScrollX(int scrollX) {
+            View.this.setScrollX(scrollX);
+        }
+
+        @Override
+        public void setScrollY(int scrollY) {
+            View.this.setScrollY(scrollY);
+        }
     }
 
     /**

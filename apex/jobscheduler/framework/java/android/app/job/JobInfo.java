@@ -75,8 +75,8 @@ import java.util.Set;
 public class JobInfo implements Parcelable, IJobInfoWrapper {
     private final IJobInfoExt mExtImpl = new IJobInfoExt();
 
-    @Override
     /** @hide */
+    @Override
     public IJobInfoExt getExtImpl() {
         return mExtImpl;
     }
@@ -1253,14 +1253,14 @@ public class JobInfo implements Parcelable, IJobInfoWrapper {
     public static final class Builder implements IJobInfoWrapper.IBuilderWrapper {
         private final IJobInfoExt.JobBuilderExt mExtImpl = new IJobInfoExt.JobBuilderExt();
 
-        @Override
         /** @hide */
+        @Override
         public IJobInfoExt.JobBuilderExt getExtImpl() {
             return mExtImpl;
         }
 
-        @Override
         /** @hide */
+        @Override
         public IJobInfoExt.JobBuilderExt makeBuilderExt() {
             return mExtImpl;
         }

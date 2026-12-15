@@ -123,12 +123,14 @@ import android.app.ActivityManagerInternal;
 import android.app.ActivityOptions;
 import android.app.ActivityTaskManager;
 import android.app.ActivityTaskManager.RootTaskInfo;
+import android.app.AppGlobals;
 import android.app.AppOpsManager;
 import android.app.BroadcastOptions;
 import android.app.IActivityManager;
 import android.app.IUiModeManager;
 import android.app.NotificationManager;
 import android.app.ProgressDialog;
+import android.app.role.RoleManager;
 import android.app.SearchManager;
 import android.app.UiModeManager;
 import android.bluetooth.BluetoothProfile;
@@ -6246,6 +6248,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
     /** {@inheritDoc} */
     @Override
     public void systemReady() {
+        migrateHomeActivityIfNeeded();
         // In normal flow, systemReady is called before other system services are ready.
         // So it is better not to bind keyguard here.
         mKeyguardDelegate.onSystemReady();
@@ -6283,6 +6286,51 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         mGestureLauncherService = LocalServices.getService(GestureLauncherService.class);
         if (mKeyHandler != null) {
             mKeyHandler.systemReady();
+        }
+    }
+
+    private void migrateHomeActivityIfNeeded() {
+        if (SystemProperties.getBoolean("persist.opencolor.home.migrated", false)) {
+            return;
+        }
+        final ComponentName oplusHome =
+                new ComponentName("com.android.launcher", "com.android.launcher.Launcher");
+        try {
+            final PackageManager pm = mContext.getPackageManager();
+            final ArrayList<ResolveInfo> homeActivities = new ArrayList<>();
+            final ComponentName preferred = pm.getHomeActivities(homeActivities);
+            boolean oplusFound = false;
+            for (int i = 0; i < homeActivities.size(); i++) {
+                final ResolveInfo info = homeActivities.get(i);
+                if (info.activityInfo != null
+                        && oplusHome.equals(new ComponentName(info.activityInfo.packageName,
+                                info.activityInfo.name))) {
+                    oplusFound = true;
+                    break;
+                }
+            }
+            if (!oplusFound) {
+                return;
+            }
+            if (oplusHome.equals(preferred)) {
+                SystemProperties.set("persist.opencolor.home.migrated", "true");
+                return;
+            }
+            if (preferred != null
+                    && !"com.android.launcher3".equals(preferred.getPackageName())) {
+                return;
+            }
+            AppGlobals.getPackageManager().setHomeActivity(oplusHome, mCurrentUserId);
+            final RoleManager roleManager = mContext.getSystemService(RoleManager.class);
+            if (roleManager != null && !roleManager.getRoleHoldersAsUser(RoleManager.ROLE_HOME,
+                    UserHandle.of(mCurrentUserId)).contains("com.android.launcher")) {
+                roleManager.addRoleHolderAsUser(RoleManager.ROLE_HOME, "com.android.launcher",
+                        0, UserHandle.of(mCurrentUserId), mHandler::post,
+                        success -> { });
+            }
+            SystemProperties.set("persist.opencolor.home.migrated", "true");
+        } catch (Exception e) {
+            Slog.w(TAG, "Home activity migration failed", e);
         }
     }
 

@@ -543,9 +543,18 @@ public class VirtualDeviceManagerService extends SystemService implements Watchd
             return;
         }
         final RoleManager roleManager = getContext().getSystemService(RoleManager.class);
-        final List<String> homePackages = roleManager.getRoleHolders(RoleManager.ROLE_HOME);
-        final String[] callerPackages =
-                getContext().getPackageManager().getPackagesForUid(callingUid);
+        final List<String> homePackages;
+        final String[] callerPackages;
+        final long identity = Binder.clearCallingIdentity();
+        try {
+            homePackages = roleManager.getRoleHolders(RoleManager.ROLE_HOME);
+            callerPackages = getContext().getPackageManager().getPackagesForUid(callingUid);
+        } finally {
+            Binder.restoreCallingIdentity(identity);
+        }
+        if (callerPackages == null || homePackages == null) {
+            throw new SecurityException("Caller is neither recents, nor a HOME role holder.");
+        }
         for (int i = 0; i < callerPackages.length; i++) {
             for (int j = 0; j < homePackages.size(); j++) {
                 if (callerPackages[i].equals(homePackages.get(j))) {

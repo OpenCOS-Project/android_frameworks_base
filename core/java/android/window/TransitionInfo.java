@@ -51,6 +51,7 @@ import android.graphics.Point;
 import android.graphics.Rect;
 import android.hardware.HardwareBuffer;
 import android.os.BinderProxy;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -711,6 +712,7 @@ public final class TransitionInfo implements Parcelable {
         private SurfaceControl mTopCompatActivityLeash = null;
         private AnimationOptions mAnimationOptions = null;
         private IBinder mTaskFragmentToken = null;
+        private Bundle mFlexibleTaskBundle = new Bundle();
 
         public Change(@Nullable WindowContainerToken container, @NonNull SurfaceControl leash) {
             mContainer = container;
@@ -744,6 +746,10 @@ public final class TransitionInfo implements Parcelable {
             mTopCompatActivityLeash = in.readTypedObject(SurfaceControl.CREATOR);
             mAnimationOptions = in.readTypedObject(AnimationOptions.CREATOR);
             mTaskFragmentToken = in.readStrongBinder();
+            mFlexibleTaskBundle = in.readBundle();
+            if (mFlexibleTaskBundle == null) {
+                mFlexibleTaskBundle = new Bundle();
+            }
         }
 
         private Change localRemoteCopy() {
@@ -773,6 +779,8 @@ public final class TransitionInfo implements Parcelable {
             out.mTopCompatActivityLeash = mTopCompatActivityLeash;
             out.mAnimationOptions = mAnimationOptions;
             out.mTaskFragmentToken = mTaskFragmentToken;
+            out.mFlexibleTaskBundle = mFlexibleTaskBundle != null
+                    ? new Bundle(mFlexibleTaskBundle) : new Bundle();
             return out;
         }
 
@@ -900,6 +908,20 @@ public final class TransitionInfo implements Parcelable {
          */
         public void setTaskFragmentToken(@Nullable IBinder token) {
             mTaskFragmentToken = token;
+        }
+
+        @android.annotation.Hide
+        @NonNull
+        public Bundle getFlexibleTaskBundle() {
+            if (mFlexibleTaskBundle == null) {
+                mFlexibleTaskBundle = new Bundle();
+            }
+            return mFlexibleTaskBundle;
+        }
+
+        @android.annotation.Hide
+        public void setFlexibleTaskBundle(@Nullable Bundle bundle) {
+            mFlexibleTaskBundle = bundle != null ? bundle : new Bundle();
         }
 
         /** @return the container that is changing. */
@@ -1120,6 +1142,7 @@ public final class TransitionInfo implements Parcelable {
             dest.writeTypedObject(mTopCompatActivityLeash, flags);
             dest.writeTypedObject(mAnimationOptions, flags);
             dest.writeStrongBinder(mTaskFragmentToken);
+            dest.writeBundle(mFlexibleTaskBundle);
         }
 
         @NonNull

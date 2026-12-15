@@ -15,15 +15,15 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
             };
     private float mAlpha = 1f;
     private boolean mBackAnimContinuous;
-    private android.os.Bundle mBundle;
+    private android.os.Bundle mBundle = new android.os.Bundle();
     private float mContentRadius;
     private boolean mContinuousTransition;
     private boolean mDeferCommit;
-    private android.os.Bundle mExtraBundle;
+    private android.os.Bundle mExtraBundle = new android.os.Bundle();
     private int mFinishTransitionHandlerType;
     private int mFlags;
-    private java.util.HashMap mFlexibleTaskInfoList;
-    private java.util.HashMap mFlexibleTaskRotateRadianMap;
+    private java.util.HashMap mFlexibleTaskInfoList = new java.util.HashMap();
+    private java.util.HashMap mFlexibleTaskRotateRadianMap = new java.util.HashMap();
     private boolean mForceFinishRemote;
     private boolean mIsEnterPIPTransition;
     private boolean mIsFlexibleRotationAnimFinish;
@@ -48,12 +48,25 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
     public OplusWCTExtendInfo() {
     }
     protected OplusWCTExtendInfo(android.os.Parcel arg0) {
+        mBundle = arg0.readBundle();
+        if (mBundle == null) {
+            mBundle = new android.os.Bundle();
+        }
+        mExtraBundle = arg0.readBundle();
+        if (mExtraBundle == null) {
+            mExtraBundle = new android.os.Bundle();
+        }
     }
     public void addExtraBundle(android.os.Bundle arg0) {
+        if (arg0 != null) {
+            mExtraBundle.putAll(arg0);
+        }
     }
     public void addFlags(int arg0) {
+        mFlags |= arg0;
     }
     public void addFlags(int arg0, int arg1) {
+        mFlags = (mFlags & ~arg1) | (arg0 & arg1);
     }
     public int describeContents() {
         return 0;
@@ -65,31 +78,43 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         return mBackAnimContinuous;
     }
     public android.os.Bundle getBundle() {
-        return null;
+        if (mBundle == null) {
+            mBundle = new android.os.Bundle();
+        }
+        return mBundle;
     }
     public float getContentRadius() {
         return mContentRadius;
     }
     public android.os.Bundle getExtraBundle() {
-        return null;
+        if (mExtraBundle == null) {
+            mExtraBundle = new android.os.Bundle();
+        }
+        return mExtraBundle;
     }
     public int getFinishTransitionHandlerType() {
-        return 0;
+        return mFinishTransitionHandlerType;
     }
     public int getFlags() {
-        return 0;
+        return mFlags;
     }
     public java.util.HashMap getFlexibleTaskInfoList() {
-        return null;
+        if (mFlexibleTaskInfoList == null) {
+            mFlexibleTaskInfoList = new java.util.HashMap();
+        }
+        return mFlexibleTaskInfoList;
     }
     public java.util.HashMap getFlexibleTaskRotateRadianMap() {
-        return null;
+        if (mFlexibleTaskRotateRadianMap == null) {
+            mFlexibleTaskRotateRadianMap = new java.util.HashMap();
+        }
+        return mFlexibleTaskRotateRadianMap;
     }
     public int getPanoramaTransitFinishType() {
-        return 0;
+        return mPanoramaTransitFinishType;
     }
     public int getPipOverlayTaskId() {
-        return 0;
+        return mPipOverlayTaskId;
     }
     public float getRadius() {
         return mRadius;
@@ -104,7 +129,7 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         return mRectF;
     }
     public boolean getRemoteBackAnimContinuous() {
-        return false;
+        return mRemoteBackAnimContinuous;
     }
     public boolean getRemoteInterrupt() {
         return mRemoteInterrupt;
@@ -113,10 +138,10 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         return mScaleValue;
     }
     public long getStartActivitySeq() {
-        return 0L;
+        return mStartActivitySeqId;
     }
     public int getTriggerPreBootTransitionLimitSize() {
-        return 0;
+        return mTriggerPreBootTransitionLimitSize;
     }
     public float getWeight() {
         return mWeight;
@@ -128,31 +153,31 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         return mDeferCommit;
     }
     public boolean isEnterPIPTransition() {
-        return false;
+        return mIsEnterPIPTransition;
     }
     public boolean isFlexibleRotationAnimFinish() {
-        return false;
+        return mIsFlexibleRotationAnimFinish;
     }
     public boolean isForceFinishRemote() {
-        return false;
+        return mForceFinishRemote;
     }
     public boolean isInterruptTransition() {
-        return false;
+        return mRemoteInterrupt;
     }
     public boolean isMinimizedToNormal() {
-        return false;
+        return mMinimizedToNormal;
     }
     public boolean isPipBoundsChange() {
-        return false;
+        return mPipBoundsChange;
     }
     public boolean isRecentFinishToHome() {
         return mRecentFinishToHome;
     }
     public boolean isRecentTransition() {
-        return false;
+        return mIsRecentTransition;
     }
     public boolean isTaskViewBoundsChangeTransition() {
-        return false;
+        return mTaskViewBoundsChangeTransition;
     }
     public void setAlpha(float alpha) {
         mAlpha = alpha;
@@ -161,6 +186,7 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         mBackAnimContinuous = continuous;
     }
     public void setBundle(android.os.Bundle arg0) {
+        mBundle = arg0 != null ? arg0 : new android.os.Bundle();
     }
     public void setContentRadius(float radius) {
         mContentRadius = radius;
@@ -169,26 +195,37 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         mDeferCommit = defer;
     }
     public void setFinishTransitionHandlerType(int arg0) {
+        mFinishTransitionHandlerType = arg0;
     }
     public void setFlexibleRotationAnimFinish(boolean arg0) {
+        mIsFlexibleRotationAnimFinish = arg0;
     }
     public void setFlexibleTaskInfoList(java.util.HashMap arg0) {
+        mFlexibleTaskInfoList = arg0 != null ? arg0 : new java.util.HashMap();
     }
     public void setFlexibleTaskRotateRadianMap(java.util.HashMap arg0) {
+        mFlexibleTaskRotateRadianMap = arg0 != null ? arg0 : new java.util.HashMap();
     }
     public void setForceFinishRemote(boolean arg0) {
+        mForceFinishRemote = arg0;
     }
     public void setInterruptTransition(boolean arg0) {
+        mRemoteInterrupt = arg0;
     }
     public void setIsEnterPIPTransition(boolean arg0) {
+        mIsEnterPIPTransition = arg0;
     }
     public void setMinimizedToNormal(boolean arg0) {
+        mMinimizedToNormal = arg0;
     }
     public void setPanoramaTransitFinishType(int arg0) {
+        mPanoramaTransitFinishType = arg0;
     }
     public void setPipBoundsChange(boolean arg0) {
+        mPipBoundsChange = arg0;
     }
     public void setPipOverlayTaskId(int arg0) {
+        mPipOverlayTaskId = arg0;
     }
     public void setRadius(float radius) {
         mRadius = radius;
@@ -203,6 +240,7 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         mRecentFinishToHome = toHome;
     }
     public void setRecentTransition(boolean arg0) {
+        mIsRecentTransition = arg0;
     }
     public void setRectF(android.graphics.RectF rect) {
         mRectF = rect;
@@ -216,10 +254,13 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         mScaleValue = scale;
     }
     public void setStartActivitySeq(long arg0) {
+        mStartActivitySeqId = arg0;
     }
     public void setTaskViewBoundsChangeTransition(boolean arg0) {
+        mTaskViewBoundsChangeTransition = arg0;
     }
     public void setTriggerPreBootTransitionLimitSize(int arg0) {
+        mTriggerPreBootTransitionLimitSize = arg0;
     }
     public void setWeight(float weight) {
         mWeight = weight;
@@ -228,5 +269,7 @@ public class OplusWCTExtendInfo implements android.os.Parcelable {
         mWindowCrop = crop;
     }
     public void writeToParcel(android.os.Parcel arg0, int arg1) {
+        arg0.writeBundle(mBundle);
+        arg0.writeBundle(mExtraBundle);
     }
 }

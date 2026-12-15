@@ -1655,7 +1655,8 @@ public class SettingsProvider extends ContentProvider {
             boolean makeDefault, int requestingUserId, int operation, boolean forceNotify,
             int mode, boolean overrideableByRestore) {
         // Make sure the caller can change the settings - treated as secure.
-        enforceHasAtLeastOnePermission(Manifest.permission.WRITE_SECURE_SETTINGS);
+        enforceHasAtLeastOnePermission(Manifest.permission.WRITE_SECURE_SETTINGS,
+                "com.oplus.permission.safe.SETTINGS");
 
         // Resolve the userId on whose behalf the call is made.
         final int callingUserId = resolveCallingUserIdEnforcingPermissions(requestingUserId);
@@ -1963,7 +1964,8 @@ public class SettingsProvider extends ContentProvider {
             boolean makeDefault, @CanBeCURRENT @UserIdInt int requestingUserId, int operation,
             boolean forceNotify, int mode, boolean overrideableByRestore) {
         // Make sure the caller can change the settings.
-        enforceHasAtLeastOnePermission(Manifest.permission.WRITE_SECURE_SETTINGS);
+        enforceHasAtLeastOnePermission(Manifest.permission.WRITE_SECURE_SETTINGS,
+                "com.oplus.permission.safe.SETTINGS");
 
         // Resolve the userId on whose behalf the call is made.
         final int callingUserId = resolveCallingUserIdEnforcingPermissions(requestingUserId);
@@ -2311,6 +2313,9 @@ public class SettingsProvider extends ContentProvider {
     private boolean hasWriteSecureSettingsPermission() {
         // Write secure settings is a more protected permission. If caller has it we are good.
         return getContext().checkCallingOrSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS)
+                == PackageManager.PERMISSION_GRANTED
+                || getContext().checkCallingOrSelfPermission(
+                        "com.oplus.permission.safe.SETTINGS")
                 == PackageManager.PERMISSION_GRANTED;
     }
 

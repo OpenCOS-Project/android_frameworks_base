@@ -2,7 +2,9 @@ package android.app.job;
 
 /** @hide */
 public class IJobInfoExt {
-    /** @hide */
+    /**
+     * @hide
+     */
     public static class JobBuilderExt {
         public boolean mHasCpuConstraint;
         public boolean mHasProtectSceneConstraint;

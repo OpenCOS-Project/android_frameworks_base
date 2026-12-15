@@ -98,6 +98,44 @@ public class ValueAnimator extends Animator implements AnimationHandler.Animatio
     private static final ArrayList<WeakReference<DurationScaleChangeListener>>
             sDurationScaleChangeListeners = new ArrayList<>();
 
+    private IValueAnimatorExt mExt = new ValueAnimatorExt();
+
+    private static final class ValueAnimatorExt implements IValueAnimatorExt {
+        private Animation mAnimation;
+        private boolean mIgnoreAnimatorUpdate;
+        private int mTransitionMode = -1;
+
+        @Override
+        public Animation getAnimation() {
+            return mAnimation;
+        }
+
+        @Override
+        public void setAnimation(Animation animation) {
+            mAnimation = animation;
+        }
+
+        @Override
+        public boolean getIgnoreAnimatorUpdate() {
+            return mIgnoreAnimatorUpdate;
+        }
+
+        @Override
+        public void setIgnoreAnimatorUpdate(boolean ignore) {
+            mIgnoreAnimatorUpdate = ignore;
+        }
+
+        @Override
+        public int getTransitionMode() {
+            return mTransitionMode;
+        }
+
+        @Override
+        public void setTransitionMode(int mode) {
+            mTransitionMode = mode;
+        }
+    }
+
     /**
      * Internal variables
      * NOTE: This object implements the clone() method, making a deep copy of any referenced
@@ -1631,6 +1669,7 @@ public class ValueAnimator extends Animator implements AnimationHandler.Animatio
     @Override
     public ValueAnimator clone() {
         final ValueAnimator anim = (ValueAnimator) super.clone();
+        anim.mExt = new ValueAnimatorExt();
         if (mUpdateListeners != null) {
             anim.mUpdateListeners = new ArrayList<AnimatorUpdateListener>(mUpdateListeners);
         }

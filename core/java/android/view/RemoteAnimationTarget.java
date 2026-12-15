@@ -251,7 +251,33 @@ public class RemoteAnimationTarget implements Parcelable {
     public int rotationChange;
 
     /** @hide */
-    public IRemoteAnimationTargetExt mExt;
+    public IRemoteAnimationTargetExt mExt = createExt();
+
+    private IRemoteAnimationTargetExt createExt() {
+        try {
+            return Class.forName("android.view.RemoteAnimationTargetExtImpl")
+                    .asSubclass(IRemoteAnimationTargetExt.class)
+                    .getConstructor(Object.class).newInstance(this);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            return new IRemoteAnimationTargetExt() {
+                public float getBackAnimContinueAlpha() {
+                    return 0f;
+                }
+
+                public float getBackAnimContinuePosition() {
+                    return 0f;
+                }
+
+                public boolean getIsTaskNotInRecents() {
+                    return false;
+                }
+
+                public boolean getMergeSecondTaskAnimation() {
+                    return false;
+                }
+            };
+        }
+    }
 
     public RemoteAnimationTarget(int taskId, int mode, SurfaceControl leash, boolean isTranslucent,
             Rect clipRect, Rect contentInsets, int prefixOrderIndex, Point position,

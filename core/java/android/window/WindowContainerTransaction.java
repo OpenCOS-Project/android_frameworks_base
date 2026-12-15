@@ -84,6 +84,27 @@ public final class WindowContainerTransaction implements Parcelable {
     /** @hide */
     public static final int FLAG_DROP_DURING_DISPLAY_CHANGE = 1;
 
+    @android.annotation.Hide
+    public final IWindowContainerTransactionExt mExt = new WindowContainerTransactionExt();
+
+    private static final class WindowContainerTransactionExt
+            implements IWindowContainerTransactionExt {
+        private OplusWCTExtendInfo mInfo;
+
+        @Override
+        public Object getWCTExtendInfo() {
+            if (mInfo == null) {
+                mInfo = new OplusWCTExtendInfo();
+            }
+            return mInfo;
+        }
+
+        @Override
+        public void setWCTExtendInfo(Object info) {
+            mInfo = (OplusWCTExtendInfo) info;
+        }
+    }
+
     private final ArrayMap<IBinder, Change> mChanges = new ArrayMap<>();
 
     // Flat list because re-order operations are order-dependent
@@ -132,6 +153,7 @@ public final class WindowContainerTransaction implements Parcelable {
      * @hide
      */
     public void clear() {
+        mExt.setWCTExtendInfo(null);
         mChanges.clear();
         mHierarchyOps.clear();
         mFlags = 0;

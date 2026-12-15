@@ -3,12 +3,20 @@ package android.window;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/** @hide */
+@android.annotation.Hide
 public class OplusTransitionExtendedInfo implements Parcelable, ITransitionInfoExt {
     private int[] mAnimStartingPosition = new int[0];
     private int mFlags;
+    private boolean mGlobalSearchPageSwitch;
+    private boolean mHasCloseWallpaperRemoved;
     private boolean mIsLaunchFromSpruce;
+    private boolean mKeepBgForContinuous;
+    private int mMergeSecondTaskId = android.app.ActivityTaskManager.INVALID_TASK_ID;
+    private boolean mPreemptedByRecents;
     private android.os.IBinder mShellApplyToken;
+    private boolean mSwipeUpBrowserScreenShowing;
+    private int mTransitionContinuousType;
+    private WindowContainerTransaction mWct;
 
     public OplusTransitionExtendedInfo() {
     }
@@ -153,7 +161,11 @@ public class OplusTransitionExtendedInfo implements Parcelable, ITransitionInfoE
     }
 
     public boolean isSwipeUpBrowserScreenShowing() {
-        return false;
+        return mSwipeUpBrowserScreenShowing;
+    }
+
+    public void setSwipeUpBrowserScreenShowing(boolean showing) {
+        mSwipeUpBrowserScreenShowing = showing;
     }
 
     public boolean lsConvertToTranslucent() {
@@ -161,9 +173,166 @@ public class OplusTransitionExtendedInfo implements Parcelable, ITransitionInfoE
     }
 
     public int getTransitionContinuousType() {
-        return 0;
+        return mTransitionContinuousType;
     }
 
     public void setTransitionContinuousType(int type) {
+        mTransitionContinuousType = type;
+    }
+
+    public WindowContainerTransaction getWCT() {
+        return mWct;
+    }
+
+    public void setWCT(WindowContainerTransaction wct) {
+        mWct = wct;
+    }
+
+    public int getMergeSecondTaskId() {
+        return mMergeSecondTaskId;
+    }
+
+    public void setMergeSecondTaskId(int taskId) {
+        mMergeSecondTaskId = taskId;
+    }
+
+    public boolean getHasCloseWallpaperRemoved() {
+        return mHasCloseWallpaperRemoved;
+    }
+
+    public void setHasCloseWallpaperRemoved(boolean removed) {
+        mHasCloseWallpaperRemoved = removed;
+    }
+
+    public boolean isPreemptedByRecents() {
+        return mPreemptedByRecents;
+    }
+
+    public void setPreemptedByRecents(boolean preempted) {
+        mPreemptedByRecents = preempted;
+    }
+
+    public boolean needKeepBgForContinuous() {
+        return mKeepBgForContinuous;
+    }
+
+    public void keepBgForContinuous(boolean keep) {
+        mKeepBgForContinuous = keep;
+    }
+
+    public boolean isGlobalSearchPageSwitch() {
+        return mGlobalSearchPageSwitch;
+    }
+
+    public void setGlobalSearchPageSwitch(boolean switching) {
+        mGlobalSearchPageSwitch = switching;
+    }
+
+    public int getPreReadyActivityRotation() {
+        return android.app.WindowConfiguration.ROTATION_UNDEFINED;
+    }
+
+    public int getRemovedTaskId() {
+        return android.app.ActivityTaskManager.INVALID_TASK_ID;
+    }
+
+    public int getRootLeashLayer(int index) {
+        return -1;
+    }
+
+    public int getRootLayerZOrder(int displayId) {
+        return 0;
+    }
+
+    public int getExitingMiniTaskId() {
+        return android.app.ActivityTaskManager.INVALID_TASK_ID;
+    }
+
+    public int getFlexibleSeamlessRotationAnim() {
+        return 0;
+    }
+
+    public int getFoldChangeType() {
+        return -1;
+    }
+
+    public boolean getCanUseSpringSlideAnim() {
+        return false;
+    }
+
+    public boolean getInPreReady() {
+        return false;
+    }
+
+    public boolean getIsAvoidDelegateToRemote() {
+        return false;
+    }
+
+    public boolean getIsLaunchFromDrive() {
+        return false;
+    }
+
+    public boolean getIsOpeningStkDialogActivity() {
+        return false;
+    }
+
+    public boolean getLaunchFromAssistantByDefault() {
+        return false;
+    }
+
+    public boolean getNeedCanvasExitAnim() {
+        return false;
+    }
+
+    public boolean getPreStart() {
+        return false;
+    }
+
+    public boolean getSkipRemoteTransition() {
+        return false;
+    }
+
+    public boolean inOplusCompatMode() {
+        return false;
+    }
+
+    public boolean isAbortByRemoteFromHome() {
+        return false;
+    }
+
+    public boolean isForceUseBackgroundColor() {
+        return false;
+    }
+
+    public boolean isGlobalSearchPageSwitchToHomeCollect() {
+        return false;
+    }
+
+    public boolean isInPreReadyOfRecents() {
+        return false;
+    }
+
+    public boolean isMatchRemoteFilter() {
+        return false;
+    }
+
+    public boolean isMergedWithPredictive() {
+        return false;
+    }
+
+    public boolean isRecentFinishToHomeWhenCollecting() {
+        return false;
+    }
+
+    public boolean isSecondaryHomeToFrontWhenUnFolding() {
+        return false;
+    }
+
+    public boolean isStartAheadSpruce() {
+        return false;
+    }
+
+    public boolean needNoAlphaGlobalSearchScene() {
+        return false;
     }
 }

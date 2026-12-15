@@ -78,6 +78,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.security.Signature;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Executor;
 
@@ -950,12 +951,13 @@ public class FingerprintManager implements BiometricAuthenticator, BiometricFing
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
     public List<Fingerprint> getEnrolledFingerprints(int userId) {
         if (mService != null) try {
-                return mService.getEnrolledFingerprints(
+                List<Fingerprint> enrolled = mService.getEnrolledFingerprints(
                         userId, mContext.getOpPackageName(), mContext.getAttributionTag());
+                return enrolled != null ? enrolled : Collections.emptyList();
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }
-        return null;
+        return Collections.emptyList();
     }
 
     /**

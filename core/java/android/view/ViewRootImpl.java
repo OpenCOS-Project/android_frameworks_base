@@ -2057,9 +2057,21 @@ public final class ViewRootImpl implements ViewParent,
         return mWindowAttributes.getTitle();
     }
 
+    private volatile int mOplusBackgroundBlurRadius;
+
     private final IViewRootImplWrapper mOplusWrapper = new IViewRootImplWrapper() {
         private final IViewRootImplExt mExt = new IViewRootImplExt() {
             private boolean mConnected;
+
+            @Override
+            public void setBackgroundBlurRadius(int radius, float[] customizedInfo) {
+                mOplusBackgroundBlurRadius = Math.max(0, radius);
+                if (mSurfaceControl.isValid()) {
+                    new Transaction()
+                            .setBackgroundBlurRadius(mSurfaceControl, mOplusBackgroundBlurRadius)
+                            .apply();
+                }
+            }
 
             @Override
             public boolean isConnected() {
@@ -10260,7 +10272,7 @@ public final class ViewRootImpl implements ViewParent,
                 } else {
                     mSurfaceControl.copyFrom(cachedSurfaceControl, "VRI-from-cache");
                     // TODO(b/479594947): The caller is responsible for resetting it.
-                    mPendingTransaction.setBackgroundBlurRadius(mSurfaceControl, 0);
+                    mPendingTransaction.setBackgroundBlurRadius(mSurfaceControl, mOplusBackgroundBlurRadius);
                     cachedSurfaceControl.release();
                 }
                 relayoutResult |= RELAYOUT_RES_SURFACE_CHANGED | RELAYOUT_RES_FIRST_TIME;

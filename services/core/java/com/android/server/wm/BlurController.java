@@ -16,7 +16,7 @@
 
 package com.android.server.wm;
 
-import static android.os.PowerManager.THERMAL_STATUS_SEVERE;
+import static android.os.PowerManager.THERMAL_STATUS_EMERGENCY;
 import static android.view.CrossWindowBlurListeners.CROSS_WINDOW_BLUR_SUPPORTED;
 
 import android.content.BroadcastReceiver;
@@ -92,10 +92,10 @@ final class BlurController {
         mBlurDisabledSetting = getBlurDisabledSetting();
 
         powerManager.addThermalStatusListener((status) -> {
-            mDisabledByThermal = status >= THERMAL_STATUS_SEVERE;
+            mDisabledByThermal = status >= THERMAL_STATUS_EMERGENCY;
             updateBlurEnabled();
         });
-        mDisabledByThermal = powerManager.getCurrentThermalStatus() >= THERMAL_STATUS_SEVERE;
+        mDisabledByThermal = powerManager.getCurrentThermalStatus() >= THERMAL_STATUS_EMERGENCY;
 
         TunnelModeEnabledListener.register(mTunnelModeListener);
 

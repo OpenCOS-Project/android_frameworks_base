@@ -256,6 +256,9 @@ public interface IActivityThreadExt {
     default void resetDisplayId() {
     }
     default void setBackgroundBlurRadius(android.view.SurfaceControl.Transaction arg0, android.view.SurfaceControl arg1, int arg2) {
+        if (arg0 != null && arg1 != null && arg1.isValid()) {
+            arg0.setBackgroundBlurRadius(arg1, Math.max(0, arg2));
+        }
     }
     default void setConfigurationAndResourceManager(android.content.res.Configuration arg0, android.app.ResourcesManager arg1) {
     }

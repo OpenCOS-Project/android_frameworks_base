@@ -141,6 +141,7 @@ import java.util.function.Consumer;
  * alpha to the surface content directly.
  */
 public class SurfaceView extends View implements ViewRootImpl.SurfaceChangedCallback {
+    private ISurfaceViewWrapper mSurfaceViewWrapper;
     /** @hide */
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(prefix = {"SURFACE_LIFECYCLE_"},
@@ -2786,5 +2787,14 @@ public class SurfaceView extends View implements ViewRootImpl.SurfaceChangedCall
 
     @android.annotation.Hide
     public void setExcludeSnapshot(boolean enabled) {
+    }
+    /** @hide */
+    public ISurfaceViewWrapper getWrapper() {
+        ISurfaceViewWrapper wrapper = mSurfaceViewWrapper;
+        if (wrapper == null) {
+            wrapper = new ISurfaceViewWrapper() {};
+            mSurfaceViewWrapper = wrapper;
+        }
+        return wrapper;
     }
 }

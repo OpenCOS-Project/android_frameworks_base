@@ -1248,10 +1248,10 @@ public final class ActiveServices {
         // If this isn't a direct-to-foreground start, check our ability to kick off an
         // arbitrary service.
         if ((forcedStandby || (!r.isStartRequested() && !fgRequired))
-                && !("com.oplus.ota".equals(appPackageName)
-                        && "com.oplus.ota".equals(callingPackage)
-                        && "oplus.intent.action.OTA_KILL_SELF_WHEN_IDLE".equals(
-                                service.getAction()))) {
+                && !(appPackageName != null && appPackageName.equals(callingPackage)
+                        && (appPackageName.startsWith("com.oplus.")
+                                || appPackageName.startsWith("com.coloros.")
+                                || appPackageName.startsWith("com.heytap.")))) {
             // Before going further -- if this app is not allowed to start services in the
             // background, then at this point we aren't going to let it period.
             final int allowed = mAm.getAppStartModeLOSP(appUid, appPackageName, appTargetSdkVersion,

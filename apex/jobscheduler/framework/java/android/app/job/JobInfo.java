@@ -1265,6 +1265,11 @@ public class JobInfo implements Parcelable, IJobInfoWrapper {
             return mExtImpl;
         }
 
+        /** @hide */
+        public IJobInfoWrapper.IBuilderWrapper getWrapper() {
+            return this;
+        }
+
         private final int mJobId;
         private final ComponentName mJobService;
         private PersistableBundle mExtras = PersistableBundle.EMPTY;

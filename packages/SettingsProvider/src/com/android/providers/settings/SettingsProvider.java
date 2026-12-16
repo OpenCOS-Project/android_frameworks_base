@@ -2393,9 +2393,7 @@ public class SettingsProvider extends ContentProvider {
             return;
         }
 
-        if (getContext().checkCallingOrSelfPermission(
-                "com.oplus.permission.safe.SETTINGS")
-                == PackageManager.PERMISSION_GRANTED) {
+        if (hasWriteSecureSettingsPermission()) {
             return;
         }
 

@@ -305,6 +305,9 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
         }
 
         public void setFlags(int what, int which, String pkg) {
+            if ("com.android.launcher".equals(pkg)) {
+                what = 0;
+            }
             switch (which) {
                 case 1:
                     what1 = what;

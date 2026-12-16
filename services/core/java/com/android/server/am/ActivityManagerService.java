@@ -1264,6 +1264,8 @@ public class ActivityManagerService extends IActivityManager.Stub
     @GuardedBy("this")
     final ArrayList<ProcessRecord> mPersistentStartingProcesses = new ArrayList<ProcessRecord>();
 
+    private final HashMap<String, Integer> mPersistentCrashLoopCounts = new HashMap<>();
+
     private final ActivityMetricsLaunchObserver mActivityLaunchObserver =
             new ActivityMetricsLaunchObserver() {
 
@@ -14618,6 +14620,29 @@ public class ActivityManagerService extends IActivityManager.Stub
 
             mProcessList.addProcessNameLocked(app);
             app.setPendingStart(false);
+            long aliveMs = SystemClock.uptimeMillis() - app.getStartUptime();
+            boolean critical = "com.android.systemui".equals(app.processName)
+                    || "com.android.phone".equals(app.processName)
+                    || "com.android.server.telecom".equals(app.processName);
+            if (app.isPersistent() && !critical && aliveMs >= 0 && aliveMs < 5000) {
+                String key = app.processName + "/" + app.uid;
+                int count = mPersistentCrashLoopCounts.getOrDefault(key, 0) + 1;
+                mPersistentCrashLoopCounts.put(key, count);
+                long delayMs = Math.min(30000L, 1000L << Math.min(count, 5));
+                Slog.w(TAG, "Delaying persistent restart of " + app.processName
+                        + " by " + delayMs + "ms after crash loop count " + count);
+                mHandler.postDelayed(() -> {
+                    synchronized (ActivityManagerService.this) {
+                        if (!app.isRemoved() && app.getThread() == null) {
+                            mProcessList.startProcessLocked(app, new HostingRecord(
+                                    HostingRecord.HOSTING_TYPE_RESTART, app.processName),
+                                    ZYGOTE_POLICY_FLAG_EMPTY);
+                        }
+                    }
+                }, delayMs);
+                return true;
+            }
+            mPersistentCrashLoopCounts.remove(app.processName + "/" + app.uid);
             mProcessList.startProcessLocked(app, new HostingRecord(
                     HostingRecord.HOSTING_TYPE_RESTART, app.processName),
                     ZYGOTE_POLICY_FLAG_EMPTY);

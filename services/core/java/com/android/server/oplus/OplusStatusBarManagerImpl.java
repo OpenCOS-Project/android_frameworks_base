@@ -7,6 +7,9 @@ import android.content.Context;
 import android.os.IBinder;
 import android.os.RemoteCallbackList;
 import android.os.RemoteException;
+import android.os.ServiceManager;
+
+import com.android.internal.statusbar.IStatusBarService;
 
 public class OplusStatusBarManagerImpl extends android.app.IOplusStatusBarManager.Stub {
     private final Context mContext;
@@ -95,6 +98,15 @@ public class OplusStatusBarManagerImpl extends android.app.IOplusStatusBarManage
     @Override
     public void disable(int flags, IBinder token, String pkg, int userId, String reason) {
         mDisableFlags = flags;
+        try {
+            IStatusBarService service = IStatusBarService.Stub.asInterface(
+                    ServiceManager.getService(Context.STATUS_BAR_SERVICE));
+            if (service != null && token != null) {
+                service.disableForUser(flags, token, pkg, userId);
+                return;
+            }
+        } catch (Exception ignored) {
+        }
         StatusBarManager sbm = mContext.getSystemService(StatusBarManager.class);
         if (sbm != null) {
             sbm.disable(flags);

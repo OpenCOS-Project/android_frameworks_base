@@ -25,6 +25,7 @@ import android.content.res.Resources;
 import android.content.res.Resources.Theme;
 import android.content.res.TypedArray;
 import android.graphics.BlendMode;
+import android.graphics.drawable.IVGroupWrapper;
 import android.graphics.BlendModeColorFilter;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -1161,6 +1162,16 @@ public class VectorDrawable extends Drawable {
     }
 
     static class VGroup extends VObject {
+
+        @android.annotation.Hide
+        public IVGroupWrapper getWrapper() {
+            return new IVGroupWrapper() {
+                @Override
+                public java.util.ArrayList getChildren() {
+                    return mChildren;
+                }
+            };
+        }
         private static final int ROTATION_INDEX = 0;
         private static final int PIVOT_X_INDEX = 1;
         private static final int PIVOT_Y_INDEX = 2;

@@ -45,6 +45,16 @@ import java.io.InputStream;
 public class BitmapFactory {
     private static final int DECODE_BUFFER_SIZE = 16 * 1024;
 
+    @android.annotation.Hide
+    public static IBitmapFactoryExt getStaticExtImpl() {
+        return OplusGraphicsExt.bitmapFactoryExt();
+    }
+
+    @android.annotation.Hide
+    public IBitmapFactoryExt getExtImpl() {
+        return OplusGraphicsExt.bitmapFactoryExt();
+    }
+
     public static class Options {
         /** @hide */
     public boolean disableMT;

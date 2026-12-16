@@ -37,6 +37,16 @@ public class BitmapShader extends Shader {
      * Prevent garbage collection.
      */
     /*package*/ Bitmap mBitmap;
+
+    @android.annotation.Hide
+    public IBitmapShaderWrapper getWrapper() {
+        return new IBitmapShaderWrapper() {
+            @Override
+            public Bitmap getBitmap() {
+                return mBitmap;
+            }
+        };
+    }
     private Gainmap mOverrideGainmap;
 
     private int mTileX;

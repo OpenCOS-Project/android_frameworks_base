@@ -4,7 +4,7 @@ package android.graphics;
 public interface ITypefaceExt extends android.common.IOplusCommonFeature {
     android.graphics.ITypefaceExt DEFAULT = null;
     default java.util.ArrayList appendGlobalFontFallbackFamilies(java.util.ArrayList arg0, int arg1) {
-        return null;
+        return arg0;
     }
     default void createIndividualTypefae() {
     }
@@ -23,7 +23,7 @@ public interface ITypefaceExt extends android.common.IOplusCommonFeature {
         return false;
     }
     default android.graphics.Typeface replaceSysSans(android.graphics.Typeface arg0, java.lang.String arg1) {
-        return null;
+        return arg0;
     }
     default void setSystemTypeface(boolean arg0) {
     }

@@ -26,6 +26,21 @@ import android.annotation.NonNull;
 public class ComposeShader extends Shader {
 
     Shader mShaderA;
+
+    @android.annotation.Hide
+    public IComposeShaderWrapper getWrapper() {
+        return new IComposeShaderWrapper() {
+            @Override
+            public Shader getShaderA() {
+                return mShaderA;
+            }
+
+            @Override
+            public Shader getShaderB() {
+                return mShaderB;
+            }
+        };
+    }
     private long mNativeInstanceShaderA;
     Shader mShaderB;
     private long mNativeInstanceShaderB;

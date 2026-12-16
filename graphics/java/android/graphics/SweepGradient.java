@@ -44,7 +44,25 @@ public class SweepGradient extends Shader {
     private int mColor1;
 
     @ColorLong
-    private final long[] mColorLongs;
+    private long[] mColorLongs;
+
+    @android.annotation.Hide
+    public ISweepGradientWrapper getWrapper() {
+        return new ISweepGradientWrapper() {
+            @Override
+            public long[] getColorLongs() {
+                return mColorLongs;
+            }
+
+            @Override
+            public void setColorLongs(long[] colors) {
+                if (colors != null) {
+                    mColorLongs = colors;
+                    discardNativeInstance();
+                }
+            }
+        };
+    }
 
     /**
      * A Shader that draws a sweep gradient around a center point.

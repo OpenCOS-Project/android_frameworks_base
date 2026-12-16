@@ -50,6 +50,53 @@ public class Path {
      */
     public final long mNativePath;
 
+    private IPathExt mPathExt;
+
+    @android.annotation.Hide
+    public IPathWrapper getWrapper() {
+        return new IPathWrapper() {
+            @Override
+            public void addSmoothRoundRect(float left, float top, float right, float bottom,
+                    float rx, float ry, float weight, Direction direction) {
+                getPathExt().addSmoothRoundRect(left, top, right, bottom, rx, ry, weight,
+                        direction);
+            }
+
+            @Override
+            public void addSmoothRoundRect(float left, float top, float right, float bottom,
+                    float rx, float ry, Direction direction) {
+                getPathExt().addSmoothRoundRect(left, top, right, bottom, rx, ry, direction);
+            }
+
+            @Override
+            public void addSmoothRoundRect(RectF rect, float[] radii, Direction direction,
+                    float weight) {
+                getPathExt().addSmoothRoundRect(rect, radii, direction, weight);
+            }
+
+            @Override
+            public void addSmoothRoundRect16(float left, float top, float right, float bottom,
+                    float rx, float ry, float weight, Direction direction) {
+                getPathExt().addSmoothRoundRect16(left, top, right, bottom, rx, ry, weight,
+                        direction);
+            }
+
+            @Override
+            public void addSmoothRoundRect16(RectF rect, float[] radii, Direction direction,
+                    float weight) {
+                getPathExt().addSmoothRoundRect16(rect, radii, direction, weight);
+            }
+
+            @Override
+            public IPathExt getPathExt() {
+                if (mPathExt == null) {
+                    mPathExt = OplusGraphicsExt.pathExt(Path.this);
+                }
+                return mPathExt;
+            }
+        };
+    }
+
     /**
      * Create an empty path
      */

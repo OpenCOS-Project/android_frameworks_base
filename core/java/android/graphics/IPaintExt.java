@@ -12,7 +12,7 @@ public interface IPaintExt {
         return 0f;
     }
     default android.graphics.Typeface flipTypeface(android.graphics.Typeface arg0) {
-        return null;
+        return arg0;
     }
     default boolean getEnableCnEnMixLayout() {
         return false;
@@ -45,7 +45,7 @@ public interface IPaintExt {
         return false;
     }
     default java.lang.String hookOnFontVariationSettingsChanged(java.lang.String arg0) {
-        return null;
+        return arg0;
     }
     default void hookOnSetTextSize(float arg0) {
     }
@@ -66,7 +66,7 @@ public interface IPaintExt {
     default void moveFLayoutDataToTextLayoutHelper(android.graphics.text.OplusTextLayoutHelper arg0) {
     }
     default android.graphics.Typeface replaceTypefaceWithVariation(android.graphics.Typeface arg0, android.graphics.Paint arg1) {
-        return null;
+        return arg0;
     }
     default void resetOplusTextLayoutHelper() {
     }

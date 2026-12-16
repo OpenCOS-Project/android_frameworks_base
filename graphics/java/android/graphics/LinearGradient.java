@@ -51,7 +51,25 @@ public class LinearGradient extends Shader {
     private int mColor1;
 
     @ColorLong
-    private final long[] mColorLongs;
+    private long[] mColorLongs;
+
+    @android.annotation.Hide
+    public ILinearGradientWrapper getWrapper() {
+        return new ILinearGradientWrapper() {
+            @Override
+            public long[] getColorLongs() {
+                return mColorLongs;
+            }
+
+            @Override
+            public void setColorLongs(long[] colors) {
+                if (colors != null) {
+                    mColorLongs = colors;
+                    discardNativeInstance();
+                }
+            }
+        };
+    }
 
 
     /**

@@ -209,6 +209,9 @@ public final class RenderNode {
      */
     public final long mNativeRenderNode;
     private final AnimationHost mAnimationHost;
+
+    @android.annotation.Hide
+    public final IRenderNodeExt mRenderNodeExt = OplusGraphicsExt.renderNodeExt(this);
     private RecordingCanvas mCurrentRecordingCanvas;
 
     // Will be null if not currently registered

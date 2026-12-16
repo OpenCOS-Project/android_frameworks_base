@@ -91,6 +91,40 @@ public class Paint {
     private Shader          mShader;
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.P, trackingBug = 115609023)
     private Typeface        mTypeface;
+    private IPaintExt       mPaintExt;
+
+    @android.annotation.Hide
+    public IPaintWrapper getWrapper() {
+        return new IPaintWrapper() {
+            @Override
+            public IPaintExt getExt() {
+                if (mPaintExt == null) {
+                    mPaintExt = OplusGraphicsExt.paintExt(Paint.this);
+                }
+                return mPaintExt;
+            }
+
+            @Override
+            public String getFontVariationSettings() {
+                return Paint.this.getFontVariationSettings();
+            }
+
+            @Override
+            public Typeface getTypeface() {
+                return Paint.this.getTypeface();
+            }
+
+            @Override
+            public void setFontVariationSettings(String settings) {
+                Paint.this.setFontVariationSettings(settings);
+            }
+
+            @Override
+            public void setTypeface(Typeface typeface) {
+                Paint.this.setTypeface(typeface);
+            }
+        };
+    }
     private Xfermode        mXfermode;
 
     private boolean         mHasCompatScaling;

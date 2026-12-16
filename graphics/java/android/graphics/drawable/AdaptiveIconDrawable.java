@@ -33,6 +33,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Matrix;
+import android.graphics.OplusGraphicsExt;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -123,6 +124,21 @@ public class AdaptiveIconDrawable extends Drawable implements Drawable.Callback 
     /**
      * Scaled mask based on the view bounds.
      */
+    @android.annotation.Hide
+    public final android.graphics.drawable.IAdaptiveIconDrawableExt mIconDrawableExt =
+            OplusGraphicsExt.adaptiveIconExt(this);
+
+    @android.annotation.Hide
+    public android.graphics.drawable.IAdaptiveIconDrawableWrapper getWrapper() {
+        return new android.graphics.drawable.IAdaptiveIconDrawableWrapper() {
+            @Override
+            public android.graphics.drawable.IAdaptiveIconDrawableExt
+                    getAdaptiveIconDrawableExt() {
+                return mIconDrawableExt;
+            }
+        };
+    }
+
     private final Path mMask;
     private final Path mMaskScaleOnly;
     private final Matrix mMaskMatrix;

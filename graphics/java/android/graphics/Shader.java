@@ -62,6 +62,9 @@ public class Shader {
 
     private final ColorSpace mColorSpace;
 
+    @android.annotation.Hide
+    public final IShaderExt mShaderExt = OplusGraphicsExt.shaderExt(this);
+
     /**
      * @hide Only to be used by subclasses in android.graphics.
      */

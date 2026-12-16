@@ -70,6 +70,39 @@ public abstract class BaseCanvas {
     protected int mDensity = Bitmap.DENSITY_NONE;
     private boolean mAllowHwFeaturesInSwMode = false;
 
+    @android.annotation.Hide
+    public final IBaseCanvasExt mBaseCanvasExt = OplusGraphicsExt.baseCanvasExt(this);
+
+    @android.annotation.Hide
+    public IBaseCanvasWrapper getWrapper() {
+        return new IBaseCanvasWrapper() {
+            @Override
+            public void drawSmoothRoundRect(float left, float top, float right, float bottom,
+                    float rx, float ry, Paint paint) {
+                mBaseCanvasExt.drawSmoothRoundRect(left, top, right, bottom, rx, ry, paint);
+            }
+
+            @Override
+            public void drawSmoothRoundRect(float left, float top, float right, float bottom,
+                    float rx, float ry, Paint paint, float weight) {
+                mBaseCanvasExt.drawSmoothRoundRect(left, top, right, bottom, rx, ry, paint,
+                        weight);
+            }
+
+            @Override
+            public void drawSmoothRoundRect16(float left, float top, float right, float bottom,
+                    float rx, float ry, Paint paint, float weight) {
+                mBaseCanvasExt.drawSmoothRoundRect16(left, top, right, bottom, rx, ry, paint,
+                        weight);
+            }
+
+            @Override
+            public IBaseCanvasExt getExtImpl() {
+                return mBaseCanvasExt;
+            }
+        };
+    }
+
     protected void throwIfCannotDraw(Bitmap bitmap) {
         if (bitmap.isRecycled()) {
             throw new RuntimeException("Canvas: trying to use a recycled bitmap " + bitmap);

@@ -111,6 +111,14 @@ public final class Bitmap implements Parcelable {
     private WeakReference<HardwareBuffer> mHardwareBuffer;
     private boolean mRecycled;
 
+    @android.annotation.Hide
+    public final IBitmapExt mBitmapExt = OplusGraphicsExt.bitmapExt();
+
+    @android.annotation.Hide
+    public boolean mIncompleteFlag;
+
+    private int mResId;
+
     private ColorSpace mColorSpace;
     private Gainmap mGainmap;
 
@@ -2882,7 +2890,17 @@ public final class Bitmap implements Parcelable {
 
     @android.annotation.Hide
     public int getResId() {
-        return 0;
+        return mResId;
+    }
+
+    @android.annotation.Hide
+    public IBitmapExt getExtImpl() {
+        return mBitmapExt;
+    }
+
+    @android.annotation.Hide
+    public static IBitmapStaticExt getStaticExtImpl() {
+        return OplusGraphicsExt.bitmapStaticExt();
     }
 
     @android.annotation.Hide
@@ -2892,5 +2910,6 @@ public final class Bitmap implements Parcelable {
 
     @android.annotation.Hide
     public void setResId(int resId) {
+        mResId = resId;
     }
 }

@@ -31,6 +31,17 @@ public class PorterDuffColorFilter extends ColorFilter {
     private int mColor;
     private PorterDuff.Mode mMode;
 
+    @android.annotation.Hide
+    public IPorterDuffColorFilterWrapper getWrapper() {
+        return new IPorterDuffColorFilterWrapper() {
+            @Override
+            public void setColor(int color) {
+                mColor = color;
+                discardNativeInstance();
+            }
+        };
+    }
+
     /**
      * Create a color filter that uses the specified color and Porter-Duff mode.
      *

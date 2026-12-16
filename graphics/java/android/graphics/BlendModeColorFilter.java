@@ -26,7 +26,18 @@ import android.annotation.NonNull;
 @android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class BlendModeColorFilter extends ColorFilter {
 
-    @ColorInt final int mColor;
+    @ColorInt int mColor;
+
+    @android.annotation.Hide
+    public IBlendModeColorFilterWrapper getWrapper() {
+        return new IBlendModeColorFilterWrapper() {
+            @Override
+            public void setColor(int color) {
+                mColor = color;
+                discardNativeInstance();
+            }
+        };
+    }
     private final BlendMode mMode;
 
     public BlendModeColorFilter(@ColorInt int color, @NonNull BlendMode mode) {

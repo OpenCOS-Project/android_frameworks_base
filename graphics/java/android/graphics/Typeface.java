@@ -94,6 +94,9 @@ public class Typeface {
 
     private static String TAG = "Typeface";
 
+    @android.annotation.Hide
+    public final ITypefaceExt mTypefaceExt = OplusGraphicsExt.typefaceExt(this);
+
     /** @hide */
     public static final boolean ENABLE_LAZY_TYPEFACE_INITIALIZATION = true;
 

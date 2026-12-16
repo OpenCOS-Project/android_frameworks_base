@@ -53,7 +53,25 @@ public class RadialGradient extends Shader {
     private int mEdgeColor;
 
     @ColorLong
-    private final long[] mColorLongs;
+    private long[] mColorLongs;
+
+    @android.annotation.Hide
+    public IRadialGradientWrapper getWrapper() {
+        return new IRadialGradientWrapper() {
+            @Override
+            public long[] getColorLongs() {
+                return mColorLongs;
+            }
+
+            @Override
+            public void setColorLongs(long[] colors) {
+                if (colors != null) {
+                    mColorLongs = colors;
+                    discardNativeInstance();
+                }
+            }
+        };
+    }
 
     /**
      * Create a shader that draws a radial gradient given the center and radius.

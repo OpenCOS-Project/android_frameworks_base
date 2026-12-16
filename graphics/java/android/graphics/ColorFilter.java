@@ -63,5 +63,10 @@ public class ColorFilter {
 
     }
 
+    @android.annotation.Hide
+    public synchronized final void discardNativeInstance() {
+        mNativeInstance = 0;
+    }
+
     private static native long nativeGetFinalizer();
 }

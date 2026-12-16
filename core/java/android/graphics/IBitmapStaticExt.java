@@ -8,22 +8,22 @@ public interface IBitmapStaticExt {
     default void clearIgnoreAllocation() {
     }
     default java.util.Map getAllBitmapWithCreateInfo() {
-        return null;
+        return java.util.Collections.emptyMap();
     }
     default java.util.Map getRedundancyBitmaps() {
-        return null;
+        return java.util.Collections.emptyMap();
     }
     default java.util.List getRedundancyWithCreateInfos() {
-        return null;
+        return java.util.Collections.emptyList();
     }
     default int getTraceBacktraceMaxLength() {
-        return 0;
+        return DEFAULT_TRACE_BACKTRACE_MAX_LENGTH;
     }
     default int getTraceFlag() {
-        return 0;
+        return DEFAULT_TRACE_FLAG;
     }
     default int getTrackCreateThreshold() {
-        return 0;
+        return DEFAULT_TRACE_CREATE_THRESHOLD;
     }
     default boolean isIgnoreAllocation(boolean arg0) {
         return false;
@@ -37,22 +37,25 @@ public interface IBitmapStaticExt {
     default void traceCreateBitmap(android.graphics.Bitmap arg0) {
     }
     default android.graphics.Bitmap wrapHardwareBufferWithoutAllocation(android.hardware.HardwareBuffer arg0, android.graphics.ColorSpace arg1) {
-        return null;
+        return arg0 == null ? null : android.graphics.Bitmap.wrapHardwareBuffer(arg0, arg1);
     }
     public static class BitmapCreateInfo {
         private long mCreateTime;
         private int mSize;
         private java.util.List mTraces;
         public BitmapCreateInfo(java.util.List arg0, long arg1, int arg2) {
+            mTraces = arg0;
+            mCreateTime = arg1;
+            mSize = arg2;
         }
         public long getCreateTime() {
-            return 0L;
+            return mCreateTime;
         }
         public int getSize() {
-            return 0;
+            return mSize;
         }
         public java.util.List getTraces() {
-            return null;
+            return mTraces != null ? mTraces : java.util.Collections.emptyList();
         }
     }
 }

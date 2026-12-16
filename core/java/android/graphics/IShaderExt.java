@@ -3,10 +3,10 @@ package android.graphics;
 @android.annotation.Hide
 public interface IShaderExt {
     default long[] getColorLongs() {
-        return null;
+        return new long[0];
     }
     default java.util.List getComposeShaderColor() {
-        return null;
+        return java.util.Collections.emptyList();
     }
     default void setColors(long[] arg0) {
     }

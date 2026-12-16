@@ -76,6 +76,19 @@ public final class Outline {
     /** @hide */
     public float mAlpha;
 
+    @android.annotation.Hide
+    public final IOutlineExt mOutlineExt = OplusGraphicsExt.outlineExt(this);
+
+    @android.annotation.Hide
+    public IOutlineWrapper getWrapper() {
+        return new IOutlineWrapper() {
+            @Override
+            public IOutlineExt getExtImpl() {
+                return mOutlineExt;
+            }
+        };
+    }
+
     /**
      * Constructs an empty Outline. Call one of the setter methods to make
      * the outline valid for use with a View.

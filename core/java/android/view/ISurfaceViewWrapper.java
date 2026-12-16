@@ -6,10 +6,15 @@ public interface ISurfaceViewWrapper {
         return null;
     }
     default android.view.ISurfaceViewExt getExtImpl() {
-        return null;
+        return Holder.INSTANCE;
     }
     default void onDrawFinished() {
     }
     default void performDrawFinished() {
+    }
+
+    final class Holder {
+        static final android.view.ISurfaceViewExt INSTANCE =
+                new android.view.ISurfaceViewExt() {};
     }
 }

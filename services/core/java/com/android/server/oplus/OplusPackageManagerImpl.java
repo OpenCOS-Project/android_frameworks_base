@@ -233,7 +233,7 @@ public class OplusPackageManagerImpl extends android.content.pm.IOplusPackageMan
             "oplus.software.privacy_permission_label",
             "oplus.software.screen_sharing_protection",
             "oplus.software.security_guard_mode",
-            "oplus.software.system_pure_mode",
+            "oplus.software.system_pure_mode"
     ));
     private static final Set<String> DISABLED = new HashSet<>();
     private final List<com.oplus.content.IOplusFeatureObserver> mObservers =

@@ -414,15 +414,21 @@ class WindowStateAnimator {
 
         if (w.mAttrs.type
                 == android.view.WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE
-                && w.isOnScreen() && mSurfaceControl != null) {
+                && w.isOnScreen() && w.mViewVisibility == View.VISIBLE
+                && mSurfaceControl != null) {
             t.setAlpha(mSurfaceControl, 1f);
             if (mDrawState == HAS_DRAWN) {
-                t.show(mSurfaceControl);
-                setShown(true);
+                if (WindowManager.useClientSurface() && w.mSurfaceControl != null) {
+                    t.show(w.mSurfaceControl);
+                }
+                showRobustly(t);
                 mLastHidden = false;
             }
             mLastAlpha = 1f;
-        } else if (!w.isOnScreen()) {
+        } else if (!w.isOnScreen()
+                || (w.mAttrs.type
+                        == android.view.WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE
+                        && w.mViewVisibility != View.VISIBLE)) {
             hide(t, "prepareSurfaceLocked");
             if (!w.mIsWallpaper) {
                 mWallpaperControllerLocked.hideWallpapers(w);

@@ -225,7 +225,6 @@ public class OplusPackageManagerImpl extends android.content.pm.IOplusPackageMan
             "oplus.video.hdr10_support",
             "oplus.video.hdr10plus_support",
             "oplus.wallpaper.animation",
-            "oppo.breeno.three.words.support",
             "oppo.common.support.curved.display",
             "oppo.ovs.smartmic.support",
             "com.oplus.ocar.driving.enable",

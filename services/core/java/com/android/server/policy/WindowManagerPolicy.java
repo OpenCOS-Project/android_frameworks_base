@@ -628,6 +628,8 @@ public interface WindowManagerPolicy extends WindowManagerPolicyConstants {
             case TYPE_POINTER:
                 // the (mouse) pointer layer
                 return  35;
+            case 2314:
+                return 25;
             default:
                 Slog.e("WindowManager", "Unknown window type: " + type);
                 return 3;

@@ -412,7 +412,17 @@ class WindowStateAnimator {
                 == android.view.WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE
                 ? 1f : mAlpha;
 
-        if (!w.isOnScreen()) {
+        if (w.mAttrs.type
+                == android.view.WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE
+                && w.isOnScreen() && mSurfaceControl != null) {
+            t.setAlpha(mSurfaceControl, 1f);
+            if (mDrawState == HAS_DRAWN) {
+                t.show(mSurfaceControl);
+                setShown(true);
+                mLastHidden = false;
+            }
+            mLastAlpha = 1f;
+        } else if (!w.isOnScreen()) {
             hide(t, "prepareSurfaceLocked");
             if (!w.mIsWallpaper) {
                 mWallpaperControllerLocked.hideWallpapers(w);

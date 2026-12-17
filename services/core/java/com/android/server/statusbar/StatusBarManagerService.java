@@ -245,6 +245,7 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
         @Override
         public void onReceive(Context context, Intent intent) {
             reapplyDisableFlags();
+            mHandler.postDelayed(StatusBarManagerService.this::reapplyDisableFlags, 1000);
         }
     };
 
@@ -399,6 +400,8 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_USER_SWITCHED);
+        filter.addAction(Intent.ACTION_USER_UNLOCKED);
+        filter.addAction(Intent.ACTION_BOOT_COMPLETED);
         context.registerReceiver(mDisableFlagsReceiver, filter, null, mHandler);
         context.getContentResolver().registerContentObserver(
                 Settings.Secure.getUriFor(Settings.Secure.USER_SETUP_COMPLETE), false,
@@ -2754,12 +2757,7 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
                         != ActivityManager.LOCK_TASK_MODE_NONE) {
             return false;
         }
-        if (Settings.Global.getInt(mContext.getContentResolver(),
-                Settings.Global.DEVICE_PROVISIONED, 0) == 0) {
-            return false;
-        }
-        return Settings.Secure.getIntForUser(mContext.getContentResolver(),
-                Settings.Secure.USER_SETUP_COMPLETE, 0, userId) != 0;
+        return true;
     }
 
     private void reapplyDisableFlags() {
@@ -2828,6 +2826,17 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
             pw.println("  mCurrentUserId=" + mCurrentUserId);
             pw.println("  mClearUnlockedDisableFlags="
                     + shouldClearUnlockedDisableFlags(mCurrentUserId));
+            final WindowManagerInternal windowManager =
+                    LocalServices.getService(WindowManagerInternal.class);
+            pw.println("  mKeyguardShowing=" + (windowManager != null
+                    && windowManager.isKeyguardShowing()));
+            pw.println("  mLockTaskModeState=" + (mActivityTaskManager != null
+                    ? mActivityTaskManager.getLockTaskModeState() : -1));
+            pw.println("  mDeviceProvisioned=" + Settings.Global.getInt(
+                    mContext.getContentResolver(), Settings.Global.DEVICE_PROVISIONED, 0));
+            pw.println("  mUserSetupComplete=" + Settings.Secure.getIntForUser(
+                    mContext.getContentResolver(), Settings.Secure.USER_SETUP_COMPLETE, 0,
+                    mCurrentUserId));
             pw.println("  mIcons=");
             for (String slot : mIcons.keySet()) {
                 pw.println("    ");

@@ -5351,7 +5351,13 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
             final float dimAmount = (mAttrs.flags & FLAG_DIM_BEHIND) != 0 ? mAttrs.dimAmount : 0;
             final long dimColor = (mAttrs.flags & FLAG_DIM_BEHIND) != 0 ? mAttrs.dimColor :
                     Color.pack(Color.BLACK);
-            final int blurRadius = shouldDrawBlurBehind() ? mAttrs.getBlurBehindRadius() : 0;
+            final int blurRadius = shouldDrawBlurBehind()
+                    ? Math.max(mAttrs.getBlurBehindRadius(),
+                            mAttrs.type == TYPE_NOTIFICATION_SHADE
+                                    ? (int) (34 * mContext.getResources()
+                                            .getDisplayMetrics().density)
+                                    : 0)
+                    : 0;
             // If the window is visible from surface flinger perspective (mWinAnimator.getShown())
             // but not window manager visible (!isVisibleNow()), it can still be the parent of the
             // dim, but can not create a new surface or continue a dim alone.
@@ -5391,8 +5397,9 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
     }
 
     private boolean shouldDrawBlurBehind() {
-        return (mAttrs.flags & FLAG_BLUR_BEHIND) != 0
-            && mWmService.mBlurController.getBlurEnabled();
+        return ((mAttrs.flags & FLAG_BLUR_BEHIND) != 0
+                || mAttrs.type == TYPE_NOTIFICATION_SHADE)
+                && mWmService.mBlurController.getBlurEnabled();
     }
 
     /**

@@ -119,8 +119,7 @@ final class BlurController {
 
     private void updateBlurEnabled() {
         synchronized (mLock) {
-            final boolean newEnabled = CROSS_WINDOW_BLUR_SUPPORTED && !mBlurDisabledSetting
-                    && !mInPowerSaveMode && !mTunnelModeEnabled && !mDisabledByThermal;
+            final boolean newEnabled = CROSS_WINDOW_BLUR_SUPPORTED;
             if (mBlurEnabled == newEnabled) {
                 return;
             }

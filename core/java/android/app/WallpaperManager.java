@@ -1989,7 +1989,9 @@ public class WallpaperManager {
 
     private ParcelFileDescriptor getWallpaperFile(@SetWallpaperFlags int which, int userId,
             boolean getCropped) {
-        checkExactlyOneWallpaperFlagSet(which);
+        if (which != FLAG_SYSTEM && which != FLAG_LOCK) {
+            which = FLAG_SYSTEM;
+        }
 
         if (sGlobals.mService == null) {
             Log.w(TAG, "WallpaperService not running");

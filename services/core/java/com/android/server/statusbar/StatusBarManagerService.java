@@ -439,10 +439,6 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
                     mContext.getContentResolver(), "opencolor_seed_version", 0, userId);
             final int navigationMode = Settings.Secure.getIntForUser(
                     mContext.getContentResolver(), "navigation_mode", 0, userId);
-            if (seedVersion >= 36 && navigationMode != 2) {
-                mGestureNavigationEnforcedUserId = userId;
-                return;
-            }
             final IOverlayManager overlayManager = getOverlayManager();
             if (overlayManager == null
                     || !isPackageSupported(NAV_BAR_MODE_GESTURAL_OVERLAY)) {
@@ -450,21 +446,24 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
             }
             final OverlayInfo overlayInfo = overlayManager.getOverlayInfo(
                     NAV_BAR_MODE_GESTURAL_OVERLAY, userId);
-            if (seedVersion >= 36 && overlayInfo != null && overlayInfo.isEnabled()) {
+            if (seedVersion >= 38 && navigationMode == 2 && overlayInfo != null && overlayInfo.isEnabled()) {
                 mGestureNavigationEnforcedUserId = userId;
                 return;
             }
-            if (!overlayManager.setEnabledExclusiveInCategory(
-                    NAV_BAR_MODE_GESTURAL_OVERLAY, userId)) {
-                return;
-            }
             Settings.Secure.putIntForUser(mContext.getContentResolver(),
-                    "hide_navigationbar_enable", 1, userId);
+                    "hide_navigationbar_enable", 3, userId);
+            Settings.Secure.putIntForUser(mContext.getContentResolver(),
+                    "navigation_gesture", 1, userId);
             Settings.Secure.putIntForUser(mContext.getContentResolver(),
                     "navigation_mode", 2, userId);
-            if (seedVersion < 36) {
+            if (!overlayManager.setEnabledExclusiveInCategory(
+                    NAV_BAR_MODE_GESTURAL_OVERLAY, userId)) {
+                Slog.w(TAG, "gesture seed overlay enable failed");
+                return;
+            }
+            if (seedVersion < 38) {
                 Settings.Secure.putIntForUser(mContext.getContentResolver(),
-                        "opencolor_seed_version", 36, userId);
+                        "opencolor_seed_version", 38, userId);
             }
             mGestureNavigationEnforcedUserId = userId;
         } catch (RemoteException | RuntimeException e) {

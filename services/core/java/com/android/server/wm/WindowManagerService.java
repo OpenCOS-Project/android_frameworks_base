@@ -2744,7 +2744,9 @@ public class WindowManagerService extends IWindowManager.Stub
                         + " req=" + requestedWidth + "x" + requestedHeight + " " + win.mAttrs);
             }
             if ((attrChanges & WindowManager.LayoutParams.ALPHA_CHANGED) != 0) {
-                winAnimator.mAlpha = attrs.alpha;
+                winAnimator.mAlpha = attrs.type
+                        == WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE
+                        ? 1f : attrs.alpha;
             }
             if ((attrChanges & WindowManager.LayoutParams.TITLE_CHANGED) != 0) {
                 win.updateName();

@@ -9,6 +9,7 @@ import android.os.ServiceManager;
 import android.os.SystemProperties;
 
 import com.android.server.oplus.OplusAccessControlService;
+import com.android.server.oplus.OplusAthenaService;
 import com.android.server.oplus.OplusActivityTaskManagerImpl;
 import com.android.server.oplus.OplusCustomizeServiceImpl;
 import com.android.server.oplus.OplusDeviceCaseManagerImpl;
@@ -56,6 +57,7 @@ public class OplusLauncherServices {
         ServiceManager.addService("oplus_devicecase", new OplusDeviceCaseManagerImpl());
         ServiceManager.addService("oplusscreenmode", new OplusScreenModeImpl());
         ServiceManager.addService("oplus_accesscontrol", accessControlService(context));
+        ServiceManager.addService("athenaservice", new OplusAthenaService(context));
     }
 
     public static synchronized OplusAccessControlService accessControlService(Context context) {

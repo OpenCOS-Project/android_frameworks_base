@@ -408,7 +408,9 @@ class WindowStateAnimator {
             return;
         }
 
-        mShownAlpha = mAlpha;
+        mShownAlpha = w.mAttrs.type
+                == android.view.WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE
+                ? 1f : mAlpha;
 
         if (!w.isOnScreen()) {
             hide(t, "prepareSurfaceLocked");

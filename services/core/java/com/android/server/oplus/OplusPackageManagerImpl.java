@@ -115,7 +115,6 @@ public class OplusPackageManagerImpl extends android.content.pm.IOplusPackageMan
             "oplus.software.display.multi_device_decrease_refresh_rate",
             "oplus.software.display.multibits_dimming_support",
             "oplus.software.display.oha_support",
-            "oplus.software.display.origin_roundcorner_support",
             "oplus.software.display.reduce_white_point",
             "oplus.software.display.refreshrate_default_smart",
             "oplus.software.display.resolution_switch_support",

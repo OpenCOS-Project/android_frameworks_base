@@ -63,6 +63,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.om.IOverlayManager;
+import android.content.om.OverlayInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManagerInternal;
 import android.content.pm.ResolveInfo;
@@ -241,9 +242,15 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
 
     private final boolean mVisibleBackgroundUsersEnabled;
 
+    private int mGestureNavigationEnforcedUserId = -1;
+
     private final BroadcastReceiver mDisableFlagsReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
+            if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())
+                    || Intent.ACTION_USER_UNLOCKED.equals(intent.getAction())) {
+                enforceGestureNavigation();
+            }
             reapplyDisableFlags();
             mHandler.postDelayed(StatusBarManagerService.this::reapplyDisableFlags, 1000);
         }
@@ -419,6 +426,49 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
     public void publishGlobalActionsProvider() {
         if (LocalServices.getService(GlobalActionsProvider.class) == null) {
             LocalServices.addService(GlobalActionsProvider.class, mGlobalActionsProvider);
+        }
+    }
+
+    private void enforceGestureNavigation() {
+        final int userId = mCurrentUserId;
+        if (mGestureNavigationEnforcedUserId == userId) {
+            return;
+        }
+        try {
+            final int seedVersion = Settings.Secure.getIntForUser(
+                    mContext.getContentResolver(), "opencolor_seed_version", 0, userId);
+            final int navigationMode = Settings.Secure.getIntForUser(
+                    mContext.getContentResolver(), "navigation_mode", 0, userId);
+            if (seedVersion >= 36 && navigationMode != 2) {
+                mGestureNavigationEnforcedUserId = userId;
+                return;
+            }
+            final IOverlayManager overlayManager = getOverlayManager();
+            if (overlayManager == null
+                    || !isPackageSupported(NAV_BAR_MODE_GESTURAL_OVERLAY)) {
+                return;
+            }
+            final OverlayInfo overlayInfo = overlayManager.getOverlayInfo(
+                    NAV_BAR_MODE_GESTURAL_OVERLAY, userId);
+            if (seedVersion >= 36 && overlayInfo != null && overlayInfo.isEnabled()) {
+                mGestureNavigationEnforcedUserId = userId;
+                return;
+            }
+            if (!overlayManager.setEnabledExclusiveInCategory(
+                    NAV_BAR_MODE_GESTURAL_OVERLAY, userId)) {
+                return;
+            }
+            Settings.Secure.putIntForUser(mContext.getContentResolver(),
+                    "hide_navigationbar_enable", 1, userId);
+            Settings.Secure.putIntForUser(mContext.getContentResolver(),
+                    "navigation_mode", 2, userId);
+            if (seedVersion < 36) {
+                Settings.Secure.putIntForUser(mContext.getContentResolver(),
+                        "opencolor_seed_version", 36, userId);
+            }
+            mGestureNavigationEnforcedUserId = userId;
+        } catch (RemoteException | RuntimeException e) {
+            Slog.w(TAG, "Failed to enforce gesture navigation", e);
         }
     }
 

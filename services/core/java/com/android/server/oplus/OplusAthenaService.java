@@ -57,26 +57,30 @@ public class OplusAthenaService extends Binder {
     private void clearProcess(Bundle bundle) {
         final long identity = Binder.clearCallingIdentity();
         try {
-            Set<String> requested = new HashSet<>();
+            String action = bundle != null ? bundle.getString("action") : null;
+            Slog.i(TAG, "clearProcess action=" + action + " keys="
+                    + (bundle != null ? bundle.keySet() : null));
+            Set<String> exceptions = new HashSet<>();
+            Set<String> targets = new HashSet<>();
             if (bundle != null) {
-                Slog.i(TAG, "clearProcess keys=" + bundle.keySet());
-                for (String key : bundle.keySet()) {
-                    Object value = bundle.get(key);
-                    if (value instanceof String) {
-                        requested.add((String) value);
-                    } else if (value instanceof ArrayList) {
-                        for (Object item : (ArrayList<?>) value) {
-                            if (item instanceof String) {
-                                requested.add((String) item);
-                            }
-                        }
-                    } else if (value instanceof String[]) {
-                        for (String item : (String[]) value) {
-                            requested.add(item);
+                ArrayList<String> filter = bundle.getStringArrayList("filterapplist");
+                if (filter != null) {
+                    exceptions.addAll(filter);
+                }
+                String filterName = bundle.getString("KillAppFilterName");
+                if (filterName != null) {
+                    exceptions.add(filterName);
+                }
+                ArrayList<String> list = bundle.getStringArrayList("list");
+                if (list != null) {
+                    for (String item : list) {
+                        if (item != null) {
+                            targets.add(item.split("\\|")[0]);
                         }
                     }
                 }
             }
+            boolean clearAll = targets.isEmpty();
             String homePackage = null;
             Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
             ResolveInfo resolved = mContext.getPackageManager().resolveActivity(home, 0);
@@ -91,14 +95,15 @@ public class OplusAthenaService extends Binder {
             for (ActivityManager.RecentTaskInfo task : tasks) {
                 String pkg = task.baseIntent != null && task.baseIntent.getComponent() != null
                         ? task.baseIntent.getComponent().getPackageName() : null;
-                if (pkg == null || pkg.equals(homePackage)
+                if (pkg == null || pkg.equals(homePackage) || exceptions.contains(pkg)
                         || "com.android.systemui".equals(pkg)
                         || "com.oplus.athena".equals(pkg)
                         || "com.android.launcher".equals(pkg)
-                        || "com.android.launcher3".equals(pkg)) {
+                        || "com.android.launcher3".equals(pkg)
+                        || "com.android.incallui".equals(pkg)) {
                     continue;
                 }
-                if (!requested.isEmpty() && !requested.contains(pkg)) {
+                if (!clearAll && !targets.contains(pkg)) {
                     continue;
                 }
                 am.removeTask(task.taskId);
@@ -107,7 +112,7 @@ public class OplusAthenaService extends Binder {
             for (String pkg : killed) {
                 am.forceStopPackage(pkg, userId);
             }
-            Slog.i(TAG, "clearProcess killed=" + killed);
+            Slog.i(TAG, "clearProcess killed=" + killed + " exceptions=" + exceptions);
         } catch (Throwable t) {
             Slog.w(TAG, "clearProcess failed", t);
         } finally {

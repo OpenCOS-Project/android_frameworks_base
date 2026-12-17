@@ -57,13 +57,16 @@ import android.app.motioncues.MotionCuesSettings;
 import android.compat.annotation.ChangeId;
 import android.compat.annotation.EnabledAfter;
 import android.compat.annotation.EnabledSince;
+import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.om.IOverlayManager;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManagerInternal;
 import android.content.pm.ResolveInfo;
+import android.database.ContentObserver;
 import android.graphics.drawable.Icon;
 import android.hardware.biometrics.BiometricAuthenticator.Modality;
 import android.hardware.biometrics.IBiometricContextListener;
@@ -138,6 +141,7 @@ import com.android.server.power.ShutdownCheckPoints;
 import com.android.server.power.ShutdownThread;
 import com.android.server.UiThread;
 import com.android.server.wm.ActivityTaskManagerInternal;
+import com.android.server.wm.WindowManagerInternal;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
@@ -156,6 +160,12 @@ import java.util.concurrent.TimeUnit;
 public class StatusBarManagerService extends IStatusBarService.Stub implements DisplayListener {
     private static final String TAG = "StatusBarManagerService";
     private static final boolean SPEW = false;
+    private static final int UNLOCKED_CLEAR_DISABLE_FLAGS = StatusBarManager.DISABLE_EXPAND
+            | StatusBarManager.DISABLE_HOME | StatusBarManager.DISABLE_BACK
+            | StatusBarManager.DISABLE_RECENT;
+    private static final int UNLOCKED_CLEAR_DISABLE2_FLAGS =
+            StatusBarManager.DISABLE2_QUICK_SETTINGS
+                    | StatusBarManager.DISABLE2_NOTIFICATION_SHADE;
 
     /**
      * Apps targeting {@code Build.VERSION_CODES.S} or higher need {@link
@@ -230,6 +240,20 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
     private IOverlayManager mOverlayManager;
 
     private final boolean mVisibleBackgroundUsersEnabled;
+
+    private final BroadcastReceiver mDisableFlagsReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            reapplyDisableFlags();
+        }
+    };
+
+    private final ContentObserver mSetupObserver = new ContentObserver(mHandler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            reapplyDisableFlags();
+        }
+    };
 
     private class DeathRecipient implements IBinder.DeathRecipient {
         public void binderDied() {
@@ -369,6 +393,19 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
         mSessionMonitor = new SessionMonitor(mContext);
 
         mVisibleBackgroundUsersEnabled = isVisibleBackgroundUsersEnabled();
+
+        final IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_USER_PRESENT);
+        filter.addAction(Intent.ACTION_SCREEN_ON);
+        filter.addAction(Intent.ACTION_SCREEN_OFF);
+        filter.addAction(Intent.ACTION_USER_SWITCHED);
+        context.registerReceiver(mDisableFlagsReceiver, filter, null, mHandler);
+        context.getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor(Settings.Secure.USER_SETUP_COMPLETE), false,
+                mSetupObserver, UserHandle.USER_ALL);
+        context.getContentResolver().registerContentObserver(
+                Settings.Global.getUriFor(Settings.Global.DEVICE_PROVISIONED), false,
+                mSetupObserver, UserHandle.USER_ALL);
     }
 
     /**
@@ -502,6 +539,7 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
         public void setCurrentUser(int newUserId) {
             if (SPEW) Slog.d(TAG, "Setting current user to user " + newUserId);
             mCurrentUserId = newUserId;
+            mHandler.post(StatusBarManagerService.this::reapplyDisableFlags);
         }
 
 
@@ -2698,7 +2736,50 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
                 net |= rec.getFlags(which);
             }
         }
+        if (shouldClearUnlockedDisableFlags(userId)) {
+            net &= ~(which == 1 ? UNLOCKED_CLEAR_DISABLE_FLAGS
+                    : UNLOCKED_CLEAR_DISABLE2_FLAGS);
+        }
         return net;
+    }
+
+    private boolean shouldClearUnlockedDisableFlags(int userId) {
+        final WindowManagerInternal windowManager =
+                LocalServices.getService(WindowManagerInternal.class);
+        if (windowManager == null || windowManager.isKeyguardShowing()) {
+            return false;
+        }
+        if (mActivityTaskManager != null
+                && mActivityTaskManager.getLockTaskModeState()
+                        != ActivityManager.LOCK_TASK_MODE_NONE) {
+            return false;
+        }
+        if (Settings.Global.getInt(mContext.getContentResolver(),
+                Settings.Global.DEVICE_PROVISIONED, 0) == 0) {
+            return false;
+        }
+        return Settings.Secure.getIntForUser(mContext.getContentResolver(),
+                Settings.Secure.USER_SETUP_COMPLETE, 0, userId) != 0;
+    }
+
+    private void reapplyDisableFlags() {
+        synchronized (mLock) {
+            final int net1 = gatherDisableActionsLocked(mCurrentUserId, 1);
+            final int net2 = gatherDisableActionsLocked(mCurrentUserId, 2);
+            boolean changed = false;
+            for (int i = 0; i < mDisplayUiState.size(); i++) {
+                final int displayId = mDisplayUiState.keyAt(i);
+                final UiState state = mDisplayUiState.get(displayId);
+                if (!state.disableEquals(net1, net2)) {
+                    state.setDisabled(net1, net2);
+                    changed = true;
+                    runWithStatusBarIfPresent(bar -> bar.disable(displayId, net1, net2));
+                }
+            }
+            if (changed && mNotificationDelegate != null) {
+                mHandler.post(() -> mNotificationDelegate.onSetDisabled(net1));
+            }
+        }
     }
 
     // ================================================================================
@@ -2745,6 +2826,8 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
                 pw.println("    [" + i + "] " + tok);
             }
             pw.println("  mCurrentUserId=" + mCurrentUserId);
+            pw.println("  mClearUnlockedDisableFlags="
+                    + shouldClearUnlockedDisableFlags(mCurrentUserId));
             pw.println("  mIcons=");
             for (String slot : mIcons.keySet()) {
                 pw.println("    ");

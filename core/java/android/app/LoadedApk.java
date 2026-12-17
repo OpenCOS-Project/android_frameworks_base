@@ -1846,11 +1846,11 @@ public final class LoadedApk {
 
     IIntentReceiver findRegisteredReceiverDispatcher(BroadcastReceiver r, Context context) {
         synchronized (mReceivers) {
-            final ArrayMap<BroadcastReceiver, LoadedApk.ReceiverDispatcher> map =
-                    mReceivers.get(context);
-            if (map != null) {
-                final LoadedApk.ReceiverDispatcher rd = map.get(r);
-                return rd == null ? null : rd.getIIntentReceiver();
+            for (int i = 0; i < mReceivers.size(); i++) {
+                final LoadedApk.ReceiverDispatcher rd = mReceivers.valueAt(i).get(r);
+                if (rd != null) {
+                    return rd.getIIntentReceiver();
+                }
             }
             return null;
         }
@@ -1860,6 +1860,15 @@ public final class LoadedApk {
             BroadcastReceiver r) {
         synchronized (mReceivers) {
             ArrayMap<BroadcastReceiver, LoadedApk.ReceiverDispatcher> map = mReceivers.get(context);
+            if (map == null || !map.containsKey(r)) {
+                for (int i = 0; i < mReceivers.size(); i++) {
+                    if (mReceivers.valueAt(i).containsKey(r)) {
+                        context = mReceivers.keyAt(i);
+                        map = mReceivers.valueAt(i);
+                        break;
+                    }
+                }
+            }
             LoadedApk.ReceiverDispatcher rd = null;
             if (map != null) {
                 rd = map.get(r);

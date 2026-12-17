@@ -1,6 +1,30 @@
 package com.android.server.oplus;
 
 public class OplusActivityTaskManagerImpl extends android.app.IOplusActivityTaskManager.Stub {
+    private java.util.List<android.app.ActivityManager.RunningTaskInfo> getRunningTasks(
+            int displayId) {
+        long identity = android.os.Binder.clearCallingIdentity();
+        try {
+            return android.app.ActivityTaskManager.getService().getTasks(
+                    Integer.MAX_VALUE, false, false, displayId);
+        } catch (android.os.RemoteException e) {
+            return new java.util.ArrayList<>();
+        } finally {
+            android.os.Binder.restoreCallingIdentity(identity);
+        }
+    }
+
+    private android.app.ActivityManager.RunningTaskInfo getTopTask() {
+        java.util.List<android.app.ActivityManager.RunningTaskInfo> tasks =
+                getRunningTasks(android.view.Display.INVALID_DISPLAY);
+        for (android.app.ActivityManager.RunningTaskInfo task : tasks) {
+            if (task.topActivity != null) {
+                return task;
+            }
+        }
+        return null;
+    }
+
     @Override
     public boolean addBracketWindowConfigChangedListener(com.oplus.bracket.IOplusBracketModeChangedListener arg0) {
         return false;
@@ -201,7 +225,7 @@ public class OplusActivityTaskManagerImpl extends android.app.IOplusActivityTask
 
     @Override
     public android.content.ComponentName getFocusComponent(boolean arg0) {
-        return null;
+        return getTopActivityComponentName();
     }
 
     @Override
@@ -326,12 +350,30 @@ public class OplusActivityTaskManagerImpl extends android.app.IOplusActivityTask
 
     @Override
     public android.content.ComponentName getTopActivityComponentName() {
-        return null;
+        android.app.ActivityManager.RunningTaskInfo task = getTopTask();
+        if (task != null) {
+            return task.topActivity;
+        }
+        return new android.content.ComponentName("android", "android.app.Activity");
     }
 
     @Override
     public android.content.pm.ApplicationInfo getTopApplicationInfo() {
-        return null;
+        android.app.ActivityManager.RunningTaskInfo task = getTopTask();
+        if (task == null || task.topActivity == null) {
+            return new android.content.pm.ApplicationInfo();
+        }
+        long identity = android.os.Binder.clearCallingIdentity();
+        try {
+            android.content.pm.ApplicationInfo info =
+                    android.app.AppGlobals.getPackageManager().getApplicationInfo(
+                            task.topActivity.getPackageName(), 0, task.userId);
+            return info != null ? info : new android.content.pm.ApplicationInfo();
+        } catch (android.os.RemoteException e) {
+            return new android.content.pm.ApplicationInfo();
+        } finally {
+            android.os.Binder.restoreCallingIdentity(identity);
+        }
     }
 
     @Override
@@ -341,7 +383,7 @@ public class OplusActivityTaskManagerImpl extends android.app.IOplusActivityTask
 
     @Override
     public java.util.List getVisibleTasks(int arg0) {
-        return new java.util.ArrayList<>();
+        return getRunningTasks(arg0);
     }
 
     @Override

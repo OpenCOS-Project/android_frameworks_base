@@ -20,7 +20,7 @@ public class OplusPuttExitInfo implements Parcelable {
     public OplusPuttExitInfo() {
     }
 
-    private OplusPuttExitInfo(Parcel in) {
+    protected OplusPuttExitInfo(Parcel in) {
         action = in.readInt();
         cpnName = (java.lang.String) in.readValue(getClass().getClassLoader());
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());

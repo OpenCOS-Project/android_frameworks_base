@@ -21,7 +21,7 @@ public class OsenseCtrlDataRequest implements Parcelable {
     public OsenseCtrlDataRequest() {
     }
 
-    private OsenseCtrlDataRequest(Parcel in) {
+    protected OsenseCtrlDataRequest(Parcel in) {
         cpuClusterNum = in.readInt();
         cpuCoreCtrlData = (int[][]) in.readValue(getClass().getClassLoader());
         cpuCtrlType = (int[]) in.readValue(getClass().getClassLoader());

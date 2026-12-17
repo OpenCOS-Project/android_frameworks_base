@@ -20,7 +20,7 @@ public class OplusScreenShotResult implements Parcelable {
     public OplusScreenShotResult() {
     }
 
-    private OplusScreenShotResult(Parcel in) {
+    protected OplusScreenShotResult(Parcel in) {
         mColorSpaceNamed = in.readInt();
         mContainsSecureLayers = in.readBoolean();
         mHardwareBuffer = (android.hardware.HardwareBuffer) in.readValue(getClass().getClassLoader());

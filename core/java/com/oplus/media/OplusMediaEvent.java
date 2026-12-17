@@ -20,7 +20,7 @@ public class OplusMediaEvent implements Parcelable {
     public OplusMediaEvent() {
     }
 
-    private OplusMediaEvent(Parcel in) {
+    protected OplusMediaEvent(Parcel in) {
     }
 
     @Override

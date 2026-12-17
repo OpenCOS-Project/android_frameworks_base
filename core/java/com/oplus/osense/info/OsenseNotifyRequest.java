@@ -21,7 +21,7 @@ public class OsenseNotifyRequest implements Parcelable {
     public OsenseNotifyRequest() {
     }
 
-    private OsenseNotifyRequest(Parcel in) {
+    protected OsenseNotifyRequest(Parcel in) {
     }
 
     @Override

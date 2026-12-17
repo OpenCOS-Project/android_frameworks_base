@@ -20,7 +20,7 @@ public class OplusDirectFindCmd implements Parcelable {
     public OplusDirectFindCmd() {
     }
 
-    private OplusDirectFindCmd(Parcel in) {
+    protected OplusDirectFindCmd(Parcel in) {
     }
 
     @Override

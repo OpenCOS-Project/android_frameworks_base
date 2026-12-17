@@ -20,7 +20,7 @@ public class OplusLongshotDump implements Parcelable {
     public OplusLongshotDump() {
     }
 
-    private OplusLongshotDump(Parcel in) {
+    protected OplusLongshotDump(Parcel in) {
     }
 
     @Override

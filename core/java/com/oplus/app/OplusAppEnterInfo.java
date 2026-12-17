@@ -20,7 +20,7 @@ public class OplusAppEnterInfo implements Parcelable {
     public OplusAppEnterInfo() {
     }
 
-    private OplusAppEnterInfo(Parcel in) {
+    protected OplusAppEnterInfo(Parcel in) {
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
         firstStart = in.readBoolean();
         intent = (android.content.Intent) in.readValue(getClass().getClassLoader());

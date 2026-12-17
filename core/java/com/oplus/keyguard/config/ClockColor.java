@@ -39,7 +39,7 @@ public final class ClockColor implements Parcelable {
         this(colorMode, color, colorHSL, colorSeed);
     }
 
-    private ClockColor(Parcel in) {
+    protected ClockColor(Parcel in) {
         colorMode = in.readInt();
         color = in.readInt();
         colorHSL = in.createFloatArray();

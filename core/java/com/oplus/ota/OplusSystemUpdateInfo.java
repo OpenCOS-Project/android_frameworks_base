@@ -20,7 +20,7 @@ public class OplusSystemUpdateInfo implements Parcelable {
     public OplusSystemUpdateInfo() {
     }
 
-    private OplusSystemUpdateInfo(Parcel in) {
+    protected OplusSystemUpdateInfo(Parcel in) {
         mUpdated = in.readBoolean();
         mUpdateType = in.readInt();
         mUpdateSucc = in.readBoolean();

@@ -20,7 +20,7 @@ public class OplusZoomFloatHandleViewInfo implements Parcelable {
     public OplusZoomFloatHandleViewInfo() {
     }
 
-    private OplusZoomFloatHandleViewInfo(Parcel in) {
+    protected OplusZoomFloatHandleViewInfo(Parcel in) {
         actionFlag = in.readInt();
         cpnName = (java.lang.String) in.readValue(getClass().getClassLoader());
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());

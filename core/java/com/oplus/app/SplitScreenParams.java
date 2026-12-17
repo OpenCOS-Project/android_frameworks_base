@@ -20,7 +20,7 @@ public class SplitScreenParams implements Parcelable {
     public SplitScreenParams() {
     }
 
-    private SplitScreenParams(Parcel in) {
+    protected SplitScreenParams(Parcel in) {
     }
 
     @Override

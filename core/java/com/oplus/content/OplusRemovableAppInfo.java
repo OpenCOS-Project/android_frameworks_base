@@ -20,7 +20,7 @@ public class OplusRemovableAppInfo implements Parcelable {
     public OplusRemovableAppInfo() {
     }
 
-    private OplusRemovableAppInfo(Parcel in) {
+    protected OplusRemovableAppInfo(Parcel in) {
     }
 
     @Override

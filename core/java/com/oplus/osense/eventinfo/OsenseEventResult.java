@@ -21,7 +21,7 @@ public class OsenseEventResult implements Parcelable {
     public OsenseEventResult() {
     }
 
-    private OsenseEventResult(Parcel in) {
+    protected OsenseEventResult(Parcel in) {
     }
 
     @Override

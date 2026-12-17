@@ -20,7 +20,7 @@ public class OplusScreenShotOptions implements Parcelable {
     public OplusScreenShotOptions() {
     }
 
-    private OplusScreenShotOptions(Parcel in) {
+    protected OplusScreenShotOptions(Parcel in) {
         mDisplayId = in.readInt();
         mExcludeLayers = (android.view.SurfaceControl[]) in.readValue(getClass().getClassLoader());
         mExcludeWindows = (android.os.IBinder[]) in.readValue(getClass().getClassLoader());

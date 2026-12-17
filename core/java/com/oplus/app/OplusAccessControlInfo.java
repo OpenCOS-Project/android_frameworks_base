@@ -21,7 +21,7 @@ public class OplusAccessControlInfo implements Parcelable {
     public OplusAccessControlInfo() {
     }
 
-    private OplusAccessControlInfo(Parcel in) {
+    protected OplusAccessControlInfo(Parcel in) {
         isEncrypted = in.readBoolean();
         isHideIcon = in.readBoolean();
         isHideInRecent = in.readBoolean();

@@ -20,7 +20,7 @@ public class OplusGlobalDragAndDropRUSConfig implements Parcelable {
     public OplusGlobalDragAndDropRUSConfig() {
     }
 
-    private OplusGlobalDragAndDropRUSConfig(Parcel in) {
+    protected OplusGlobalDragAndDropRUSConfig(Parcel in) {
     }
 
     @Override

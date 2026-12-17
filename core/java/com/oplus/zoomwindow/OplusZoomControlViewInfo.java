@@ -20,7 +20,7 @@ public class OplusZoomControlViewInfo implements Parcelable {
     public OplusZoomControlViewInfo() {
     }
 
-    private OplusZoomControlViewInfo(Parcel in) {
+    protected OplusZoomControlViewInfo(Parcel in) {
         cvActionFlag = in.readInt();
         cvRectMap = (java.util.Map) in.readValue(getClass().getClassLoader());
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());

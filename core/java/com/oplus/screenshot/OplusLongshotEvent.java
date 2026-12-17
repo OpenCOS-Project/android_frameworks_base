@@ -20,7 +20,7 @@ public class OplusLongshotEvent implements Parcelable {
     public OplusLongshotEvent() {
     }
 
-    private OplusLongshotEvent(Parcel in) {
+    protected OplusLongshotEvent(Parcel in) {
     }
 
     @Override

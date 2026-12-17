@@ -20,7 +20,7 @@ public class OplusWallpaperInfo implements Parcelable {
     public OplusWallpaperInfo() {
     }
 
-    private OplusWallpaperInfo(Parcel in) {
+    protected OplusWallpaperInfo(Parcel in) {
     }
 
     @Override

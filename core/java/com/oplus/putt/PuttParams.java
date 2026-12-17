@@ -20,7 +20,7 @@ public class PuttParams implements Parcelable {
     public PuttParams() {
     }
 
-    private PuttParams(Parcel in) {
+    protected PuttParams(Parcel in) {
         clientPackage = (java.lang.String) in.readValue(getClass().getClassLoader());
         clientService = (java.lang.String) in.readValue(getClass().getClassLoader());
         enterAction = in.readInt();

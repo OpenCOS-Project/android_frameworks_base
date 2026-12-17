@@ -20,7 +20,7 @@ public class OplusMirageDisplayCastInfo implements Parcelable {
     public OplusMirageDisplayCastInfo() {
     }
 
-    private OplusMirageDisplayCastInfo(Parcel in) {
+    protected OplusMirageDisplayCastInfo(Parcel in) {
         castFlag = in.readInt();
         castMode = in.readInt();
         displayId = in.readInt();

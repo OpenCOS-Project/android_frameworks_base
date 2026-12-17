@@ -20,7 +20,7 @@ public class OplusAppExitInfo implements Parcelable {
     public OplusAppExitInfo() {
     }
 
-    private OplusAppExitInfo(Parcel in) {
+    protected OplusAppExitInfo(Parcel in) {
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
         hasResumingActivity = in.readBoolean();
         isResumingFirstStart = in.readBoolean();

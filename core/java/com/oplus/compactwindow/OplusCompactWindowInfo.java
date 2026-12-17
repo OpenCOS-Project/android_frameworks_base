@@ -20,7 +20,7 @@ public class OplusCompactWindowInfo implements Parcelable {
     public OplusCompactWindowInfo() {
     }
 
-    private OplusCompactWindowInfo(Parcel in) {
+    protected OplusCompactWindowInfo(Parcel in) {
         compactPkg = (java.lang.String) in.readValue(getClass().getClassLoader());
         compactWindowPosition = in.readInt();
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());

@@ -20,7 +20,7 @@ public class OplusWindowChangeInfo implements Parcelable {
     public OplusWindowChangeInfo() {
     }
 
-    private OplusWindowChangeInfo(Parcel in) {
+    protected OplusWindowChangeInfo(Parcel in) {
         mActivityList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
         mExtentsion = (android.os.Bundle) in.readValue(getClass().getClassLoader());
         mTaskInfoList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());

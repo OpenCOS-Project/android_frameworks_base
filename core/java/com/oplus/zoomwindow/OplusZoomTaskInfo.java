@@ -20,7 +20,7 @@ public class OplusZoomTaskInfo implements Parcelable {
     public OplusZoomTaskInfo() {
     }
 
-    private OplusZoomTaskInfo(Parcel in) {
+    protected OplusZoomTaskInfo(Parcel in) {
         callPkg = (java.lang.String) in.readValue(getClass().getClassLoader());
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
         landScape = in.readBoolean();

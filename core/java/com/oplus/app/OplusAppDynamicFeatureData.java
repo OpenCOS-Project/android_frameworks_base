@@ -20,7 +20,7 @@ public class OplusAppDynamicFeatureData implements Parcelable {
     public OplusAppDynamicFeatureData() {
     }
 
-    private OplusAppDynamicFeatureData(Parcel in) {
+    protected OplusAppDynamicFeatureData(Parcel in) {
         mActivityName = (java.lang.String) in.readValue(getClass().getClassLoader());
         mComponentNames = (java.util.Map) in.readValue(getClass().getClassLoader());
         mDatabaseNames = (java.util.List) in.readValue(getClass().getClassLoader());

@@ -20,7 +20,7 @@ public class OplusWindowChangeRegisterParam implements Parcelable {
     public OplusWindowChangeRegisterParam() {
     }
 
-    private OplusWindowChangeRegisterParam(Parcel in) {
+    protected OplusWindowChangeRegisterParam(Parcel in) {
         mActivityList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
         mTaskList = (java.util.ArrayList) in.readValue(getClass().getClassLoader());
         mType = in.readInt();

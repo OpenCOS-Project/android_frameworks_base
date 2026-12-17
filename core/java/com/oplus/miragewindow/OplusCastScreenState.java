@@ -20,7 +20,7 @@ public class OplusCastScreenState implements Parcelable {
     public OplusCastScreenState() {
     }
 
-    private OplusCastScreenState(Parcel in) {
+    protected OplusCastScreenState(Parcel in) {
         castName = (java.lang.String) in.readValue(getClass().getClassLoader());
         castState = in.readInt();
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());

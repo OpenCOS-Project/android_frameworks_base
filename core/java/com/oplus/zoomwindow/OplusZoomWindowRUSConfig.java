@@ -20,7 +20,7 @@ public class OplusZoomWindowRUSConfig implements Parcelable {
     public OplusZoomWindowRUSConfig() {
     }
 
-    private OplusZoomWindowRUSConfig(Parcel in) {
+    protected OplusZoomWindowRUSConfig(Parcel in) {
         mCornerRadius = in.readFloat();
         mCpnList = (java.util.List) in.readValue(getClass().getClassLoader());
         mForcedRelaunchCpnList = (java.util.List) in.readValue(getClass().getClassLoader());

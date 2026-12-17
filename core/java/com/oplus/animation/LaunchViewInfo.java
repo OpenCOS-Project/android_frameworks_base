@@ -20,7 +20,7 @@ public class LaunchViewInfo implements Parcelable {
     public LaunchViewInfo() {
     }
 
-    private LaunchViewInfo(Parcel in) {
+    protected LaunchViewInfo(Parcel in) {
         mLaunchPackage = (java.lang.String) in.readValue(getClass().getClassLoader());
         mViewLocation = (android.graphics.Point) in.readValue(getClass().getClassLoader());
         mViewSurface = (android.view.SurfaceControl) in.readValue(getClass().getClassLoader());

@@ -20,7 +20,7 @@ public class OplusZoomWindowInfo implements Parcelable {
     public OplusZoomWindowInfo() {
     }
 
-    private OplusZoomWindowInfo(Parcel in) {
+    protected OplusZoomWindowInfo(Parcel in) {
         cpnName = (java.lang.String) in.readValue(getClass().getClassLoader());
         cvActionFlag = in.readInt();
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());

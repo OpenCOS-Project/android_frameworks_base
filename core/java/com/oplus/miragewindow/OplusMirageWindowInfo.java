@@ -20,7 +20,7 @@ public class OplusMirageWindowInfo implements Parcelable {
     public OplusMirageWindowInfo() {
     }
 
-    private OplusMirageWindowInfo(Parcel in) {
+    protected OplusMirageWindowInfo(Parcel in) {
         castFlag = in.readInt();
         castMode = in.readInt();
         cpnName = (android.content.ComponentName) in.readValue(getClass().getClassLoader());

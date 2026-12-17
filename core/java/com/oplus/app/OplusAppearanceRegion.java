@@ -20,7 +20,7 @@ public class OplusAppearanceRegion implements Parcelable {
     public OplusAppearanceRegion() {
     }
 
-    private OplusAppearanceRegion(Parcel in) {
+    protected OplusAppearanceRegion(Parcel in) {
     }
 
     @Override

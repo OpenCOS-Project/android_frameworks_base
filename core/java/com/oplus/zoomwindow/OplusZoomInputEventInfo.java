@@ -20,7 +20,7 @@ public class OplusZoomInputEventInfo implements Parcelable {
     public OplusZoomInputEventInfo() {
     }
 
-    private OplusZoomInputEventInfo(Parcel in) {
+    protected OplusZoomInputEventInfo(Parcel in) {
         boundCallback = (android.os.IBinder) in.readValue(getClass().getClassLoader());
         callPkg = (java.lang.String) in.readValue(getClass().getClassLoader());
         evActionFlag = in.readInt();

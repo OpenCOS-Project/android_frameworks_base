@@ -20,7 +20,7 @@ public class OplusPuttEnterInfo implements Parcelable {
     public OplusPuttEnterInfo() {
     }
 
-    private OplusPuttEnterInfo(Parcel in) {
+    protected OplusPuttEnterInfo(Parcel in) {
         cpnName = (java.lang.String) in.readValue(getClass().getClassLoader());
         extension = (android.os.Bundle) in.readValue(getClass().getClassLoader());
         intent = (android.content.Intent) in.readValue(getClass().getClassLoader());

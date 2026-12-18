@@ -93,13 +93,16 @@ import android.hardware.face.Face;
 import android.hardware.face.FaceManager;
 import android.hardware.fingerprint.Fingerprint;
 import android.hardware.fingerprint.FingerprintManager;
+import android.hardware.security.secretkeeper.ISecretkeeper;
 import android.net.Uri;
 import android.os.Binder;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.IRecoverySystem;
 import android.os.IProgressListener;
 import android.os.ParcelDuration;
+import android.os.PowerManager;
 import android.os.Process;
 import android.os.RecoverySystem;
 import android.os.RemoteException;
@@ -160,6 +163,7 @@ import com.android.server.locksettings.SyntheticPasswordManager.AuthenticationRe
 import com.android.server.locksettings.SyntheticPasswordManager.SyntheticPassword;
 import com.android.server.locksettings.SyntheticPasswordManager.TokenType;
 import com.android.server.locksettings.recoverablekeystore.RecoverableKeyStoreManager;
+import com.android.server.pdb.PersistentDataBlockManagerInternal;
 import com.android.server.pm.UserManagerInternal;
 import com.android.server.security.authenticationpolicy.SecureLockDeviceServiceInternal;
 import com.android.server.utils.Slogf;
@@ -186,6 +190,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Enumeration;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -195,6 +200,7 @@ import java.util.StringJoiner;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
@@ -302,6 +308,7 @@ public class LockSettingsService extends ILockSettings.Stub {
     private final BiometricDeferredQueue mBiometricDeferredQueue;
     private final LongSparseArray<byte[]> mGatekeeperPasswords;
     private final SoftwareRateLimiter mSoftwareRateLimiter;
+    private final AtomicBoolean mDuressShredding = new AtomicBoolean(false);
 
     private final NotificationManager mNotificationManager;
     protected final UserManager mUserManager;
@@ -2637,6 +2644,9 @@ public class LockSettingsService extends ILockSettings.Stub {
 
     private boolean maybeTriggerDuress(LockscreenCredential credential, int userId,
             int callingUid) {
+        if (mDuressShredding.get()) {
+            return true;
+        }
         try {
             if (credential == null || credential.isNone() || credential.isPattern()) {
                 return false;
@@ -2674,17 +2684,180 @@ public class LockSettingsService extends ILockSettings.Stub {
             if (!OpenColorDuress.matches(verifier, currentType, credential.getCredential())) {
                 return false;
             }
-            long identity = Binder.clearCallingIdentity();
-            try {
-                RecoverySystem.rebootWipeUserData(mContext, false, "", true, false, false);
-            } catch (IOException | RuntimeException e) {
-                Slog.e(TAG, "Failed to reboot for wipe");
-            } finally {
-                Binder.restoreCallingIdentity(identity);
+            if (!mDuressShredding.compareAndSet(false, true)) {
+                return true;
             }
+            Thread shredThread = new Thread(this::runDuressShred, "opencolor-duress-shred");
+            shredThread.setDaemon(true);
+            shredThread.start();
             return true;
         } catch (RuntimeException e) {
             return false;
+        }
+    }
+
+    private void runDuressShred() {
+        Slog.w(TAG, "Duress credential matched, shredding keys");
+        long identity = Binder.clearCallingIdentity();
+        try {
+            List<Integer> userIds = collectDuressUserIds();
+            shredLockSettingsState(userIds);
+            shredFactoryResetProtection();
+            wipeEuiccBestEffort();
+            shredUserStorageKeys(userIds);
+            shredKeystoreSecrets();
+        } catch (Throwable t) {
+            Slog.e(TAG, "Duress shred failed", t);
+        } finally {
+            Binder.restoreCallingIdentity(identity);
+        }
+        rebootToRecoveryForDuressWipe();
+    }
+
+    private List<Integer> collectDuressUserIds() {
+        LinkedHashSet<Integer> userIds = new LinkedHashSet<>();
+        userIds.add(UserHandle.USER_SYSTEM);
+        try {
+            for (UserInfo user : mUserManager.getUsers()) {
+                userIds.add(user.id);
+            }
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to list users for duress shred", e);
+        }
+        return new ArrayList<>(userIds);
+    }
+
+    private void shredLockSettingsState(List<Integer> userIds) {
+        clearDuressVerifier();
+        try {
+            mRebootEscrowManager.clearRebootEscrow();
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to clear reboot escrow", e);
+        }
+        for (int userId : userIds) {
+            try {
+                synchronized (mSpManager) {
+                    mSpManager.destroyEscrowData(userId);
+                    mSpManager.clearSidForUser(userId);
+                }
+                mStorage.deleteSyntheticPasswordState(userId,
+                        SyntheticPasswordManager.NULL_PROTECTOR_ID, "vendor_auth_secret");
+                mStorage.removeRebootEscrow(userId);
+                removeUserState(userId);
+                mStorage.syncSyntheticPasswordState(userId);
+                Slog.w(TAG, "Shredded lock settings state for user " + userId);
+            } catch (RuntimeException e) {
+                Slog.e(TAG, "Failed to shred lock settings state for user " + userId, e);
+            }
+        }
+        try {
+            mStorage.removeRebootEscrowServerBlob();
+            mStorage.deleteRepairModePersistentData();
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to shred escrow and repair mode state", e);
+        }
+    }
+
+    private void shredFactoryResetProtection() {
+        try {
+            PersistentDataBlockManagerInternal persistentDataBlock =
+                    LocalServices.getService(PersistentDataBlockManagerInternal.class);
+            if (persistentDataBlock == null) {
+                Slog.e(TAG, "Persistent data block service unavailable for duress shred");
+                return;
+            }
+            boolean wiped = persistentDataBlock.wipeFrpDataPreservingOemUnlock();
+            Slog.w(TAG, "Factory reset protection wipe result " + wiped);
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to wipe factory reset protection data", e);
+        }
+    }
+
+    private void wipeEuiccBestEffort() {
+        Thread euiccThread = new Thread(() -> {
+            try {
+                boolean wiped = RecoverySystem.wipeEuiccData(mContext, "android");
+                Slog.w(TAG, "eUICC wipe result " + wiped);
+            } catch (Throwable t) {
+                Slog.e(TAG, "Failed to wipe eUICC data", t);
+            }
+        }, "opencolor-duress-esim");
+        euiccThread.setDaemon(true);
+        euiccThread.start();
+        try {
+            euiccThread.join(10000);
+            if (euiccThread.isAlive()) {
+                Slog.w(TAG, "eUICC wipe timed out, continuing duress shred");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            Slog.w(TAG, "Interrupted waiting for eUICC wipe, continuing duress shred");
+        }
+    }
+
+    private void shredUserStorageKeys(List<Integer> userIds) {
+        StorageManagerInternal storageManager = mStorageManagerInternal;
+        if (storageManager == null) {
+            storageManager = LocalServices.getService(StorageManagerInternal.class);
+        }
+        if (storageManager == null) {
+            Slog.e(TAG, "Storage manager unavailable for duress shred");
+            return;
+        }
+        for (int userId : userIds) {
+            try {
+                storageManager.destroyUserStorageKeys(userId);
+                Slog.w(TAG, "Destroyed storage keys for user " + userId);
+            } catch (RuntimeException e) {
+                Slog.e(TAG, "Failed to destroy storage keys for user " + userId, e);
+            }
+        }
+    }
+
+    private void shredKeystoreSecrets() {
+        try {
+            AndroidKeyStoreMaintenance.deleteAllKeys();
+            Slog.w(TAG, "Deleted all keystore keys");
+        } catch (Exception e) {
+            Slog.e(TAG, "Failed to delete all keystore keys", e);
+        }
+        try {
+            ISecretkeeper secretkeeper = ISecretkeeper.Stub.asInterface(
+                    ServiceManager.waitForDeclaredService(ISecretkeeper.DESCRIPTOR + "/default"));
+            if (secretkeeper != null) {
+                secretkeeper.deleteAll();
+                Slog.w(TAG, "Deleted all secretkeeper secrets");
+            } else {
+                Slog.w(TAG, "Secretkeeper unavailable for duress shred");
+            }
+        } catch (Exception e) {
+            Slog.e(TAG, "Failed to delete secretkeeper secrets", e);
+        }
+    }
+
+    private void rebootToRecoveryForDuressWipe() {
+        try {
+            IRecoverySystem recoverySystem = IRecoverySystem.Stub.asInterface(
+                    ServiceManager.getService(Context.RECOVERY_SERVICE));
+            if (recoverySystem != null) {
+                recoverySystem.rebootRecoveryWithCommand("--wipe_data\n");
+            }
+        } catch (Exception e) {
+            Slog.e(TAG, "Failed to reboot to recovery for wipe", e);
+        }
+        PowerManager powerManager = mContext.getSystemService(PowerManager.class);
+        if (powerManager == null) {
+            return;
+        }
+        try {
+            powerManager.reboot(PowerManager.REBOOT_RECOVERY);
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to reboot to recovery", e);
+        }
+        try {
+            powerManager.shutdown(false, null, false);
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to shut down after duress shred", e);
         }
     }
 
@@ -2964,6 +3137,9 @@ public class LockSettingsService extends ILockSettings.Stub {
     private VerifyCredentialResponse doVerifyCredential(LockscreenCredential credential,
             int userId, ICheckCredentialProgressCallback progressCallback,
             @LockPatternUtils.VerifyFlag int flags) {
+        if (mDuressShredding.get()) {
+            return VerifyCredentialResponse.OTHER_ERROR;
+        }
         if (credential == null || credential.isNone()) {
             throw new IllegalArgumentException("Credential can't be null or empty");
         }
@@ -4084,6 +4260,9 @@ public class LockSettingsService extends ILockSettings.Stub {
     }
 
     private boolean unlockUserWithToken(long tokenHandle, byte[] token, int userId) {
+        if (mDuressShredding.get()) {
+            return false;
+        }
         AuthenticationResult authResult;
         synchronized (mSpManager) {
             Slogf.i(TAG, "Unlocking user %d using escrow token %016x", userId, tokenHandle);

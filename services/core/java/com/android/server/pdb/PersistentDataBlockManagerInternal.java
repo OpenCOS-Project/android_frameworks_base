@@ -55,4 +55,8 @@ public interface PersistentDataBlockManagerInternal {
      * successful, false if not.
      */
     boolean deactivateFactoryResetProtectionWithoutSecret();
+
+    default boolean wipeFrpDataPreservingOemUnlock() {
+        return false;
+    }
 }

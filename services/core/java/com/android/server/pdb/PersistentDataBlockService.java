@@ -1365,6 +1365,50 @@ public class PersistentDataBlockService extends SystemService {
         }
 
         @Override
+        public boolean wipeFrpDataPreservingOemUnlock() {
+            synchronized (mLock) {
+                boolean oemUnlockEnabled = doGetOemUnlockEnabled();
+                mFrpActive = false;
+                mIsWritable = true;
+                formatPartitionLocked();
+                try (FileChannel channel = getBlockOutputChannelIgnoringFrp()) {
+                    channel.position(getOemUnlockDataOffset());
+                    ByteBuffer data = ByteBuffer.allocate(1);
+                    data.put(oemUnlockEnabled ? (byte) 1 : (byte) 0);
+                    data.flip();
+                    channel.write(data);
+                    channel.force(true);
+                } catch (IOException e) {
+                    Slog.e(TAG, "unable to restore OEM unlock state", e);
+                    return false;
+                }
+                if (!computeAndWriteDigestLocked()) {
+                    return false;
+                }
+                try {
+                    Files.deleteIfExists(Paths.get(mFrpSecretFile));
+                    Files.deleteIfExists(Paths.get(mFrpSecretTmpFile));
+                } catch (IOException e) {
+                    Slog.w(TAG, "unable to delete FRP secret files", e);
+                }
+                setOldSettingForBackworkCompatibility(false);
+                try {
+                    byte[] secret = readDataBlock(getFrpSecretDataOffset(), FRP_SECRET_SIZE);
+                    for (byte value : secret) {
+                        if (value != 0) {
+                            return false;
+                        }
+                    }
+                    return getFrpCredentialHandle() == null
+                            && doGetOemUnlockEnabled() == oemUnlockEnabled;
+                } catch (RuntimeException e) {
+                    Slog.e(TAG, "unable to verify persistent data block wipe", e);
+                    return false;
+                }
+            }
+        }
+
+        @Override
         public void forceOemUnlockEnabled(boolean enabled) {
             synchronized (mLock) {
                 doSetOemUnlockEnabledLocked(enabled);

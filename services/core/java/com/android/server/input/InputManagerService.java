@@ -4029,6 +4029,8 @@ public class InputManagerService extends IInputManager.Stub
 
         @Override
         public void onStart() {
+            com.android.server.OplusLauncherServices.attachExtension(mService,
+                    com.android.server.OplusLauncherServices.createInputExtension(getContext()));
             publishBinderService(Context.INPUT_SERVICE, mService,
                     /* allowIsolated= */ false, DUMP_FLAG_PRIORITY_CRITICAL);
         }

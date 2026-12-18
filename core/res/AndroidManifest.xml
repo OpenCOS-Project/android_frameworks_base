@@ -8304,6 +8304,7 @@
     <permission android:name="android.permission.ACCESS_KEYGUARD_SECURE_STORAGE"
         android:protectionLevel="signature|setup" />
 
+    <!-- @hide -->
     <permission android:name="android.permission.MANAGE_OPENCOLOR_DURESS"
         android:protectionLevel="signature|privileged" />
 

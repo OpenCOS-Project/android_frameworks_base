@@ -116,4 +116,8 @@ interface ILockSettings {
     void sanitizePassword();
     String getPassword();
     boolean writeRepairModeCredential(int userId);
+    int hasDuressCredential(in LockscreenCredential realCredential, int userId);
+    int setDuressCredential(in LockscreenCredential duressCredential,
+            in LockscreenCredential realCredential, int userId);
+    int clearDuressCredential(in LockscreenCredential realCredential, int userId);
 }

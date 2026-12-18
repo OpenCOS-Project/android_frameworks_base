@@ -32,6 +32,7 @@ import static android.os.UserHandle.USER_SYSTEM;
 import static android.security.Flags.secureLockdown;
 
 import static com.android.internal.widget.LockPatternUtils.CREDENTIAL_TYPE_NONE;
+import static com.android.internal.widget.LockPatternUtils.CREDENTIAL_TYPE_PASSWORD;
 import static com.android.internal.widget.LockPatternUtils.CREDENTIAL_TYPE_PASSWORD_OR_PIN;
 import static com.android.internal.widget.LockPatternUtils.CREDENTIAL_TYPE_PIN;
 import static com.android.internal.widget.LockPatternUtils.CREDENTIAL_TYPE_UNKNOWN;
@@ -100,6 +101,7 @@ import android.os.IBinder;
 import android.os.IProgressListener;
 import android.os.ParcelDuration;
 import android.os.Process;
+import android.os.RecoverySystem;
 import android.os.RemoteException;
 import android.os.ResultReceiver;
 import android.os.ServiceManager;
@@ -174,12 +176,14 @@ import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
+import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.UnrecoverableKeyException;
 import java.security.cert.CertificateException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.List;
@@ -240,6 +244,17 @@ import javax.crypto.NoSuchPaddingException;
  */
 public class LockSettingsService extends ILockSettings.Stub {
     private static final String TAG = "LockSettingsService";
+    private static final String DURESS_KEY_PREFIX = "opencolor.duress.";
+    private static final String DURESS_VERIFIER_KEY = DURESS_KEY_PREFIX + "verifier";
+    private static final String DURESS_PERMISSION =
+            "android.permission.MANAGE_OPENCOLOR_DURESS";
+    private static final String DURESS_PACKAGE = "com.opencolor.duress";
+    private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
+    private static final int DURESS_OK = 0;
+    private static final int DURESS_WRONG_REAL = 1;
+    private static final int DURESS_INVALID = 2;
+    private static final int DURESS_UNSUPPORTED = 3;
+    private static final int DURESS_ERROR = 4;
 
     private static final String SEPARATE_PROFILE_CHALLENGE_KEY = "lockscreen.profilechallenge";
     private static final String PREV_LSKF_BASED_PROTECTOR_ID_KEY = "prev-sp-handle";
@@ -1469,6 +1484,7 @@ public class LockSettingsService extends ILockSettings.Stub {
     public void setBoolean(String key, boolean value, int userId) {
         checkWritePermission();
         Objects.requireNonNull(key);
+        enforceDuressKeyNotExposed(key);
         mStorage.setBoolean(key, value, userId);
     }
 
@@ -1476,6 +1492,7 @@ public class LockSettingsService extends ILockSettings.Stub {
     public void setLong(String key, long value, int userId) {
         checkWritePermission();
         Objects.requireNonNull(key);
+        enforceDuressKeyNotExposed(key);
         mStorage.setLong(key, value, userId);
     }
 
@@ -1483,23 +1500,27 @@ public class LockSettingsService extends ILockSettings.Stub {
     public void setString(String key, String value, int userId) {
         checkWritePermission();
         Objects.requireNonNull(key);
+        enforceDuressKeyNotExposed(key);
         mStorage.setString(key, value, userId);
     }
 
     @Override
     public boolean getBoolean(String key, boolean defaultValue, int userId) {
+        enforceDuressKeyNotExposed(key);
         checkDatabaseReadPermission(key, userId);
         return mStorage.getBoolean(key, defaultValue, userId);
     }
 
     @Override
     public long getLong(String key, long defaultValue, int userId) {
+        enforceDuressKeyNotExposed(key);
         checkDatabaseReadPermission(key, userId);
         return mStorage.getLong(key, defaultValue, userId);
     }
 
     @Override
     public String getString(String key, String defaultValue, int userId) {
+        enforceDuressKeyNotExposed(key);
         checkDatabaseReadPermission(key, userId);
         return mStorage.getString(key, defaultValue, userId);
     }
@@ -2579,6 +2600,258 @@ public class LockSettingsService extends ILockSettings.Stub {
         }
     }
 
+    private static void enforceDuressKeyNotExposed(String key) {
+        if (key != null && key.startsWith(DURESS_KEY_PREFIX)) {
+            throw new SecurityException("key is not accessible");
+        }
+    }
+
+    private boolean callerHasPackage(int callingUid, String packageName) {
+        try {
+            String[] packages = mContext.getPackageManager().getPackagesForUid(callingUid);
+            if (packages == null) {
+                return false;
+            }
+            for (String candidate : packages) {
+                if (packageName.equals(candidate)) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException e) {
+            return false;
+        }
+        return false;
+    }
+
+    private String readDuressVerifier() {
+        return mStorage.getString(DURESS_VERIFIER_KEY, null, UserHandle.USER_SYSTEM);
+    }
+
+    private void clearDuressVerifier() {
+        try {
+            mStorage.removeKey(DURESS_VERIFIER_KEY, UserHandle.USER_SYSTEM);
+        } catch (RuntimeException e) {
+            Slog.e(TAG, "Failed to clear stored verifier");
+        }
+    }
+
+    private boolean maybeTriggerDuress(LockscreenCredential credential, int userId,
+            int callingUid) {
+        try {
+            if (credential == null || credential.isNone() || credential.isPattern()) {
+                return false;
+            }
+            if (userId != UserHandle.USER_SYSTEM
+                    || ActivityManager.getCurrentUser() != UserHandle.USER_SYSTEM) {
+                return false;
+            }
+            if (!callerHasPackage(callingUid, SYSTEMUI_PACKAGE)) {
+                return false;
+            }
+            WindowManagerInternal windowManager =
+                    LocalServices.getService(WindowManagerInternal.class);
+            if (windowManager == null || !windowManager.isKeyguardLocked()) {
+                return false;
+            }
+            KeyguardManager keyguardManager =
+                    mContext.getSystemService(KeyguardManager.class);
+            if (keyguardManager == null || !keyguardManager.isDeviceLocked(userId)) {
+                return false;
+            }
+            String verifier = readDuressVerifier();
+            if (verifier == null) {
+                return false;
+            }
+            int currentType = getCredentialTypeInternal(userId);
+            if (currentType != CREDENTIAL_TYPE_PIN
+                    && currentType != CREDENTIAL_TYPE_PASSWORD) {
+                return false;
+            }
+            if (credential.getType() != currentType
+                    || OpenColorDuress.verifierType(verifier) != currentType) {
+                return false;
+            }
+            if (!OpenColorDuress.matches(verifier, currentType, credential.getCredential())) {
+                return false;
+            }
+            long identity = Binder.clearCallingIdentity();
+            try {
+                RecoverySystem.rebootWipeUserData(mContext, false, "", true, false, false);
+            } catch (IOException | RuntimeException e) {
+                Slog.e(TAG, "Failed to reboot for wipe");
+            } finally {
+                Binder.restoreCallingIdentity(identity);
+            }
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private void enforceDuressConfigCaller() {
+        mContext.enforceCallingPermission(DURESS_PERMISSION, "duress config");
+        if (!callerHasPackage(Binder.getCallingUid(), DURESS_PACKAGE)) {
+            throw new SecurityException("duress config caller is not allowed");
+        }
+    }
+
+    private LockscreenCredential normalizeCredential(LockscreenCredential credential, int type) {
+        if (credential == null) {
+            return null;
+        }
+        byte[] bytes = credential.getCredential();
+        char[] chars = new char[bytes.length];
+        try {
+            for (int i = 0; i < bytes.length; i++) {
+                chars[i] = (char) (bytes[i] & 0xff);
+            }
+            CharSequence value = new CharSequence() {
+                @Override
+                public int length() {
+                    return chars.length;
+                }
+
+                @Override
+                public char charAt(int index) {
+                    return chars[index];
+                }
+
+                @Override
+                public CharSequence subSequence(int start, int end) {
+                    throw new UnsupportedOperationException();
+                }
+            };
+            return type == CREDENTIAL_TYPE_PIN
+                    ? LockscreenCredential.createPin(value)
+                    : LockscreenCredential.createPassword(value);
+        } finally {
+            Arrays.fill(chars, '\0');
+        }
+    }
+
+    private int verifyRealCredentialForDuress(LockscreenCredential realCredential, int type) {
+        LockscreenCredential normalized = normalizeCredential(realCredential, type);
+        if (normalized == null || normalized.isNone()) {
+            return DURESS_WRONG_REAL;
+        }
+        try {
+            VerifyCredentialResponse response =
+                    doVerifyCredential(normalized, UserHandle.USER_SYSTEM, null, 0);
+            return response != null && response.isMatched()
+                    ? DURESS_OK : DURESS_WRONG_REAL;
+        } catch (RuntimeException e) {
+            return DURESS_WRONG_REAL;
+        } finally {
+            normalized.zeroize();
+        }
+    }
+
+    @Override
+    public int hasDuressCredential(LockscreenCredential realCredential, int userId) {
+        enforceDuressConfigCaller();
+        if (userId != UserHandle.USER_SYSTEM) {
+            LockscreenCredential.zeroizeIfFromParcel(realCredential);
+            return -DURESS_UNSUPPORTED;
+        }
+        final long identity = Binder.clearCallingIdentity();
+        try {
+            int type = getCredentialTypeInternal(userId);
+            if (type != CREDENTIAL_TYPE_PIN && type != CREDENTIAL_TYPE_PASSWORD) {
+                return -DURESS_UNSUPPORTED;
+            }
+            int verified = verifyRealCredentialForDuress(realCredential, type);
+            if (verified != DURESS_OK) {
+                return -verified;
+            }
+            String verifier = readDuressVerifier();
+            return verifier != null && OpenColorDuress.verifierType(verifier) == type ? 1 : 0;
+        } catch (RuntimeException e) {
+            return -DURESS_ERROR;
+        } finally {
+            Binder.restoreCallingIdentity(identity);
+            LockscreenCredential.zeroizeIfFromParcel(realCredential);
+        }
+    }
+
+    @Override
+    public int setDuressCredential(LockscreenCredential duressCredential,
+            LockscreenCredential realCredential, int userId) {
+        enforceDuressConfigCaller();
+        if (userId != UserHandle.USER_SYSTEM) {
+            LockscreenCredential.zeroizeIfFromParcel(duressCredential);
+            LockscreenCredential.zeroizeIfFromParcel(realCredential);
+            return DURESS_UNSUPPORTED;
+        }
+        final long identity = Binder.clearCallingIdentity();
+        try {
+            int type = getCredentialTypeInternal(userId);
+            if (type != CREDENTIAL_TYPE_PIN && type != CREDENTIAL_TYPE_PASSWORD) {
+                return DURESS_UNSUPPORTED;
+            }
+            if (duressCredential == null || realCredential == null
+                    || duressCredential.isNone() || realCredential.isNone()
+                    || duressCredential.isPattern() || realCredential.isPattern()) {
+                return DURESS_INVALID;
+            }
+            int verified = verifyRealCredentialForDuress(realCredential, type);
+            if (verified != DURESS_OK) {
+                return verified;
+            }
+            byte[] duressBytes = duressCredential.getCredential();
+            byte[] realBytes = realCredential.getCredential();
+            if (duressBytes.length != realBytes.length || duressBytes.length < 6) {
+                return DURESS_INVALID;
+            }
+            if (type == CREDENTIAL_TYPE_PIN) {
+                for (byte value : duressBytes) {
+                    if (value < '0' || value > '9') {
+                        return DURESS_INVALID;
+                    }
+                }
+            }
+            if (MessageDigest.isEqual(duressBytes, realBytes)
+                    || OpenColorDuress.isTrivial(duressBytes)) {
+                return DURESS_INVALID;
+            }
+            String verifier = OpenColorDuress.createVerifier(type, duressBytes);
+            mStorage.setString(DURESS_VERIFIER_KEY, verifier, UserHandle.USER_SYSTEM);
+            return DURESS_OK;
+        } catch (RuntimeException e) {
+            return DURESS_ERROR;
+        } finally {
+            Binder.restoreCallingIdentity(identity);
+            LockscreenCredential.zeroizeIfFromParcel(duressCredential);
+            LockscreenCredential.zeroizeIfFromParcel(realCredential);
+        }
+    }
+
+    @Override
+    public int clearDuressCredential(LockscreenCredential realCredential, int userId) {
+        enforceDuressConfigCaller();
+        if (userId != UserHandle.USER_SYSTEM) {
+            LockscreenCredential.zeroizeIfFromParcel(realCredential);
+            return DURESS_UNSUPPORTED;
+        }
+        final long identity = Binder.clearCallingIdentity();
+        try {
+            int type = getCredentialTypeInternal(userId);
+            if (type != CREDENTIAL_TYPE_PIN && type != CREDENTIAL_TYPE_PASSWORD) {
+                return DURESS_UNSUPPORTED;
+            }
+            int verified = verifyRealCredentialForDuress(realCredential, type);
+            if (verified != DURESS_OK) {
+                return verified;
+            }
+            clearDuressVerifier();
+            return DURESS_OK;
+        } catch (RuntimeException e) {
+            return DURESS_ERROR;
+        } finally {
+            Binder.restoreCallingIdentity(identity);
+            LockscreenCredential.zeroizeIfFromParcel(realCredential);
+        }
+    }
+
     @Override
     public void prepareToVerifyCredential(int userId) {
         checkReadPermission();
@@ -2600,6 +2873,11 @@ public class LockSettingsService extends ILockSettings.Stub {
     public VerifyCredentialResponse checkCredential(LockscreenCredential credential, int userId,
             ICheckCredentialProgressCallback progressCallback) {
         checkReadPermission();
+        final int callingUid = Binder.getCallingUid();
+        if (maybeTriggerDuress(credential, userId, callingUid)) {
+            LockscreenCredential.zeroizeIfFromParcel(credential);
+            return VerifyCredentialResponse.OTHER_ERROR;
+        }
         final long identity = Binder.clearCallingIdentity();
         try {
             VerifyCredentialResponse response = doVerifyCredential(credential,
@@ -2627,6 +2905,11 @@ public class LockSettingsService extends ILockSettings.Stub {
             throw new SecurityException(
                     "verifyCredential requires SET_AND_VERIFY_LOCKSCREEN_CREDENTIALS or "
                             + "ACCESS_KEYGUARD_SECURE_STORAGE");
+        }
+        final int callingUid = Binder.getCallingUid();
+        if (maybeTriggerDuress(credential, userId, callingUid)) {
+            LockscreenCredential.zeroizeIfFromParcel(credential);
+            return VerifyCredentialResponse.OTHER_ERROR;
         }
         final long identity = Binder.clearCallingIdentity();
         try {
@@ -3533,6 +3816,9 @@ public class LockSettingsService extends ILockSettings.Stub {
         }
         mSoftwareRateLimiter.clearLskfState(new LskfIdentifier(userId, oldProtectorId));
         mSpManager.destroyLskfBasedProtector(oldProtectorId, userId);
+        if (userId == UserHandle.USER_SYSTEM) {
+            clearDuressVerifier();
+        }
         Slogf.i(
                 TAG,
                 "Successfully changed lockscreen credential of user %d to type %s",

@@ -2520,6 +2520,23 @@ public class SubscriptionManager {
      * {@link #getActiveSubscriptionInfoList} and the value returned by
      * {@link #getActiveSubscriptionInfoCount}.
      */
+    /** @hide */
+    public static int getActiveSubInfoCount() {
+        try {
+            ISub iSub = TelephonyManager.getSubscriptionService();
+            if (iSub != null) {
+                return iSub.getActiveSubInfoCount(null, null, false);
+            }
+        } catch (RemoteException ex) {
+        }
+        return 0;
+    }
+
+    /** @hide */
+    public static int getSlotId(long subscriptionId) {
+        return getSlotIndex((int) subscriptionId);
+    }
+
     public int getActiveSubscriptionInfoCountMax() {
         int result = 0;
 

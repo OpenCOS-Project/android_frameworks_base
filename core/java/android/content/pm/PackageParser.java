@@ -1106,6 +1106,12 @@ public class PackageParser {
         return parsePackage(packageFile, flags, false /* useCaches */);
     }
 
+    /** @hide */
+    public Package parsePackage(File packageFile, String destCodePath,
+            android.util.DisplayMetrics metrics, int flags) throws PackageParserException {
+        return parsePackage(packageFile, flags, false);
+    }
+
     /**
      * Parse all APKs contained in the given directory, treating them as a
      * single package. This also performs checking, such as requiring

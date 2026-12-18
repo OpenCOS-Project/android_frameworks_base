@@ -7,7 +7,10 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.provider.BaseColumns;
 import android.provider.Settings;
+import android.util.Log;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -143,7 +146,7 @@ public class AppSettings implements BaseColumns {
             return null;
         }
 
-        public int putStringForUser(ContentResolver resolver, String name, String value,
+        public boolean putStringForUser(ContentResolver resolver, String name, String value,
                 String tag, boolean makeDefault, int userId) {
             String table = mUri.getLastPathSegment();
             boolean ok;
@@ -163,7 +166,33 @@ public class AppSettings implements BaseColumns {
             } else {
                 ok = false;
             }
-            return ok ? 1 : 0;
+            return ok;
+        }
+
+        public static void a(List<ContentValues> values, String name, String value) {
+            ContentValues contentValues = new ContentValues();
+            contentValues.put(NAME, name);
+            contentValues.put(VALUE, value);
+            values.add(contentValues);
+        }
+
+        public static boolean b(NameValueCache cache, ContentResolver resolver,
+                Map<String, String> values, String tag, boolean makeDefault, int userId) {
+            return cache.putStringsForUser(resolver, values, tag, makeDefault, userId);
+        }
+
+        public boolean putStringsForUser(ContentResolver resolver, Map<String, String> values,
+                String tag, boolean makeDefault, int userId) {
+            if (values == null || values.isEmpty()) {
+                Log.w(TAG, "map is null or empty");
+                return false;
+            }
+            boolean ok = true;
+            for (Map.Entry<String, String> entry : values.entrySet()) {
+                ok &= putStringForUser(resolver, entry.getKey(), entry.getValue(), tag,
+                        makeDefault, userId);
+            }
+            return ok;
         }
     }
 
@@ -239,6 +268,28 @@ public class AppSettings implements BaseColumns {
 
         static boolean putFloat(Table table, ContentResolver resolver, String name, float value) {
             return table.putString(resolver, name, Float.toString(value));
+        }
+
+        static boolean putStringMap(NameValueCache cache, ContentResolver resolver,
+                Map<String, String> values) {
+            if (values == null || values.isEmpty()) {
+                Log.w(TAG, "map is null or empty");
+                return false;
+            }
+            return cache.putStringsForUser(resolver, values, null, false, -100);
+        }
+
+        static <T> boolean putMap(NameValueCache cache, ContentResolver resolver,
+                Map<String, T> values) {
+            if (values == null || values.isEmpty()) {
+                Log.w(TAG, "map is null or empty");
+                return false;
+            }
+            Map<String, String> converted = new HashMap<>();
+            for (Map.Entry<String, T> entry : values.entrySet()) {
+                converted.put(entry.getKey(), String.valueOf(entry.getValue()));
+            }
+            return putStringMap(cache, resolver, converted);
         }
     }
 
@@ -318,6 +369,38 @@ public class AppSettings implements BaseColumns {
 
         public static boolean putFloat(ContentResolver resolver, String name, float value) {
             return putFloat(TABLE, resolver, name, value);
+        }
+
+        public static String a(Map.Entry<String, Long> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static String b(Map.Entry<String, Float> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static String c(Map.Entry<String, Integer> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static boolean putStringMap(ContentResolver resolver,
+                Map<String, String> values) {
+            return putStringMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putIntMap(ContentResolver resolver,
+                Map<String, Integer> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putLongMap(ContentResolver resolver,
+                Map<String, Long> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putFloatMap(ContentResolver resolver,
+                Map<String, Float> values) {
+            return putMap(sNameValueCache, resolver, values);
         }
 
         public static void getConfiguration(ContentResolver resolver, Configuration outConfig) {
@@ -407,6 +490,38 @@ public class AppSettings implements BaseColumns {
             return putFloat(TABLE, resolver, name, value);
         }
 
+        public static String a(Map.Entry<String, Long> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static String b(Map.Entry<String, Float> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static String c(Map.Entry<String, Integer> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static boolean putStringMap(ContentResolver resolver,
+                Map<String, String> values) {
+            return putStringMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putIntMap(ContentResolver resolver,
+                Map<String, Integer> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putLongMap(ContentResolver resolver,
+                Map<String, Long> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putFloatMap(ContentResolver resolver,
+                Map<String, Float> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
         public static void getConfiguration(ContentResolver resolver, Configuration outConfig) {
             Settings.System.getConfiguration(resolver, outConfig);
         }
@@ -492,6 +607,38 @@ public class AppSettings implements BaseColumns {
 
         public static boolean putFloat(ContentResolver resolver, String name, float value) {
             return putFloat(TABLE, resolver, name, value);
+        }
+
+        public static String a(Map.Entry<String, Float> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static String b(Map.Entry<String, Integer> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static String c(Map.Entry<String, Long> entry) {
+            return String.valueOf(entry.getValue());
+        }
+
+        public static boolean putStringMap(ContentResolver resolver,
+                Map<String, String> values) {
+            return putStringMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putIntMap(ContentResolver resolver,
+                Map<String, Integer> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putLongMap(ContentResolver resolver,
+                Map<String, Long> values) {
+            return putMap(sNameValueCache, resolver, values);
+        }
+
+        public static boolean putFloatMap(ContentResolver resolver,
+                Map<String, Float> values) {
+            return putMap(sNameValueCache, resolver, values);
         }
 
         public static void getConfiguration(ContentResolver resolver, Configuration outConfig) {

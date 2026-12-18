@@ -6093,6 +6093,9 @@ public final class DisplayManagerService extends SystemService {
         @Override // Binder call
         public void setTemporaryBrightness(int displayId, float brightness) {
             setTemporaryBrightness_enforcePermission();
+            if (brightness > 1f) {
+                brightness = Math.min(brightness, 255f) / 255f;
+            }
             final long token = Binder.clearCallingIdentity();
             try {
                 synchronized (mSyncRoot) {
@@ -6115,6 +6118,9 @@ public final class DisplayManagerService extends SystemService {
         @Override // Binder call
         public void setBrightness(int displayId, float brightness) {
             setBrightness_enforcePermission();
+            if (brightness > 1f) {
+                brightness = Math.min(brightness, 255f) / 255f;
+            }
             final long token = Binder.clearCallingIdentity();
             try {
                 setBrightnessInternal(displayId, brightness);
@@ -6215,6 +6221,9 @@ public final class DisplayManagerService extends SystemService {
         @Override // Binder call
         public void setTemporaryAutoBrightnessAdjustment(float adjustment) {
             setTemporaryAutoBrightnessAdjustment_enforcePermission();
+            if (adjustment > 1f || adjustment < -1f) {
+                adjustment = 0f;
+            }
             final long token = Binder.clearCallingIdentity();
             try {
                 synchronized (mSyncRoot) {

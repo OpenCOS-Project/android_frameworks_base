@@ -139,7 +139,11 @@ public class OplusPowerManagerImpl extends android.os.IOplusPowerManager.Stub {
 
     @Override
     public float[] getDisplaysBrightnessByNit(float nit) {
-        return new float[] {(float) getDefaultScreenBrightnessSetting()};
+        float maxNit = 600f;
+        float fraction = Math.max(0f, Math.min(1f, nit / maxNit));
+        int min = getMinimumScreenBrightnessSetting();
+        int max = getMaximumScreenBrightnessSetting();
+        return new float[] {min + fraction * (max - min)};
     }
 
     @Override

@@ -1391,14 +1391,17 @@ public final class PowerManager {
                 com.android.internal.R.integer.config_screenBrightnessSettingDefault);
     }
 
+    /** @hide */
     public int getMinBrightness() {
         return getMinimumScreenBrightnessSetting();
     }
 
+    /** @hide */
     public int getMaxBrightness() {
         return getMaximumScreenBrightnessSetting();
     }
 
+    /** @hide */
     public int getDefaultBrightness() {
         return getDefaultScreenBrightnessSetting();
     }

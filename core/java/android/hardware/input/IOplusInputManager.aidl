@@ -7,6 +7,7 @@ import android.view.IInputFilter;
 import android.view.InputEvent;
 import android.view.MotionEvent;
 
+/** @hide */
 interface IOplusInputManager {
     void injectShoulderTouchEvent(in MotionEvent event, int action);
     void setNeedMergeTouchEvent(boolean needMerge);

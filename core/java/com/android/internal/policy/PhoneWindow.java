@@ -458,6 +458,13 @@ public class PhoneWindow extends Window implements MenuBuilder.Callback {
      */
     public static boolean isEdgeToEdgeEnforced(ApplicationInfo info, boolean local,
             TypedArray windowStyle) {
+        String pkg = info.packageName;
+        if (pkg != null && (pkg.startsWith("com.oplus.") || pkg.startsWith("com.coloros.")
+                || pkg.startsWith("com.heytap."))
+                && !pkg.equals("com.android.systemui")
+                && !pkg.equals("com.android.launcher")) {
+            return false;
+        }
         return !isOptingOutEdgeToEdgeEnforcement(info, local, windowStyle)
                 && (info.targetSdkVersion >= ENFORCE_EDGE_TO_EDGE_SDK_VERSION
                         || (local

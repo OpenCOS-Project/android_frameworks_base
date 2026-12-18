@@ -247,6 +247,10 @@ class WallpaperController {
     }
 
     void hideWallpapers(final WindowState winGoingAway) {
+        if (winGoingAway.mAttrs.type
+                == android.view.WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE) {
+            return;
+        }
         if (mWallpaperTarget != null && mWallpaperTarget != winGoingAway) {
             return;
         }

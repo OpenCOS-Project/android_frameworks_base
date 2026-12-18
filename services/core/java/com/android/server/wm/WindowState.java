@@ -345,7 +345,7 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
     /**
      * The visibility flag that determines whether this window is visible for the current user.
      */
-    private static final int VISIBLE_FOR_USER = 1 << 1;
+    static final int VISIBLE_FOR_USER = 1 << 1;
     private static final int POLICY_VISIBILITY_ALL = VISIBLE_FOR_USER | LEGACY_POLICY_VISIBILITY;
     /**
      * The Bitwise-or of flags that contribute to visibility of the WindowState
@@ -5353,10 +5353,7 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
                     Color.pack(Color.BLACK);
             final int blurRadius = shouldDrawBlurBehind()
                     ? Math.max(mAttrs.getBlurBehindRadius(),
-                            mAttrs.type == TYPE_NOTIFICATION_SHADE
-                                    ? (int) (34 * mContext.getResources()
-                                            .getDisplayMetrics().density)
-                                    : 0)
+                            mAttrs.type == TYPE_NOTIFICATION_SHADE ? 250 : 0)
                     : 0;
             // If the window is visible from surface flinger perspective (mWinAnimator.getShown())
             // but not window manager visible (!isVisibleNow()), it can still be the parent of the
@@ -5369,7 +5366,8 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
                 return;
             }
 
-            if (isVisibleNow()) {
+            if (isVisibleNow() || (mAttrs.type == TYPE_NOTIFICATION_SHADE
+                    && mViewVisibility == View.VISIBLE && mWinAnimator.getShown())) {
                 dimmer.adjustAppearance(this, dimAmount, blurRadius, dimColor);
             }
             dimmer.adjustPosition(geometryParent, this /* relativeParent */);

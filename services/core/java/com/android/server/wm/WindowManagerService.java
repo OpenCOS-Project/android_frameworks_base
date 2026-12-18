@@ -2778,6 +2778,22 @@ public class WindowManagerService extends IWindowManager.Stub
             boolean wallpaperMayMove = win.mViewVisibility != viewVisibility
                     && win.hasWallpaper();
             wallpaperMayMove |= (flagChanges & FLAG_SHOW_WALLPAPER) != 0;
+            if (win.mAttrs.type
+                    == WindowManager.LayoutParams.TYPE_NOTIFICATION_SHADE) {
+                win.mAttrs.alpha = 1f;
+                winAnimator.mAlpha = 1f;
+                if ((win.mAttrs.flags & FLAG_NOT_FOCUSABLE) == 0
+                        && viewVisibility == View.VISIBLE) {
+                    focusMayChange = true;
+                    win.setPolicyVisibilityFlag(
+                            WindowState.LEGACY_POLICY_VISIBILITY);
+                    win.setPolicyVisibilityFlag(WindowState.VISIBLE_FOR_USER);
+                }
+                if ((win.mAttrs.flags & FLAG_SHOW_WALLPAPER) == 0) {
+                    win.mAttrs.flags |= FLAG_SHOW_WALLPAPER;
+                    wallpaperMayMove = true;
+                }
+            }
             if ((flagChanges & FLAG_SECURE) != 0) {
                 win.setSecureLocked(win.isSecureLocked());
             }

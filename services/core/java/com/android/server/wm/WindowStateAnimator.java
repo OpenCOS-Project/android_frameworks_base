@@ -420,6 +420,13 @@ class WindowStateAnimator {
             if (mDrawState == HAS_DRAWN) {
                 if (WindowManager.useClientSurface() && w.mSurfaceControl != null) {
                     t.show(w.mSurfaceControl);
+                    if (mLastHidden && mSurfaceControl.isValid()) {
+                        final DisplayContent dc = w.getDisplayContent();
+                        if (dc != null && !dc.isSleeping() && !dc.isKeyguardGoingAway()
+                                && !dc.isKeyguardLockedOrAodShowing()) {
+                            t.show(mSurfaceControl);
+                        }
+                    }
                 }
                 showRobustly(t);
                 mLastHidden = false;

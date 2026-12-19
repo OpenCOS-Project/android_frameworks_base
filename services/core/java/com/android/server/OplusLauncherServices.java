@@ -13,6 +13,7 @@ import com.android.server.oplus.OplusAthenaService;
 import com.android.server.oplus.OplusActivityTaskManagerImpl;
 import com.android.server.oplus.OplusCustomizeServiceImpl;
 import com.android.server.oplus.OplusDeviceCaseManagerImpl;
+import com.android.server.oplus.OplusFingerprintManagerImpl;
 import com.android.server.oplus.OplusLockPatternUtilsImpl;
 import com.android.server.oplus.OplusMediaControlManagerImpl;
 import com.android.server.oplus.OplusInputManagerImpl;
@@ -35,6 +36,7 @@ public class OplusLauncherServices {
     private static IBinder sLockSettingsExtension;
     private static IBinder sInputExtension;
     private static OplusPowerManagerImpl sPowerExtension;
+    private static IBinder sFingerprintExtension;
 
     public static void attachExtension(android.os.Binder binder, IBinder extension) {
         if (enabled() && binder != null && extension != null) {
@@ -154,6 +156,13 @@ public class OplusLauncherServices {
             sInputExtension = new OplusInputManagerImpl();
         }
         return sInputExtension;
+    }
+
+    public static synchronized IBinder createFingerprintExtension(Context context) {
+        if (sFingerprintExtension == null) {
+            sFingerprintExtension = new OplusFingerprintManagerImpl(context);
+        }
+        return sFingerprintExtension;
     }
 
     public static synchronized IBinder createLockSettingsExtension(Context context) {

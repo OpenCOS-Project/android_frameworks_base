@@ -1128,6 +1128,9 @@ public class FingerprintService extends SystemService {
 
     @Override
     public void onStart() {
+        com.android.server.OplusLauncherServices.attachExtension(mServiceWrapper,
+                com.android.server.OplusLauncherServices.createFingerprintExtension(
+                        getContext()));
         publishBinderService(Context.FINGERPRINT_SERVICE, mServiceWrapper);
     }
 

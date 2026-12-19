@@ -17,6 +17,8 @@
 package com.android.server.biometrics.sensors.fingerprint.hidl;
 
 import android.annotation.NonNull;
+import android.content.res.Resources;
+import android.hardware.biometrics.BiometricFingerprintConstants;
 import android.hardware.biometrics.fingerprint.V2_2.IBiometricsFingerprintClientCallback;
 
 import com.android.server.biometrics.HardwareAuthTokenUtils;
@@ -49,6 +51,25 @@ public class HidlToAidlCallbackConverter extends IBiometricsFingerprintClientCal
 
     @Override
     public void onAcquired_2_2(long deviceId, int acquiredInfo, int vendorCode) {
+        if (acquiredInfo == BiometricFingerprintConstants.FINGERPRINT_ACQUIRED_VENDOR
+                && Resources.getSystem().getBoolean(
+                        com.android.internal.R.bool.config_is_powerbutton_fps)) {
+            switch (vendorCode) {
+                case 1:
+                case 2:
+                    mAidlResponseHandler.onAcquired(
+                            BiometricFingerprintConstants.FINGERPRINT_ACQUIRED_START, 0);
+                    return;
+                case 3:
+                    return;
+                case 5:
+                    mAidlResponseHandler.onAcquired(
+                            BiometricFingerprintConstants.FINGERPRINT_ACQUIRED_VENDOR, 1);
+                    return;
+                default:
+                    break;
+            }
+        }
         mAidlResponseHandler.onAcquired(acquiredInfo, vendorCode);
     }
 

@@ -1570,9 +1570,14 @@ public class FingerprintManager implements BiometricAuthenticator, BiometricFing
                 return context.getString(
                         com.android.internal.R.string.fingerprint_acquired_power_press);
             case FINGERPRINT_ACQUIRED_VENDOR: {
+                if (vendorCode == 1) {
+                    return context.getString(
+                            com.android.internal.R.string.fingerprint_acquired_immobile);
+                }
                 String[] msgArray = context.getResources().getStringArray(
                         com.android.internal.R.array.fingerprint_acquired_vendor);
-                if (vendorCode < msgArray.length && !msgArray[vendorCode].isEmpty()) {
+                if (vendorCode >= 0 && vendorCode < msgArray.length
+                        && !msgArray[vendorCode].isEmpty()) {
                     return msgArray[vendorCode];
                 }
             }

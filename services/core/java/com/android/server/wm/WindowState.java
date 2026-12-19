@@ -3698,6 +3698,7 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
             subtractTouchExcludeRegionIfNeeded(outRegion);
         } else {
             getTouchableRegion(outRegion);
+            subtractTouchExcludeRegionIfNeeded(outRegion);
         }
     }
 

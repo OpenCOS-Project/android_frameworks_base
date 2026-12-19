@@ -177,6 +177,7 @@ class WallpaperWindowToken extends WindowToken {
                 final WindowState wallpaper = mChildren.get(i);
                 wallpaper.requestUpdateWallpaperIfNeeded();
             }
+            sendWindowWallpaperCommand("android.wallpaper.redraw", 0, 0, 0, null);
         }
         if (visible != wasClientVisible) {
             mWmService.mAnimator.addSurfaceVisibilityUpdate(this);

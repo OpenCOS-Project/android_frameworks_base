@@ -114,7 +114,8 @@ public class ImageWallpaper extends WallpaperService {
         private WallpaperManager mWallpaperManager;
         private final ImageWallpaperColorExtractor mColorExtractor;
         private SurfaceHolder mSurfaceHolder;
-        private boolean mDrawn = false;
+        private volatile boolean mDrawn = false;
+        private volatile boolean mRedrawRequested = false;
         @VisibleForTesting
         static final int MIN_SURFACE_WIDTH = 128;
         @VisibleForTesting
@@ -227,6 +228,10 @@ public class ImageWallpaper extends WallpaperService {
             if (DEBUG) {
                 Log.d(TAG, "onSurfaceChanged: width=" + width + ", height=" + height);
             }
+            synchronized (mSurfaceLock) {
+                mSurfaceHolder = holder;
+            }
+            drawFrame(true);
         }
 
         @Override
@@ -237,6 +242,7 @@ public class ImageWallpaper extends WallpaperService {
             synchronized (mSurfaceLock) {
                 mSurfaceHolder = null;
             }
+            mDrawn = false;
         }
 
         @Override
@@ -244,6 +250,26 @@ public class ImageWallpaper extends WallpaperService {
             if (DEBUG) {
                 Log.i(TAG, "onSurfaceCreated");
             }
+            synchronized (mSurfaceLock) {
+                mSurfaceHolder = holder;
+            }
+            drawFrame(true);
+        }
+
+        @Override
+        public void onVisibilityChanged(boolean visible) {
+            if (visible) {
+                drawFrame(true);
+            }
+        }
+
+        @Override
+        public android.os.Bundle onCommand(String action, int x, int y, int z,
+                android.os.Bundle extras, boolean resultRequested) {
+            if ("android.wallpaper.redraw".equals(action)) {
+                drawFrame(true);
+            }
+            return super.onCommand(action, x, y, z, extras, resultRequested);
         }
 
         @Override
@@ -251,16 +277,25 @@ public class ImageWallpaper extends WallpaperService {
             if (DEBUG) {
                 Log.d(TAG, "onSurfaceRedrawNeeded");
             }
-            drawFrame();
+            drawFrame(true);
         }
 
         private void drawFrame() {
+            drawFrame(false);
+        }
+
+        private void drawFrame(boolean force) {
+            if (force) {
+                mRedrawRequested = true;
+            }
             mLongExecutor.execute(this::drawFrameSynchronized);
         }
 
         private void drawFrameSynchronized() {
             synchronized (mLock) {
-                if (mDrawn) return;
+                boolean force = mRedrawRequested;
+                mRedrawRequested = false;
+                if (mDrawn && !force) return;
                 drawFrameInternal();
             }
         }

@@ -1841,7 +1841,7 @@ public abstract class WallpaperService extends Service {
                         doOffsetsChanged(false);
                         // It will check mSurfaceCreated so no need to force relayout.
                         updateSurface(false /* forceRelayout */, mVisSeqId,
-                                false /* redrawNeeded */);
+                                true /* redrawNeeded */);
                     }
                     onVisibilityChanged(visible);
                     if (mReportedVisible && mFrozenRequested) {

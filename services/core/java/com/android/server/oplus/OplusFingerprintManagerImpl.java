@@ -5,10 +5,11 @@ import android.hardware.fingerprint.Fingerprint;
 import android.hardware.fingerprint.IFingerprintCommandCallback;
 import android.hardware.fingerprint.IOplusFingerprintManager;
 import android.hardware.fingerprint.IOplusFingerprintServiceReceiver;
+import android.hardware.fingerprint.FingerprintManager;
 import android.hardware.fingerprint.OplusFingerprint;
 import android.os.IBinder;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 public class OplusFingerprintManagerImpl extends IOplusFingerprintManager.Stub {
@@ -111,7 +112,23 @@ public class OplusFingerprintManagerImpl extends IOplusFingerprintManager.Stub {
 
     @Override
     public List<OplusFingerprint> getEnrolledFingerprints(int arg0, int arg1) {
-        return Collections.emptyList();
+        List<OplusFingerprint> result = new ArrayList<>();
+        FingerprintManager manager = mContext.getSystemService(FingerprintManager.class);
+        if (manager == null) {
+            return result;
+        }
+        int userId = arg0 >= 0 && arg0 < 100 ? arg0 : 0;
+        int index = 1;
+        for (Fingerprint fp : manager.getEnrolledFingerprints(userId)) {
+            CharSequence name = fp.getName();
+            if (name == null || name.length() == 0 || "NULL".contentEquals(name)) {
+                name = "Finger " + index;
+            }
+            result.add(new OplusFingerprint(name, fp.getGroupId(), fp.getBiometricId(),
+                    fp.getDeviceId(), 0));
+            index++;
+        }
+        return result;
     }
 
     @Override
@@ -121,11 +138,18 @@ public class OplusFingerprintManagerImpl extends IOplusFingerprintManager.Stub {
 
     @Override
     public boolean hasEnrolledTemplates(int arg0) {
-        return false;
+        FingerprintManager manager = mContext.getSystemService(FingerprintManager.class);
+        int userId = arg0 >= 0 && arg0 < 100 ? arg0 : 0;
+        return manager != null && manager.hasEnrolledFingerprints(userId);
     }
 
     @Override
     public void remove(Fingerprint arg0, int arg1) {
+        FingerprintManager manager = mContext.getSystemService(FingerprintManager.class);
+        if (manager != null && arg0 != null) {
+            int userId = arg1 >= 0 && arg1 < 100 ? arg1 : 0;
+            manager.remove(arg0, userId, null);
+        }
     }
 
     @Override

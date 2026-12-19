@@ -50,6 +50,7 @@ import com.android.systemui.utils.windowmanager.WindowManagerProvider;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.inject.Inject;
 
@@ -114,8 +115,7 @@ public class ImageWallpaper extends WallpaperService {
         private WallpaperManager mWallpaperManager;
         private final ImageWallpaperColorExtractor mColorExtractor;
         private SurfaceHolder mSurfaceHolder;
-        private volatile boolean mDrawn = false;
-        private volatile boolean mRedrawRequested = false;
+        private final AtomicBoolean mDrawPending = new AtomicBoolean();
         @VisibleForTesting
         static final int MIN_SURFACE_WIDTH = 128;
         @VisibleForTesting
@@ -231,7 +231,7 @@ public class ImageWallpaper extends WallpaperService {
             synchronized (mSurfaceLock) {
                 mSurfaceHolder = holder;
             }
-            drawFrame(true);
+            drawFrame();
         }
 
         @Override
@@ -242,7 +242,6 @@ public class ImageWallpaper extends WallpaperService {
             synchronized (mSurfaceLock) {
                 mSurfaceHolder = null;
             }
-            mDrawn = false;
         }
 
         @Override
@@ -253,23 +252,14 @@ public class ImageWallpaper extends WallpaperService {
             synchronized (mSurfaceLock) {
                 mSurfaceHolder = holder;
             }
-            drawFrame(true);
+            drawFrame();
         }
 
         @Override
         public void onVisibilityChanged(boolean visible) {
             if (visible) {
-                drawFrame(true);
+                drawFrame();
             }
-        }
-
-        @Override
-        public android.os.Bundle onCommand(String action, int x, int y, int z,
-                android.os.Bundle extras, boolean resultRequested) {
-            if ("android.wallpaper.redraw".equals(action)) {
-                drawFrame(true);
-            }
-            return super.onCommand(action, x, y, z, extras, resultRequested);
         }
 
         @Override
@@ -277,25 +267,21 @@ public class ImageWallpaper extends WallpaperService {
             if (DEBUG) {
                 Log.d(TAG, "onSurfaceRedrawNeeded");
             }
-            drawFrame(true);
+            drawFrame();
         }
 
         private void drawFrame() {
-            drawFrame(false);
-        }
-
-        private void drawFrame(boolean force) {
-            if (force) {
-                mRedrawRequested = true;
+            if (mDrawPending.compareAndSet(false, true)) {
+                mLongExecutor.execute(this::drawFrameSynchronized);
             }
-            mLongExecutor.execute(this::drawFrameSynchronized);
         }
 
         private void drawFrameSynchronized() {
             synchronized (mLock) {
-                boolean force = mRedrawRequested;
-                mRedrawRequested = false;
-                if (mDrawn && !force) return;
+                mDrawPending.set(false);
+                synchronized (mSurfaceLock) {
+                    if (mSurfaceHolder == null) return;
+                }
                 drawFrameInternal();
             }
         }
@@ -312,7 +298,6 @@ public class ImageWallpaper extends WallpaperService {
                     }
                     mBitmapUsages++;
                     drawFrameOnCanvas(mBitmap);
-                    reportEngineShown(false);
                     unloadBitmapIfNotUsedInternal();
                 }
             }
@@ -320,26 +305,26 @@ public class ImageWallpaper extends WallpaperService {
 
         @VisibleForTesting
         void drawFrameOnCanvas(Bitmap bitmap) {
-            Trace.beginSection("ImageWallpaper.CanvasEngine#drawFrame");
             Surface surface = mSurfaceHolder.getSurface();
-            Canvas canvas = null;
+            if (surface == null || !surface.isValid()) return;
+            Trace.beginSection("ImageWallpaper.CanvasEngine#drawFrame");
             try {
-                canvas = mWideColorGamut
+                Canvas canvas = mWideColorGamut
                         ? surface.lockHardwareWideColorGamutCanvas()
                         : surface.lockHardwareCanvas();
-            } catch (IllegalStateException e) {
-                Log.w(TAG, "Unable to lock canvas", e);
-            }
-            if (canvas != null) {
-                Rect dest = mSurfaceHolder.getSurfaceFrame();
+                if (canvas == null) return;
                 try {
-                    canvas.drawBitmap(bitmap, null, dest, null);
-                    mDrawn = true;
+                    canvas.drawBitmap(bitmap, null, mSurfaceHolder.getSurfaceFrame(), null);
                 } finally {
                     surface.unlockCanvasAndPost(canvas);
                 }
+                reportEngineShown(false);
+            } catch (IllegalStateException | IllegalArgumentException
+                    | Surface.OutOfResourcesException e) {
+                Log.w(TAG, "Unable to draw wallpaper", e);
+            } finally {
+                Trace.endSection();
             }
-            Trace.endSection();
         }
 
         @VisibleForTesting
@@ -372,7 +357,8 @@ public class ImageWallpaper extends WallpaperService {
             }
             mBitmap = null;
             synchronized (mSurfaceLock) {
-                if (mSurfaceHolder != null) mSurfaceHolder.getSurface().hwuiDestroy();
+                Surface surface = mSurfaceHolder == null ? null : mSurfaceHolder.getSurface();
+                if (surface != null) surface.hwuiDestroy();
             }
             mWallpaperManager.forgetLoadedWallpaper();
             Trace.endSection();

@@ -2247,6 +2247,14 @@ public abstract class WallpaperService extends Service {
         void doCommand(WallpaperCommand cmd) {
             Bundle result;
             if (!mDestroyed) {
+                if ("android.wallpaper.redraw".equals(cmd.action)
+                        && mIWallpaperEngine.mInfo == null) {
+                    final Surface surface = mSurfaceHolder.getSurface();
+                    if (mSurfaceCreated && surface != null && surface.isValid()) {
+                        onSurfaceRedrawNeeded(mSurfaceHolder);
+                    }
+                    return;
+                }
                 if (COMMAND_FREEZE.equals(cmd.action) || COMMAND_UNFREEZE.equals(cmd.action)) {
                     updateFrozenState(/* frozenRequested= */ !COMMAND_UNFREEZE.equals(cmd.action));
                 }

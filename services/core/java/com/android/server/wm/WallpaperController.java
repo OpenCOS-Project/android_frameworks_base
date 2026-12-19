@@ -449,6 +449,14 @@ class WallpaperController {
         }
     }
 
+    void requestVisibleWallpaperRedraw() {
+        final WindowState homeWallpaper = mFindResults.getTopWallpaper(false);
+        if (homeWallpaper != null && homeWallpaper.mToken.isVisible()) {
+            homeWallpaper.mToken.asWallpaperToken().sendWindowWallpaperCommand(
+                    "android.wallpaper.redraw", 0, 0, 0, null);
+        }
+    }
+
     void sendWindowWallpaperCommandUnchecked(
             WindowState window, String action, int x, int y, int z, Bundle extras) {
         sendWindowWallpaperCommand(action, x, y, z, extras);

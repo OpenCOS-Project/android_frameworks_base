@@ -4518,6 +4518,9 @@ class DisplayContent extends RootDisplayArea implements WindowManagerPolicy.Disp
         final Task oldTask = mFocusedApp != null ? mFocusedApp.getTask() : null;
         final Task newTask = newFocus != null ? newFocus.getTask() : null;
         mFocusedApp = newFocus;
+        if (newFocus != null && newFocus.isActivityTypeHome()) {
+            mWallpaperController.requestVisibleWallpaperRedraw();
+        }
         if (oldTask != newTask) {
             if (oldTask != null) oldTask.onAppFocusChanged(false);
             if (newTask != null) newTask.onAppFocusChanged(true);

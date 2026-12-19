@@ -199,7 +199,7 @@ public class OplusCustomizeRestrictionManagerServiceImpl extends android.os.cust
 
     @Override
     public int getUserPasswordPolicies(android.content.ComponentName arg0) {
-        return 0;
+        return 3;
     }
 
     @Override

@@ -77,6 +77,7 @@ LayerProperties& LayerProperties::operator=(const LayerProperties& other) {
     setColorFilter(other.getColorFilter());
     setImageFilter(other.getImageFilter());
     setBackdropImageFilter(other.getBackdropImageFilter());
+    setMaterialCornerRadius(other.getMaterialCornerRadius());
     mStretchEffect = other.mStretchEffect;
     return *this;
 }

@@ -17,6 +17,7 @@
 #include "RenderNode.h"
 
 #include <SkPathOps.h>
+#include <SkRRect.h>
 #include <gui/TraceUtils.h>
 #include <ui/FatVector.h>
 
@@ -288,6 +289,10 @@ void RenderNode::prepareTreeImpl(TreeObserver& observer, TreeInfo& info, bool fu
             const auto& outline = properties().getOutline();
             if (outline.getShouldClip() && outline.getPath()) {
                 region.path = *(outline.getPath());
+            } else if (properties().layerProperties().getMaterialCornerRadius() > 0) {
+                float radius = properties().layerProperties().getMaterialCornerRadius();
+                region.path = SkPath::RRect(SkRRect::MakeRectXY(
+                        region.bounds.toSkRect(), radius, radius));
             } else {
                 region.path = SkPath::Rect(region.bounds.toSkRect());
             }

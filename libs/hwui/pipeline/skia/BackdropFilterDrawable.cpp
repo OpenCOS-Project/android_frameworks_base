@@ -17,6 +17,7 @@
 #include "BackdropFilterDrawable.h"
 
 #include <SkImage.h>
+#include <SkRRect.h>
 #include <SkSurface.h>
 
 #include "RenderNode.h"
@@ -31,6 +32,7 @@ namespace uirenderer {
 namespace skiapipeline {
 
 void BackdropFilterDrawable::forceDraw(SkCanvas* canvas) const {
+    SkAutoCanvasRestore acr(canvas, true);
     const RenderProperties& properties = mTargetRenderNode->properties();
     auto* backdropFilter = properties.layerProperties().getBackdropImageFilter();
     auto* surface = canvas->getSurface();
@@ -61,6 +63,12 @@ void BackdropFilterDrawable::forceDraw(SkCanvas* canvas) const {
         }
     }
     RenderNodeDrawable::applyViewClips(properties, canvas, properties.getClippingFlags());
+    float materialCornerRadius = properties.layerProperties().getMaterialCornerRadius();
+    if (materialCornerRadius > 0) {
+        canvas->clipRRect(SkRRect::MakeRectXY(srcBounds, materialCornerRadius,
+                                              materialCornerRadius),
+                          SkClipOp::kIntersect, true);
+    }
 
     SkIRect imageBounds = SkIRect::MakeWH(backdropImage->width(), backdropImage->height());
     SkIPoint offset;

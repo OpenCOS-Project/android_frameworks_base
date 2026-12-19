@@ -100,6 +100,10 @@ public:
 
     SkImageFilter* getBackdropImageFilter() const { return mBackdropImageFilter.get(); }
 
+    bool setMaterialCornerRadius(float radius) { return RP_SET(mMaterialCornerRadius, radius); }
+
+    float getMaterialCornerRadius() const { return mMaterialCornerRadius; }
+
     const StretchEffect& getStretchEffect() const { return mStretchEffect; }
 
     StretchEffect& mutableStretchEffect() { return mStretchEffect; }
@@ -131,6 +135,7 @@ private:
     sk_sp<SkColorFilter> mColorFilter;
     sk_sp<SkImageFilter> mImageFilter;
     sk_sp<SkImageFilter> mBackdropImageFilter;
+    float mMaterialCornerRadius = 0;
     StretchEffect mStretchEffect;
 };
 

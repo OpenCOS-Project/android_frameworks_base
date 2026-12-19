@@ -1874,6 +1874,9 @@ public final class RenderNode {
     private static native boolean nSetBackdropRenderEffect(long renderNode, long renderEffect);
 
     @CriticalNative
+    private static native boolean nSetMaterialCornerRadius(long renderNode, float radius);
+
+    @CriticalNative
     private static native boolean nSetHasOverlappingRendering(long renderNode,
             boolean hasOverlappingRendering);
 
@@ -2015,7 +2018,7 @@ public final class RenderNode {
 
     @android.annotation.Hide
     public boolean setOplusMaterialCornerParams(int type, float radius, float weight) {
-        return false;
+        return nSetMaterialCornerRadius(mNativeRenderNode, radius);
     }
 
     @android.annotation.Hide

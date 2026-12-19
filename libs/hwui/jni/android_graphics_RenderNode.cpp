@@ -261,6 +261,12 @@ static jboolean android_view_RenderNode_setBackdropRenderEffect(
                          RenderNode::GENERIC);
 }
 
+static jboolean android_view_RenderNode_setMaterialCornerRadius(CRITICAL_JNI_PARAMS_COMMA
+        jlong renderNodePtr, float radius) {
+    return SET_AND_DIRTY(mutateLayerProperties().setMaterialCornerRadius, radius,
+                         RenderNode::GENERIC);
+}
+
 static jboolean android_view_RenderNode_setHasOverlappingRendering(CRITICAL_JNI_PARAMS_COMMA jlong renderNodePtr,
         bool hasOverlappingRendering) {
     return SET_AND_DIRTY(setHasOverlappingRendering, hasOverlappingRendering,
@@ -831,6 +837,8 @@ static const JNINativeMethod gMethods[] = {
         {"nSetRenderEffect", "(JJ)Z", (void*)android_view_RenderNode_setRenderEffect},
         {"nSetBackdropRenderEffect", "(JJ)Z",
          (void*)android_view_RenderNode_setBackdropRenderEffect},
+        {"nSetMaterialCornerRadius", "(JF)Z",
+         (void*)android_view_RenderNode_setMaterialCornerRadius},
         {"nSetHasOverlappingRendering", "(JZ)Z",
          (void*)android_view_RenderNode_setHasOverlappingRendering},
         {"nSetUsageHint", "(JI)V", (void*)android_view_RenderNode_setUsageHint},

@@ -5,18 +5,20 @@ import android.os.Parcelable;
 
 /** @hide */
 public class OplusFingerprint implements Parcelable {
+    private static final String EMPTY_NAME = "NULL";
+
     private final CharSequence mName;
     private final int mBiometricId;
     private final long mDeviceId;
     private final int mGroupId;
     private final int mFingerFlags;
 
-    public OplusFingerprint(CharSequence name, int biometricId, long deviceId, int groupId,
+    public OplusFingerprint(CharSequence name, int groupId, int fingerId, long deviceId,
             int fingerFlags) {
         mName = name;
-        mBiometricId = biometricId;
-        mDeviceId = deviceId;
         mGroupId = groupId;
+        mBiometricId = fingerId;
+        mDeviceId = deviceId;
         mFingerFlags = fingerFlags;
     }
 
@@ -49,13 +51,19 @@ public class OplusFingerprint implements Parcelable {
     }
 
     @Override
+    public String toString() {
+        return "{flag=" + Integer.toHexString(mFingerFlags) + ",mGroupId=" + mGroupId
+                + ",fingerId=" + mBiometricId + ",deviceId=" + mDeviceId + "}";
+    }
+
+    @Override
     public int describeContents() {
         return 0;
     }
 
     @Override
     public void writeToParcel(Parcel out, int flags) {
-        out.writeString(mName != null ? mName.toString() : "NULL");
+        out.writeString(mName != null ? mName.toString() : EMPTY_NAME);
         out.writeInt(mBiometricId);
         out.writeLong(mDeviceId);
         out.writeInt(mGroupId);

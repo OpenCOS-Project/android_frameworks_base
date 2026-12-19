@@ -73,6 +73,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PermissionEnforcer;
+import android.os.Process;
 import android.os.RemoteException;
 import android.os.SystemClock;
 import android.os.UserHandle;
@@ -841,8 +842,9 @@ public final class MediaProjectionManagerService extends SystemService
                 int type,
                 boolean isPermanentGrant,
                 int displayId) {
-            if (mContext.checkCallingOrSelfPermission(MANAGE_MEDIA_PROJECTION)
-                    != PackageManager.PERMISSION_GRANTED) {
+            if (Binder.getCallingUid() != Process.SYSTEM_UID
+                    && mContext.checkCallingOrSelfPermission(MANAGE_MEDIA_PROJECTION)
+                            != PackageManager.PERMISSION_GRANTED) {
                 throw new SecurityException("Requires MANAGE_MEDIA_PROJECTION in order to grant "
                         + "projection permission");
             }

@@ -1549,7 +1549,8 @@ public abstract class WallpaperService extends Service {
                             Trace.endSection();
                         }
 
-                        if (redrawNeeded || sizeChanged) {
+                        if (redrawNeeded || sizeChanged
+                                || (surfaceCreating && mIWallpaperEngine.mInfo == null)) {
                             Log.d(TAG, "onSurfaceRedrawNeeded(" + mSurfaceHolder + "): " + this);
                             Trace.beginSection("WPMS.Engine.onSurfaceRedrawNeeded");
                             onSurfaceRedrawNeeded(mSurfaceHolder);

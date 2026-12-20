@@ -337,8 +337,6 @@ public final class RenderEffect {
     private static native long nativeCreateShaderEffect(long shader);
     private static native long nativeCreateRuntimeShaderEffect(
             long shaderBuilder, String inputShaderName);
-    private static native long nativeCreateMultiInputShaderEffect(
-            long shaderBuilder, String[] names, long[] inputs, float sampleRadius);
     private static native long nativeGetFinalizer();
 
     @android.annotation.Hide
@@ -358,18 +356,10 @@ public final class RenderEffect {
         if (names == null || names.length == 0) {
             return createOffsetEffect(0f, 0f);
         }
-        long[] handles = new long[names.length];
-        for (int i = 0; i < names.length; i++) {
-            if (inputs != null && i < inputs.length && inputs[i] != null) {
-                handles[i] = inputs[i].getNativeInstance();
-            }
+        RenderEffect effect = createRuntimeShaderEffect(shader, names[0]);
+        if (inputs != null && inputs.length > 0 && inputs[0] != null) {
+            return createChainEffect(effect, inputs[0]);
         }
-        try {
-            return new RenderEffect(nativeCreateMultiInputShaderEffect(
-                    shader.getNativeShaderBuilder(), names, handles, scale));
-        } finally {
-            java.lang.ref.Reference.reachabilityFence(inputs);
-            java.lang.ref.Reference.reachabilityFence(shader);
-        }
+        return effect;
     }
 }

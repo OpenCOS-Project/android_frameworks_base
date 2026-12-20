@@ -116,6 +116,7 @@ public class ImageWallpaper extends WallpaperService {
         private final ImageWallpaperColorExtractor mColorExtractor;
         private SurfaceHolder mSurfaceHolder;
         private final AtomicBoolean mDrawPending = new AtomicBoolean();
+        private int mDrawRetryCount;
         @VisibleForTesting
         static final int MIN_SURFACE_WIDTH = 128;
         @VisibleForTesting
@@ -258,6 +259,7 @@ public class ImageWallpaper extends WallpaperService {
         @Override
         public void onVisibilityChanged(boolean visible) {
             if (visible) {
+                mDrawRetryCount = 0;
                 drawFrame();
             }
         }
@@ -280,10 +282,19 @@ public class ImageWallpaper extends WallpaperService {
             synchronized (mLock) {
                 mDrawPending.set(false);
                 synchronized (mSurfaceLock) {
-                    if (mSurfaceHolder == null) return;
+                    if (mSurfaceHolder == null) {
+                        scheduleDrawRetryLocked();
+                        return;
+                    }
                 }
                 drawFrameInternal();
             }
+        }
+
+        private void scheduleDrawRetryLocked() {
+            if (mDrawRetryCount >= 5) return;
+            mDrawRetryCount++;
+            mLongExecutor.executeDelayed(this::drawFrame, 500);
         }
 
         private void drawFrameInternal() {
@@ -306,7 +317,10 @@ public class ImageWallpaper extends WallpaperService {
         @VisibleForTesting
         void drawFrameOnCanvas(Bitmap bitmap) {
             Surface surface = mSurfaceHolder.getSurface();
-            if (surface == null || !surface.isValid()) return;
+            if (surface == null || !surface.isValid()) {
+                scheduleDrawRetryLocked();
+                return;
+            }
             Trace.beginSection("ImageWallpaper.CanvasEngine#drawFrame");
             try {
                 Canvas canvas = mWideColorGamut
@@ -318,6 +332,7 @@ public class ImageWallpaper extends WallpaperService {
                 } finally {
                     surface.unlockCanvasAndPost(canvas);
                 }
+                mDrawRetryCount = 0;
                 reportEngineShown(false);
             } catch (IllegalStateException | IllegalArgumentException
                     | Surface.OutOfResourcesException e) {

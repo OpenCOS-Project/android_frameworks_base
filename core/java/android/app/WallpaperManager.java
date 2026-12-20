@@ -458,6 +458,15 @@ public class WallpaperManager {
      */
     public static final int FLAG_LOCK = 1 << 1;
 
+    private static final int FLAG_FLAT_DISPLAY = 0x10;
+    private static final Object sFlatDisplayWriteLock = new Object();
+
+    private static boolean isFlatDisplayWallpaper(int which) {
+        return which == (FLAG_FLAT_DISPLAY | FLAG_SYSTEM)
+                || which == (FLAG_FLAT_DISPLAY | FLAG_LOCK)
+                || which == (FLAG_FLAT_DISPLAY | FLAG_SYSTEM | FLAG_LOCK);
+    }
+
     private static final Object sSync = new Object[0];
     @UnsupportedAppUsage
     private static Globals sGlobals;
@@ -2556,6 +2565,18 @@ public class WallpaperManager {
     private int setBitmapWithDescription(@NonNull Bitmap fullImage,
             @NonNull WallpaperDescription description, boolean allowBackup,
             @SetWallpaperFlags int which, int userId) throws IOException {
+        if (isFlatDisplayWallpaper(which)) {
+            synchronized (sFlatDisplayWriteLock) {
+                return writeWallpaperBitmap(fullImage, description, allowBackup,
+                        which & (FLAG_SYSTEM | FLAG_LOCK), userId);
+            }
+        }
+        return writeWallpaperBitmap(fullImage, description, allowBackup, which, userId);
+    }
+
+    private int writeWallpaperBitmap(@NonNull Bitmap fullImage,
+            @NonNull WallpaperDescription description, boolean allowBackup,
+            @SetWallpaperFlags int which, int userId) throws IOException {
         if (fullImage == null) {
             throw new IllegalArgumentException("Bitmap cannot be null");
         }
@@ -2752,6 +2773,18 @@ public class WallpaperManager {
     @SystemApi
     @RequiresPermission(android.Manifest.permission.SET_WALLPAPER)
     public int setStreamWithDescription(@NonNull InputStream bitmapData,
+            @NonNull WallpaperDescription description, boolean allowBackup,
+            @SetWallpaperFlags int which) throws IOException {
+        if (isFlatDisplayWallpaper(which)) {
+            synchronized (sFlatDisplayWriteLock) {
+                return writeWallpaperStream(bitmapData, description, allowBackup,
+                        which & (FLAG_SYSTEM | FLAG_LOCK));
+            }
+        }
+        return writeWallpaperStream(bitmapData, description, allowBackup, which);
+    }
+
+    private int writeWallpaperStream(@NonNull InputStream bitmapData,
             @NonNull WallpaperDescription description, boolean allowBackup,
             @SetWallpaperFlags int which) throws IOException {
         if (sGlobals.mService == null) {

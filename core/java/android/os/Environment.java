@@ -1725,6 +1725,31 @@ public class Environment {
     }
 
     @android.annotation.Hide
+    public static File getOplusProductDirectory() {
+        return OplusBaseEnvironment.getOplusProductDirectory();
+    }
+
+    @android.annotation.Hide
+    public static File getOplusCustomDirectory() {
+        return OplusBaseEnvironment.getOplusCustomDirectory();
+    }
+
+    @android.annotation.Hide
+    public static File getOplusCotaDirectory() {
+        return OplusBaseEnvironment.getOplusCotaDirectory();
+    }
+
+    @android.annotation.Hide
+    public static File getMyBigballDirectory() {
+        return OplusBaseEnvironment.getMyBigballDirectory();
+    }
+
+    @android.annotation.Hide
+    public static File getMyRegionDirectory() {
+        return OplusBaseEnvironment.getMyRegionDirectory();
+    }
+
+    @android.annotation.Hide
     public static java.io.File getMyStockDirectory() {
         return OplusBaseEnvironment.getMyStockDirectory();
     }

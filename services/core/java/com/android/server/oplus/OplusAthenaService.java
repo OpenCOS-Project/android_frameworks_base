@@ -81,6 +81,9 @@ public class OplusAthenaService extends Binder {
                 }
             }
             boolean clearAll = targets.isEmpty();
+            if (clearAll && "oplus.intent.action.REQUEST_CLEAR_SPEC_APP".equals(action)) {
+                return;
+            }
             String homePackage = null;
             Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
             ResolveInfo resolved = mContext.getPackageManager().resolveActivity(home, 0);

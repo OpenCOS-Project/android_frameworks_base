@@ -2057,7 +2057,12 @@ public final class ViewRootImpl implements ViewParent,
         return mWindowAttributes.getTitle();
     }
 
-    private volatile int mOplusBackgroundBlurRadius;
+    private int mOplusBackgroundBlurRadius;
+
+    private void queueOplusBackgroundBlur() {
+        mPendingTransaction.setBackgroundBlurRadius(mSurfaceControl, mOplusBackgroundBlurRadius);
+        mHasPendingTransactions = true;
+    }
 
     private final IViewRootImplWrapper mOplusWrapper = new IViewRootImplWrapper() {
         private final IViewRootImplExt mExt = new IViewRootImplExt() {
@@ -2065,11 +2070,14 @@ public final class ViewRootImpl implements ViewParent,
 
             @Override
             public void setBackgroundBlurRadius(int radius, float[] customizedInfo) {
+                if (Thread.currentThread() != mThread) {
+                    mHandler.post(() -> setBackgroundBlurRadius(radius, null));
+                    return;
+                }
                 mOplusBackgroundBlurRadius = Math.max(0, radius);
-                if (mSurfaceControl.isValid()) {
-                    new Transaction()
-                            .setBackgroundBlurRadius(mSurfaceControl, mOplusBackgroundBlurRadius)
-                            .apply();
+                if (mSurfaceControl.isValid() && !mRemoved) {
+                    queueOplusBackgroundBlur();
+                    scheduleTraversals();
                 }
             }
 
@@ -10272,8 +10280,10 @@ public final class ViewRootImpl implements ViewParent,
                 } else {
                     mSurfaceControl.copyFrom(cachedSurfaceControl, "VRI-from-cache");
                     // TODO(b/479594947): The caller is responsible for resetting it.
-                    mPendingTransaction.setBackgroundBlurRadius(mSurfaceControl, mOplusBackgroundBlurRadius);
                     cachedSurfaceControl.release();
+                }
+                if (cachedSurfaceControl != null || mOplusBackgroundBlurRadius != 0) {
+                    queueOplusBackgroundBlur();
                 }
                 relayoutResult |= RELAYOUT_RES_SURFACE_CHANGED | RELAYOUT_RES_FIRST_TIME;
             }

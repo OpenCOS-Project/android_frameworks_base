@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include <nativehelper/ScopedPrimitiveArray.h>
+#include <string>
+#include <vector>
+
 #include "Bitmap.h"
 #include "ColorFilter.h"
 #include "GraphicsJNI.h"
@@ -156,6 +160,36 @@ static jlong createRuntimeShaderEffect(JNIEnv* env, jobject, jlong shaderBuilder
     return reinterpret_cast<jlong>(filter.release());
 }
 
+static jlong createMultiInputShaderEffect(JNIEnv* env, jobject, jlong builderHandle,
+                                          jobjectArray names, jlongArray handles, jfloat radius) {
+    auto* builder = reinterpret_cast<SkRuntimeShaderBuilder*>(builderHandle);
+    const jsize count = env->GetArrayLength(names);
+    ScopedLongArrayRO pointers(env, handles);
+    if (!pointers.get()) return 0;
+    std::vector<std::string> storage(count);
+    std::vector<std::string_view> uniforms(count);
+    std::vector<sk_sp<SkImageFilter>> filters(count);
+    for (jsize i = 0; i < count; ++i) {
+        ScopedLocalRef<jstring> name(env, static_cast<jstring>(env->GetObjectArrayElement(names, i)));
+        if (!name.get()) {
+            ThrowIAEFmt(env, "Missing shader input name at %d", i);
+            return 0;
+        }
+        ScopedUtfChars chars(env, name.get());
+        if (!chars.c_str()) return 0;
+        storage[i] = chars.c_str();
+        uniforms[i] = storage[i];
+        filters[i] = sk_ref_sp(reinterpret_cast<SkImageFilter*>(pointers[i]));
+    }
+    auto filter = SkImageFilters::RuntimeShader(*builder, radius, uniforms.data(), filters.data(),
+                                                count);
+    if (!filter) {
+        ThrowIAEFmt(env, "Invalid runtime shader inputs for %d uniforms", count);
+        return 0;
+    }
+    return reinterpret_cast<jlong>(filter.release());
+}
+
 static void RenderEffect_safeUnref(SkImageFilter* filter) {
     SkSafeUnref(filter);
 }
@@ -173,6 +207,8 @@ static const JNINativeMethod gRenderEffectMethods[] = {
         {"nativeCreateBlendModeEffect", "(JJI)J", (void*)createBlendModeEffect},
         {"nativeCreateChainEffect", "(JJ)J", (void*)createChainEffect},
         {"nativeCreateShaderEffect", "(J)J", (void*)createShaderEffect},
+        {"nativeCreateMultiInputShaderEffect", "(J[Ljava/lang/String;[JF)J",
+         (void*)createMultiInputShaderEffect},
         {"nativeCreateRuntimeShaderEffect", "(JLjava/lang/String;)J",
          (void*)createRuntimeShaderEffect}};
 
